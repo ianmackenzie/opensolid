@@ -27,3 +27,7 @@ CLAUDE.local.md
 
 # Default Typst output
 main.pdf
+
+# Syncthing config
+.stignore
+.stfolder
