@@ -111,26 +111,22 @@ instance FFI (Body3D Void) where
 
 ----- CONSTRUCTION -----
 
-isPositive :: Tolerance Meters => Length -> Bool
-isPositive length = length > ?tolerance
-
 {-| Create a rectangular block body.
 
 Fails if the given bounds are empty (the length, width, or height is zero).
 -}
 block :: Tolerance Meters => Bounds3D space -> Result Text (Body3D space)
-block bounds@(Bounds3D rightward forward upward)
-  | let width = Interval.width rightward
-  , let length = Interval.width forward
-  , let height = Interval.width upward
-  , width ~= Length.zero || length ~= Length.zero || height ~= Length.zero =
-      Err "All block dimensions must be non-zero"
-  | otherwise = do
-      let panic = error "Constructing block body from non-empty bounds should not fail"
-      let profile = Region2D.rectangle (Bounds3D.projectInto World3D.topPlane bounds) !! panic
+block bounds = do
+  let Bounds3D rightward forward upward = bounds
+  let width = Interval.width rightward
+  let length = Interval.width forward
+  let height = Interval.width upward
+  if width ~= Length.zero || length ~= Length.zero || height ~= Length.zero
+    then Err "All block dimensions must be non-zero"
+    else Try.do
+      profile <- Region2D.rectangle (Bounds3D.projectInto World3D.topPlane bounds)
       let Interval bottom top = upward
-      let body = extruded World3D.topPlane profile bottom top !! panic
-      Ok body
+      extruded World3D.topPlane profile bottom top
 
 {-| Create a sphere with the given center point and diameter.
 
@@ -142,15 +138,15 @@ sphere ::
   , "diameter" ::: Length
   ) ->
   Result Text (Body3D space)
-sphere params
-  | not (isPositive params.diameter) = Err "Diameter must be positive"
-  | otherwise = Ok do
-      let panic = error "Constructing sphere from non-zero diameter should not fail"
+sphere params =
+  if params.diameter < ?tolerance
+    then Err "Diameter must be positive"
+    else Try.do
       let r = half params.diameter
-      let arc = Curve2D.arcFrom (on Axis2D.y r) (on Axis2D.y -r) -Angle.pi !! panic
+      arc <- Curve2D.arcFrom (on Axis2D.y r) (on Axis2D.y -r) -Angle.pi
       let plane = World3D.forwardPlane params.centerPoint
-      let revolvedSurface = Surface3D.revolved plane arc Axis2D.y Angle.twoPi !! panic
-      boundedBy [revolvedSurface] !! panic
+      revolvedSurface <- Surface3D.revolved plane arc Axis2D.y Angle.twoPi
+      boundedBy [revolvedSurface]
 
 {-| Create a cylindrical body from a start point, end point and diameter.
 
@@ -163,9 +159,10 @@ cylinder ::
   , "endPoint" ::: Point3D space
   ) ->
   Result Text (Body3D space)
-cylinder params
-  | not (isPositive params.diameter) = Err "Diameter must be positive"
-  | otherwise = case Vector3D.magnitudeAndDirection (params.endPoint - params.startPoint) of
+cylinder params =
+  if params.diameter < ?tolerance
+    then Err "Diameter must be positive"
+    else case Vector3D.magnitudeAndDirection (params.endPoint - params.startPoint) of
       Err IsZero -> Err "Start and end points must not be coincident"
       Ok (length, direction) ->
         cylinderAlong
@@ -194,7 +191,7 @@ cylinderAlong ::
   ) ->
   Result Text (Body3D space)
 cylinderAlong params
-  | not (isPositive params.diameter) = Err "Diameter must be positive"
+  | params.diameter < ?tolerance = Err "Diameter must be positive"
   | params.start ~= params.end = Err "Start and end should not be equal"
   | otherwise = Try.do
       profile <- Region2D.circleWith {centerPoint = Point2D.origin, diameter = params.diameter}
@@ -208,10 +205,10 @@ torus ::
   ) ->
   Result Text (Body3D space)
 torus params
-  | not (isPositive params.majorDiameter) = Err "Major diameter must be positive"
-  | not (isPositive params.minorDiameter) = Err "Minor diameter must be positive"
-  | not (isPositive (params.majorDiameter - params.minorDiameter)) =
-      Err "Major diameter must be greater than minor diameter"
+  | params.majorDiameter < ?tolerance = Err "Major diameter must be positive"
+  | params.minorDiameter < ?tolerance = Err "Minor diameter must be positive"
+  | params.majorDiameter ~= params.minorDiameter = Err "Major and minor diameters must not be equal"
+  | params.minorDiameter > params.majorDiameter = Err "Major diameter must be greater than minor diameter"
   | otherwise = Try.do
       let frame = Frame3D.fromTopPlane params.plane
       let sketchPlane = Frame3D.rightPlane frame
