@@ -181,6 +181,7 @@ library
     OpenSolid.NonEmpty
     OpenSolid.Nonzero
     OpenSolid.Number
+    OpenSolid.Octants
     OpenSolid.Orientation2D
     OpenSolid.Orientation3D
     OpenSolid.Pair
