@@ -1,3 +1,50 @@
+Try out 'interior solution' vs 'exterior solution' paradigm
+- if two subdomains share *any* point, and are monotonic 'the same way',
+  then an 'interior solution' of one can be considered an 'exterior solution' of the other
+- for a cell: one or more dyads have an interior solution (but they must be duplicates),
+  other dyads may have that same solution as an exterior solution
+  - dyads shouldn't have guaranteed *no* solution, because then they wouldn't exist...
+
+Use 'RGB' instead of 'RFU' when working with coordinates?
+
+Rename "error" to "deviation" in Resolution module
+- a little less scary
+- doesn't conflict with built-in 'error' function
+
+Switch generic Curve type over to using NewtonRaphson2D
+- will need to add CrossingSolver, CrossingSolver2D and CrossingSolver3D modules, and 'crossingSolver' to Curve typeclass
+
+Update Surface3D.Segment construction to reuse computed partial derivatives to compute normal direction
+- don't compute independently via Surface3D.normalDirection
+
+Allow major diameter less than minor diameter in Body3D.torus
+- revolve truncated circle around Y axis
+- still don't allow major diameter *equal* to minor diameter since that produces a non-manifold solid
+
+Use 'widthwise', 'lengthwise' and 'heightwise' to refer to cardinal "bidirections"?
+- also use convention that 'width', 'length', 'height' refer to those directions...
+- or 'lateral', 'longitudinal', 'vertical'
+
+Add tighter bounds on surface normal based on second derivatives
+- or find tight bounds directly on cross-of-cross-products in Surface3D.Segment?
+- maybe just don't bother normalizing, just use cross product of partial derivatives directly...
+
+Try using Eigen for 4x4 matrix inverse
+- or just directly *solve* in C++, return solution
+
+Remove use of PositionBounds#D outside Primitives, maybe rename to Bounds#D_?
+
+Add DotMultiplication#, CrossMultiplication# classes to Unboxed.Math
+
+Add Matrix#D types/modules?
+
+Switch Vector2D over to using Vector2D#
+
+Add typeclass-based 'inclusion#', 'exclusion#', 'separation#', 'intersects#' to Unboxed.Math
+
+Drop 'Range' suffix from e.g. Surface3D.Segment.normalDirectionRange?
+- implied from context...
+
 Replace fallible Composition instances with ofCurve, ofSurface functions?
 - or even 'Surface3D.curve' which returns a SurfaceCurve3D?
 - search for regex 'Composition\n\s+\(Tolerance' to find instances
