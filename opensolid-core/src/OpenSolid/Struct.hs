@@ -875,6 +875,1858 @@ instance
   {-# INLINE getField #-}
   getField (_, _, _, _, _, _, _, _, _, _ ::: value) = value
 
+----- Eleven parameters field access -----
+
+instance
+  HasField
+    name1
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    )
+    value1
+  where
+  {-# INLINE getField #-}
+  getField (_ ::: value, _, _, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name2
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    )
+    value2
+  where
+  {-# INLINE getField #-}
+  getField (_, _ ::: value, _, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name3
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    )
+    value3
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _ ::: value, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name4
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    )
+    value4
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _ ::: value, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name5
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    )
+    value5
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _ ::: value, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name6
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    )
+    value6
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _ ::: value, _, _, _, _, _) = value
+
+instance
+  HasField
+    name7
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    )
+    value7
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _ ::: value, _, _, _, _) = value
+
+instance
+  HasField
+    name8
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    )
+    value8
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _ ::: value, _, _, _) = value
+
+instance
+  HasField
+    name9
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    )
+    value9
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _ ::: value, _, _) = value
+
+instance
+  HasField
+    name10
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    )
+    value10
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _, _ ::: value, _) = value
+
+instance
+  HasField
+    name11
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    )
+    value11
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _, _, _ ::: value) = value
+
+----- Twelve parameters field access -----
+
+instance
+  HasField
+    name1
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    )
+    value1
+  where
+  {-# INLINE getField #-}
+  getField (_ ::: value, _, _, _, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name2
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    )
+    value2
+  where
+  {-# INLINE getField #-}
+  getField (_, _ ::: value, _, _, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name3
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    )
+    value3
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _ ::: value, _, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name4
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    )
+    value4
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _ ::: value, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name5
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    )
+    value5
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _ ::: value, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name6
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    )
+    value6
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _ ::: value, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name7
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    )
+    value7
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _ ::: value, _, _, _, _, _) = value
+
+instance
+  HasField
+    name8
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    )
+    value8
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _ ::: value, _, _, _, _) = value
+
+instance
+  HasField
+    name9
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    )
+    value9
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _ ::: value, _, _, _) = value
+
+instance
+  HasField
+    name10
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    )
+    value10
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _, _ ::: value, _, _) = value
+
+instance
+  HasField
+    name11
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    )
+    value11
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _, _, _ ::: value, _) = value
+
+instance
+  HasField
+    name12
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    )
+    value12
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _, _, _, _ ::: value) = value
+
+----- Thirteen parameters field access -----
+
+instance
+  HasField
+    name1
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    )
+    value1
+  where
+  {-# INLINE getField #-}
+  getField (_ ::: value, _, _, _, _, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name2
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    )
+    value2
+  where
+  {-# INLINE getField #-}
+  getField (_, _ ::: value, _, _, _, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name3
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    )
+    value3
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _ ::: value, _, _, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name4
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    )
+    value4
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _ ::: value, _, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name5
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    )
+    value5
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _ ::: value, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name6
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    )
+    value6
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _ ::: value, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name7
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    )
+    value7
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _ ::: value, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name8
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    )
+    value8
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _ ::: value, _, _, _, _, _) = value
+
+instance
+  HasField
+    name9
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    )
+    value9
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _ ::: value, _, _, _, _) = value
+
+instance
+  HasField
+    name10
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    )
+    value10
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _, _ ::: value, _, _, _) = value
+
+instance
+  HasField
+    name11
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    )
+    value11
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _, _, _ ::: value, _, _) = value
+
+instance
+  HasField
+    name12
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    )
+    value12
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _, _, _, _ ::: value, _) = value
+
+instance
+  HasField
+    name13
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    )
+    value13
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _, _, _, _, _ ::: value) = value
+
+----- Fourteen parameters field access -----
+
+instance
+  HasField
+    name1
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    )
+    value1
+  where
+  {-# INLINE getField #-}
+  getField (_ ::: value, _, _, _, _, _, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name2
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    )
+    value2
+  where
+  {-# INLINE getField #-}
+  getField (_, _ ::: value, _, _, _, _, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name3
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    )
+    value3
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _ ::: value, _, _, _, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name4
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    )
+    value4
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _ ::: value, _, _, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name5
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    )
+    value5
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _ ::: value, _, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name6
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    )
+    value6
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _ ::: value, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name7
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    )
+    value7
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _ ::: value, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name8
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    )
+    value8
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _ ::: value, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name9
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    )
+    value9
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _ ::: value, _, _, _, _, _) = value
+
+instance
+  HasField
+    name10
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    )
+    value10
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _, _ ::: value, _, _, _, _) = value
+
+instance
+  HasField
+    name11
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    )
+    value11
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _, _, _ ::: value, _, _, _) = value
+
+instance
+  HasField
+    name12
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    )
+    value12
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _, _, _, _ ::: value, _, _) = value
+
+instance
+  HasField
+    name13
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    )
+    value13
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _, _, _, _, _ ::: value, _) = value
+
+instance
+  HasField
+    name14
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    )
+    value14
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _, _, _, _, _, _ ::: value) = value
+
+----- Fifteen parameters field access -----
+
+instance
+  HasField
+    name1
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    )
+    value1
+  where
+  {-# INLINE getField #-}
+  getField (_ ::: value, _, _, _, _, _, _, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name2
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    )
+    value2
+  where
+  {-# INLINE getField #-}
+  getField (_, _ ::: value, _, _, _, _, _, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name3
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    )
+    value3
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _ ::: value, _, _, _, _, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name4
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    )
+    value4
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _ ::: value, _, _, _, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name5
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    )
+    value5
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _ ::: value, _, _, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name6
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    )
+    value6
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _ ::: value, _, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name7
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    )
+    value7
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _ ::: value, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name8
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    )
+    value8
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _ ::: value, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name9
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    )
+    value9
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _ ::: value, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name10
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    )
+    value10
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _, _ ::: value, _, _, _, _, _) = value
+
+instance
+  HasField
+    name11
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    )
+    value11
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _, _, _ ::: value, _, _, _, _) = value
+
+instance
+  HasField
+    name12
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    )
+    value12
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _, _, _, _ ::: value, _, _, _) = value
+
+instance
+  HasField
+    name13
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    )
+    value13
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _, _, _, _, _ ::: value, _, _) = value
+
+instance
+  HasField
+    name14
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    )
+    value14
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _, _, _, _, _, _ ::: value, _) = value
+
+instance
+  HasField
+    name15
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    )
+    value15
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _, _, _, _, _, _, _ ::: value) = value
+
+----- Sixteen parameters field access -----
+
+instance
+  HasField
+    name1
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    , name16 ::: value16
+    )
+    value1
+  where
+  {-# INLINE getField #-}
+  getField (_ ::: value, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name2
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    , name16 ::: value16
+    )
+    value2
+  where
+  {-# INLINE getField #-}
+  getField (_, _ ::: value, _, _, _, _, _, _, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name3
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    , name16 ::: value16
+    )
+    value3
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _ ::: value, _, _, _, _, _, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name4
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    , name16 ::: value16
+    )
+    value4
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _ ::: value, _, _, _, _, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name5
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    , name16 ::: value16
+    )
+    value5
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _ ::: value, _, _, _, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name6
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    , name16 ::: value16
+    )
+    value6
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _ ::: value, _, _, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name7
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    , name16 ::: value16
+    )
+    value7
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _ ::: value, _, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name8
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    , name16 ::: value16
+    )
+    value8
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _ ::: value, _, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name9
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    , name16 ::: value16
+    )
+    value9
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _ ::: value, _, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name10
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    , name16 ::: value16
+    )
+    value10
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _, _ ::: value, _, _, _, _, _, _) = value
+
+instance
+  HasField
+    name11
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    , name16 ::: value16
+    )
+    value11
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _, _, _ ::: value, _, _, _, _, _) = value
+
+instance
+  HasField
+    name12
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    , name16 ::: value16
+    )
+    value12
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _, _, _, _ ::: value, _, _, _, _) = value
+
+instance
+  HasField
+    name13
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    , name16 ::: value16
+    )
+    value13
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _, _, _, _, _ ::: value, _, _, _) = value
+
+instance
+  HasField
+    name14
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    , name16 ::: value16
+    )
+    value14
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _, _, _, _, _, _ ::: value, _, _) = value
+
+instance
+  HasField
+    name15
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    , name16 ::: value16
+    )
+    value15
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _, _, _, _, _, _, _ ::: value, _) = value
+
+instance
+  HasField
+    name16
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    , name16 ::: value16
+    )
+    value16
+  where
+  {-# INLINE getField #-}
+  getField (_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _ ::: value) = value
+
 ----- Struct construction -----
 
 with :: ()
@@ -1038,6 +2890,222 @@ instance
   where
   setField value10 (param1, param2, param3, param4, param5, param6, param7, param8, param9) =
     (param1, param2, param3, param4, param5, param6, param7, param8, param9, name10 ::: value10)
+
+instance
+  SetField
+    name11
+    value11
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    )
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    )
+  where
+  setField value11 (param1, param2, param3, param4, param5, param6, param7, param8, param9, param10) =
+    (param1, param2, param3, param4, param5, param6, param7, param8, param9, param10, name11 ::: value11)
+
+instance
+  SetField
+    name12
+    value12
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    )
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    )
+  where
+  setField value12 (param1, param2, param3, param4, param5, param6, param7, param8, param9, param10, param11) =
+    (param1, param2, param3, param4, param5, param6, param7, param8, param9, param10, param11, name12 ::: value12)
+
+instance
+  SetField
+    name13
+    value13
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    )
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    )
+  where
+  setField value13 (param1, param2, param3, param4, param5, param6, param7, param8, param9, param10, param11, param12) =
+    (param1, param2, param3, param4, param5, param6, param7, param8, param9, param10, param11, param12, name13 ::: value13)
+
+instance
+  SetField
+    name14
+    value14
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    )
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    )
+  where
+  setField value14 (param1, param2, param3, param4, param5, param6, param7, param8, param9, param10, param11, param12, param13) =
+    (param1, param2, param3, param4, param5, param6, param7, param8, param9, param10, param11, param12, param13, name14 ::: value14)
+
+instance
+  SetField
+    name15
+    value15
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    )
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    )
+  where
+  setField value15 (param1, param2, param3, param4, param5, param6, param7, param8, param9, param10, param11, param12, param13, param14) =
+    (param1, param2, param3, param4, param5, param6, param7, param8, param9, param10, param11, param12, param13, param14, name15 ::: value15)
+
+instance
+  SetField
+    name16
+    value16
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    )
+    ( name1 ::: value1
+    , name2 ::: value2
+    , name3 ::: value3
+    , name4 ::: value4
+    , name5 ::: value5
+    , name6 ::: value6
+    , name7 ::: value7
+    , name8 ::: value8
+    , name9 ::: value9
+    , name10 ::: value10
+    , name11 ::: value11
+    , name12 ::: value12
+    , name13 ::: value13
+    , name14 ::: value14
+    , name15 ::: value15
+    , name16 ::: value16
+    )
+  where
+  setField value16 (param1, param2, param3, param4, param5, param6, param7, param8, param9, param10, param11, param12, param13, param14, param15) =
+    (param1, param2, param3, param4, param5, param6, param7, param8, param9, param10, param11, param12, param13, param14, param15, name16 ::: value16)
 
 ----- Function calls -----
 
@@ -1261,3 +3329,255 @@ instance
   {-# INLINE setField #-}
   setField value function (param2, param3, param4, param5, param6, param7, param8, param9, param10) =
     function (name ::: value, param2, param3, param4, param5, param6, param7, param8, param9, param10)
+
+instance
+  (name ~ name1, value ~ value1) =>
+  SetField
+    name
+    value
+    ( ( name1 ::: value1
+      , name2 ::: value2
+      , name3 ::: value3
+      , name4 ::: value4
+      , name5 ::: value5
+      , name6 ::: value6
+      , name7 ::: value7
+      , name8 ::: value8
+      , name9 ::: value9
+      , name10 ::: value10
+      , name11 ::: value11
+      ) ->
+      result
+    )
+    ( ( name2 ::: value2
+      , name3 ::: value3
+      , name4 ::: value4
+      , name5 ::: value5
+      , name6 ::: value6
+      , name7 ::: value7
+      , name8 ::: value8
+      , name9 ::: value9
+      , name10 ::: value10
+      , name11 ::: value11
+      ) ->
+      result
+    )
+  where
+  {-# INLINE setField #-}
+  setField value function (param2, param3, param4, param5, param6, param7, param8, param9, param10, param11) =
+    function (name ::: value, param2, param3, param4, param5, param6, param7, param8, param9, param10, param11)
+
+instance
+  (name ~ name1, value ~ value1) =>
+  SetField
+    name
+    value
+    ( ( name1 ::: value1
+      , name2 ::: value2
+      , name3 ::: value3
+      , name4 ::: value4
+      , name5 ::: value5
+      , name6 ::: value6
+      , name7 ::: value7
+      , name8 ::: value8
+      , name9 ::: value9
+      , name10 ::: value10
+      , name11 ::: value11
+      , name12 ::: value12
+      ) ->
+      result
+    )
+    ( ( name2 ::: value2
+      , name3 ::: value3
+      , name4 ::: value4
+      , name5 ::: value5
+      , name6 ::: value6
+      , name7 ::: value7
+      , name8 ::: value8
+      , name9 ::: value9
+      , name10 ::: value10
+      , name11 ::: value11
+      , name12 ::: value12
+      ) ->
+      result
+    )
+  where
+  {-# INLINE setField #-}
+  setField value function (param2, param3, param4, param5, param6, param7, param8, param9, param10, param11, param12) =
+    function (name ::: value, param2, param3, param4, param5, param6, param7, param8, param9, param10, param11, param12)
+
+instance
+  (name ~ name1, value ~ value1) =>
+  SetField
+    name
+    value
+    ( ( name1 ::: value1
+      , name2 ::: value2
+      , name3 ::: value3
+      , name4 ::: value4
+      , name5 ::: value5
+      , name6 ::: value6
+      , name7 ::: value7
+      , name8 ::: value8
+      , name9 ::: value9
+      , name10 ::: value10
+      , name11 ::: value11
+      , name12 ::: value12
+      , name13 ::: value13
+      ) ->
+      result
+    )
+    ( ( name2 ::: value2
+      , name3 ::: value3
+      , name4 ::: value4
+      , name5 ::: value5
+      , name6 ::: value6
+      , name7 ::: value7
+      , name8 ::: value8
+      , name9 ::: value9
+      , name10 ::: value10
+      , name11 ::: value11
+      , name12 ::: value12
+      , name13 ::: value13
+      ) ->
+      result
+    )
+  where
+  {-# INLINE setField #-}
+  setField value function (param2, param3, param4, param5, param6, param7, param8, param9, param10, param11, param12, param13) =
+    function (name ::: value, param2, param3, param4, param5, param6, param7, param8, param9, param10, param11, param12, param13)
+
+instance
+  (name ~ name1, value ~ value1) =>
+  SetField
+    name
+    value
+    ( ( name1 ::: value1
+      , name2 ::: value2
+      , name3 ::: value3
+      , name4 ::: value4
+      , name5 ::: value5
+      , name6 ::: value6
+      , name7 ::: value7
+      , name8 ::: value8
+      , name9 ::: value9
+      , name10 ::: value10
+      , name11 ::: value11
+      , name12 ::: value12
+      , name13 ::: value13
+      , name14 ::: value14
+      ) ->
+      result
+    )
+    ( ( name2 ::: value2
+      , name3 ::: value3
+      , name4 ::: value4
+      , name5 ::: value5
+      , name6 ::: value6
+      , name7 ::: value7
+      , name8 ::: value8
+      , name9 ::: value9
+      , name10 ::: value10
+      , name11 ::: value11
+      , name12 ::: value12
+      , name13 ::: value13
+      , name14 ::: value14
+      ) ->
+      result
+    )
+  where
+  {-# INLINE setField #-}
+  setField value function (param2, param3, param4, param5, param6, param7, param8, param9, param10, param11, param12, param13, param14) =
+    function (name ::: value, param2, param3, param4, param5, param6, param7, param8, param9, param10, param11, param12, param13, param14)
+
+instance
+  (name ~ name1, value ~ value1) =>
+  SetField
+    name
+    value
+    ( ( name1 ::: value1
+      , name2 ::: value2
+      , name3 ::: value3
+      , name4 ::: value4
+      , name5 ::: value5
+      , name6 ::: value6
+      , name7 ::: value7
+      , name8 ::: value8
+      , name9 ::: value9
+      , name10 ::: value10
+      , name11 ::: value11
+      , name12 ::: value12
+      , name13 ::: value13
+      , name14 ::: value14
+      , name15 ::: value15
+      ) ->
+      result
+    )
+    ( ( name2 ::: value2
+      , name3 ::: value3
+      , name4 ::: value4
+      , name5 ::: value5
+      , name6 ::: value6
+      , name7 ::: value7
+      , name8 ::: value8
+      , name9 ::: value9
+      , name10 ::: value10
+      , name11 ::: value11
+      , name12 ::: value12
+      , name13 ::: value13
+      , name14 ::: value14
+      , name15 ::: value15
+      ) ->
+      result
+    )
+  where
+  {-# INLINE setField #-}
+  setField value function (param2, param3, param4, param5, param6, param7, param8, param9, param10, param11, param12, param13, param14, param15) =
+    function (name ::: value, param2, param3, param4, param5, param6, param7, param8, param9, param10, param11, param12, param13, param14, param15)
+
+instance
+  (name ~ name1, value ~ value1) =>
+  SetField
+    name
+    value
+    ( ( name1 ::: value1
+      , name2 ::: value2
+      , name3 ::: value3
+      , name4 ::: value4
+      , name5 ::: value5
+      , name6 ::: value6
+      , name7 ::: value7
+      , name8 ::: value8
+      , name9 ::: value9
+      , name10 ::: value10
+      , name11 ::: value11
+      , name12 ::: value12
+      , name13 ::: value13
+      , name14 ::: value14
+      , name15 ::: value15
+      , name16 ::: value16
+      ) ->
+      result
+    )
+    ( ( name2 ::: value2
+      , name3 ::: value3
+      , name4 ::: value4
+      , name5 ::: value5
+      , name6 ::: value6
+      , name7 ::: value7
+      , name8 ::: value8
+      , name9 ::: value9
+      , name10 ::: value10
+      , name11 ::: value11
+      , name12 ::: value12
+      , name13 ::: value13
+      , name14 ::: value14
+      , name15 ::: value15
+      , name16 ::: value16
+      ) ->
+      result
+    )
+  where
+  {-# INLINE setField #-}
+  setField value function (param2, param3, param4, param5, param6, param7, param8, param9, param10, param11, param12, param13, param14, param15, param16) =
+    function (name ::: value, param2, param3, param4, param5, param6, param7, param8, param9, param10, param11, param12, param13, param14, param15, param16)
