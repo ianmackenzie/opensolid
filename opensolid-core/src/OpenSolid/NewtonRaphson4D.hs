@@ -19,10 +19,13 @@ magnitude# :: Vector4D# -> Double#
 magnitude# vector# = sqrt# (vector# `dot#` vector#)
 
 solveFrom ::
-  (Number, Number, Number, Number) ->
+  Number ->
+  Number ->
+  Number ->
+  Number ->
   Function ->
   Fuzzy (Number, Number, Number, Number)
-solveFrom (a0, b0, c0, d0) function = do
+solveFrom a0 b0 c0 d0 function = do
   let !(Q# a0#) = a0
   let !(Q# b0#) = b0
   let !(Q# c0#) = c0
@@ -33,15 +36,18 @@ solveFrom (a0, b0, c0, d0) function = do
   solve function inputs0# outputs0# magnitude0# jacobian0#
 
 solveIn ::
-  (Interval Unitless, Interval Unitless, Interval Unitless, Interval Unitless) ->
+  Interval Unitless ->
+  Interval Unitless ->
+  Interval Unitless ->
+  Interval Unitless ->
   Function ->
   Fuzzy (Number, Number, Number, Number)
-solveIn (aRange, bRange, cRange, dRange) function = do
+solveIn aRange bRange cRange dRange function = do
   let a0 = Interval.midpoint aRange
   let b0 = Interval.midpoint bRange
   let c0 = Interval.midpoint cRange
   let d0 = Interval.midpoint dRange
-  (aSolution, bSolution, cSolution, dSolution) <- solveFrom (a0, b0, c0, d0) function
+  (aSolution, bSolution, cSolution, dSolution) <- solveFrom a0 b0 c0 d0 function
   let aValid = unitless (aSolution ^ aRange)
   let bValid = unitless (bSolution ^ bRange)
   let cValid = unitless (cSolution ^ cRange)
