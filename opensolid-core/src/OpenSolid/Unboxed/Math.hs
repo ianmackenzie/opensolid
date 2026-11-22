@@ -24,6 +24,7 @@ module OpenSolid.Unboxed.Math
   , Subtraction# ((-#))
   , Multiplication# ((*#))
   , Division# ((/#))
+  , DotMultiplication# (dot#)
   , (==#)
   , (>#)
   , (<#)
@@ -610,6 +611,59 @@ instance Division# Matrix3D# Double# Matrix3D# where
 instance Division# Matrix4D# Double# Matrix4D# where
   {-# INLINE (/#) #-}
   matrix# /# value# = (1.0## /# value#) *# matrix#
+
+----- DOT MULTIPLICATION -----
+
+class
+  DotMultiplication# (lhs :: TYPE lhsRep) (rhs :: TYPE rhsRep) (result :: TYPE resultRep)
+    | lhs rhs -> result
+  where
+  dot# :: lhs -> rhs -> result
+
+instance DotMultiplication# Vector2D# Vector2D# Double# where
+  {-# INLINE dot# #-}
+  Vector2D# x1# y1# `dot#` Vector2D# x2# y2# =
+    x1# *# x2# +# y1# *# y2#
+
+instance DotMultiplication# Vector2D# VectorBounds2D# Interval# where
+  {-# INLINE dot# #-}
+  Vector2D# x1# y1# `dot#` VectorBounds2D# x2# y2# =
+    x1# *# x2# +# y1# *# y2#
+
+instance DotMultiplication# VectorBounds2D# Vector2D# Interval# where
+  {-# INLINE dot# #-}
+  VectorBounds2D# x1# y1# `dot#` Vector2D# x2# y2# =
+    x1# *# x2# +# y1# *# y2#
+
+instance DotMultiplication# VectorBounds2D# VectorBounds2D# Interval# where
+  {-# INLINE dot# #-}
+  VectorBounds2D# x1# y1# `dot#` VectorBounds2D# x2# y2# =
+    x1# *# x2# +# y1# *# y2#
+
+instance DotMultiplication# Vector3D# Vector3D# Double# where
+  {-# INLINE dot# #-}
+  Vector3D# r1# f1# u1# `dot#` Vector3D# r2# f2# u2# =
+    r1# *# r2# +# f1# *# f2# +# u1# *# u2#
+
+instance DotMultiplication# Vector3D# VectorBounds3D# Interval# where
+  {-# INLINE dot# #-}
+  Vector3D# r1# f1# u1# `dot#` VectorBounds3D# r2# f2# u2# =
+    r1# *# r2# +# f1# *# f2# +# u1# *# u2#
+
+instance DotMultiplication# VectorBounds3D# Vector3D# Interval# where
+  {-# INLINE dot# #-}
+  VectorBounds3D# r1# f1# u1# `dot#` Vector3D# r2# f2# u2# =
+    r1# *# r2# +# f1# *# f2# +# u1# *# u2#
+
+instance DotMultiplication# VectorBounds3D# VectorBounds3D# Interval# where
+  {-# INLINE dot# #-}
+  VectorBounds3D# r1# f1# u1# `dot#` VectorBounds3D# r2# f2# u2# =
+    r1# *# r2# +# f1# *# f2# +# u1# *# u2#
+
+instance DotMultiplication# Vector4D# Vector4D# Double# where
+  {-# INLINE dot# #-}
+  Vector4D# a1# b1# c1# d1# `dot#` Vector4D# a2# b2# c2# d2# =
+    a1# *# a2# +# b1# *# b2# +# c1# *# c2# +# d1# *# d2#
 
 ----- COMPARISON -----
 
