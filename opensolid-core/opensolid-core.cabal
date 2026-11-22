@@ -176,6 +176,7 @@ library
     OpenSolid.Monad
     OpenSolid.NewtonRaphson.Curve
     OpenSolid.NewtonRaphson.Surface
+    OpenSolid.NewtonRaphson4D
     OpenSolid.NonEmpty
     OpenSolid.Nonzero
     OpenSolid.Number
