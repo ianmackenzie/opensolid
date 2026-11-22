@@ -531,6 +531,20 @@ instance Multiplication# Matrix4D# Double# Matrix4D# where
   {-# INLINE (*#) #-}
   matrix# *# value# = value# *# matrix#
 
+instance Multiplication# Matrix4D# Vector4D# Vector4D# where
+  {-# INLINEABLE (*#) #-}
+  Matrix4D#
+    (# m11#, m12#, m13#, m14# #)
+    (# m21#, m22#, m23#, m24# #)
+    (# m31#, m32#, m33#, m34# #)
+    (# m41#, m42#, m43#, m44# #)
+    *# Vector4D# a# b# c# d# =
+      Vector4D#
+        (m11# *# a# +# m12# *# b# +# m13# *# c# +# m14# *# d#)
+        (m21# *# a# +# m22# *# b# +# m23# *# c# +# m24# *# d#)
+        (m31# *# a# +# m32# *# b# +# m33# *# c# +# m34# *# d#)
+        (m41# *# a# +# m42# *# b# +# m43# *# c# +# m44# *# d#)
+
 ----- DIVISION -----
 
 class
