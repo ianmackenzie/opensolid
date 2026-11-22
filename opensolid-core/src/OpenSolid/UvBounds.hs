@@ -7,6 +7,7 @@ module OpenSolid.UvBounds
   , bottomEdge
   , topEdge
   , constant
+  , centerPoint
   )
 where
 
@@ -43,3 +44,6 @@ topEdge = UvBounds Interval.unit (Interval.constant 1.0)
 
 constant :: UvPoint -> UvBounds
 constant = Bounds2D.constant
+
+centerPoint :: UvBounds -> UvPoint
+centerPoint = Bounds2D.centerPoint
