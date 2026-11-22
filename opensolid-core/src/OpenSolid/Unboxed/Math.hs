@@ -534,6 +534,28 @@ instance Multiplication# Matrix4D# Double# Matrix4D# where
   {-# INLINE (*#) #-}
   matrix# *# value# = value# *# matrix#
 
+instance Multiplication# Matrix2D# Vector2D# Vector2D# where
+  {-# INLINE (*#) #-}
+  Matrix2D#
+    (# m11#, m12# #)
+    (# m21#, m22# #)
+    *# Vector2D# a# b# =
+      Vector2D#
+        (m11# *# a# +# m12# *# b#)
+        (m21# *# a# +# m22# *# b#)
+
+instance Multiplication# Matrix3D# Vector3D# Vector3D# where
+  {-# INLINEABLE (*#) #-}
+  Matrix3D#
+    (# m11#, m12#, m13# #)
+    (# m21#, m22#, m23# #)
+    (# m31#, m32#, m33# #)
+    *# Vector3D# a# b# c# =
+      Vector3D#
+        (m11# *# a# +# m12# *# b# +# m13# *# c#)
+        (m21# *# a# +# m22# *# b# +# m23# *# c#)
+        (m31# *# a# +# m32# *# b# +# m33# *# c#)
+
 instance Multiplication# Matrix4D# Vector4D# Vector4D# where
   {-# INLINEABLE (*#) #-}
   Matrix4D#
