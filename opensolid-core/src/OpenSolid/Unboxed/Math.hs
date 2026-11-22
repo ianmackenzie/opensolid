@@ -10,6 +10,7 @@ module OpenSolid.Unboxed.Math
   , Interval# (Interval#)
   , Vector2D# (Vector2D#)
   , Vector3D# (Vector3D#)
+  , Vector4D# (Vector4D#)
   , VectorBounds2D# (VectorBounds2D#)
   , VectorBounds3D# (VectorBounds3D#)
   , Matrix2D# (Matrix2D#)
@@ -114,6 +115,13 @@ pattern Vector3D# :: Double# -> Double# -> Double# -> Vector3D#
 pattern Vector3D# r# f# u# = Vector3D_ (# r#, f#, u# #)
 
 {-# COMPLETE Vector3D# #-}
+
+newtype Vector4D# = Vector4D_ (# Double#, Double#, Double#, Double# #)
+{-# INLINE Vector4D# #-}
+pattern Vector4D# :: Double# -> Double# -> Double# -> Double# -> Vector4D#
+pattern Vector4D# a# b# c# d# = Vector4D_ (# a#, b#, c#, d# #)
+
+{-# COMPLETE Vector4D# #-}
 
 newtype VectorBounds2D# = VectorBounds2D_ (# Interval#, Interval# #)
 {-# INLINE VectorBounds2D# #-}
@@ -229,6 +237,10 @@ instance Negation# Vector3D# where
   {-# INLINE negate# #-}
   negate# (Vector3D# r# f# u#) = Vector3D# (negate# r#) (negate# f#) (negate# u#)
 
+instance Negation# Vector4D# where
+  {-# INLINE negate# #-}
+  negate# (Vector4D# a# b# c# d#) = Vector4D# (negate# a#) (negate# b#) (negate# c#) (negate# d#)
+
 instance Negation# VectorBounds2D# where
   {-# INLINE negate# #-}
   negate# (VectorBounds2D# x# y#) = VectorBounds2D# (negate# x#) (negate# y#)
@@ -299,6 +311,11 @@ instance Addition# VectorBounds3D# VectorBounds3D# VectorBounds3D# where
   VectorBounds3D# r1# f1# u1# +# VectorBounds3D# r2# f2# u2# =
     VectorBounds3D# (r1# +# r2#) (f1# +# f2#) (u1# +# u2#)
 
+instance Addition# Vector4D# Vector4D# Vector4D# where
+  {-# INLINE (+#) #-}
+  Vector4D# a1# b1# c1# d1# +# Vector4D# a2# b2# c2# d2# =
+    Vector4D# (a1# +# a2#) (b1# +# b2#) (c1# +# c2#) (d1# +# d2#)
+
 ----- SUBTRACTION -----
 
 class
@@ -360,6 +377,11 @@ instance Subtraction# VectorBounds3D# VectorBounds3D# VectorBounds3D# where
   {-# INLINE (-#) #-}
   VectorBounds3D# r1# f1# u1# -# VectorBounds3D# r2# f2# u2# =
     VectorBounds3D# (r1# -# r2#) (f1# -# f2#) (u1# -# u2#)
+
+instance Subtraction# Vector4D# Vector4D# Vector4D# where
+  {-# INLINE (-#) #-}
+  Vector4D# a1# b1# c1# d1# -# Vector4D# a2# b2# c2# d2# =
+    Vector4D# (a1# -# a2#) (b1# -# b2#) (c1# -# c2#) (d1# -# d2#)
 
 ----- MULTIPLICATION -----
 
