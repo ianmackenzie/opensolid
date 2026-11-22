@@ -48,6 +48,9 @@ module OpenSolid.Unboxed.Math
   , hypot3#
   , hull3#
   , hull4#
+  , columns2D#
+  , columns3D#
+  , columns4D#
   , determinantBounds2D#
   , determinantBounds3D#
   , determinant2D#
@@ -924,6 +927,31 @@ determinant2D# matrix# = do
            (# m21#, m22# #)
          ) = matrix#
   m11# *# m22# -# m12# *# m21#
+
+columns2D# :: Vector2D# -> Vector2D# -> Matrix2D#
+columns2D# (Vector2D# m11# m21#) (Vector2D# m12# m22#) =
+  Matrix2D#
+    (# m11#, m12# #)
+    (# m21#, m22# #)
+
+columns3D# :: Vector3D# -> Vector3D# -> Vector3D# -> Matrix3D#
+columns3D# (Vector3D# m11# m21# m31#) (Vector3D# m12# m22# m32#) (Vector3D# m13# m23# m33#) =
+  Matrix3D#
+    (# m11#, m12#, m13# #)
+    (# m21#, m22#, m23# #)
+    (# m31#, m32#, m33# #)
+
+columns4D# :: Vector4D# -> Vector4D# -> Vector4D# -> Vector4D# -> Matrix4D#
+columns4D#
+  (Vector4D# m11# m21# m31# m41#)
+  (Vector4D# m12# m22# m32# m42#)
+  (Vector4D# m13# m23# m33# m43#)
+  (Vector4D# m14# m24# m34# m44#) =
+    Matrix4D#
+      (# m11#, m12#, m13#, m14# #)
+      (# m21#, m22#, m23#, m24# #)
+      (# m31#, m32#, m33#, m34# #)
+      (# m41#, m42#, m43#, m44# #)
 
 {-# INLINE determinantBounds2D# #-}
 determinantBounds2D# :: MatrixBounds2D# -> Interval#
