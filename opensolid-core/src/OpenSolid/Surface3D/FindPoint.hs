@@ -7,7 +7,7 @@ import OpenSolid.Bag3D qualified as Bag3D
 import OpenSolid.Bisection qualified as Bisection
 import OpenSolid.Curve3D qualified as Curve3D
 import OpenSolid.List qualified as List
-import OpenSolid.NewtonRaphson.Surface qualified as NewtonRaphson.Surface
+import OpenSolid.NewtonRaphson2D qualified as NewtonRaphson2D
 import OpenSolid.NonEmpty qualified as NonEmpty
 import OpenSolid.Point3D (Point3D)
 import OpenSolid.Prelude
@@ -22,8 +22,8 @@ import OpenSolid.SurfacePoint3D (SurfacePoint3D)
 import OpenSolid.SurfacePoint3D qualified as SurfacePoint3D
 import OpenSolid.UvBag (UvBag)
 import OpenSolid.UvBag qualified as UvBag
-import OpenSolid.UvBounds (UvBounds)
-import OpenSolid.UvPoint (UvPoint)
+import OpenSolid.UvBounds (UvBounds, data UvBounds)
+import OpenSolid.UvPoint (UvPoint, data UvPoint)
 import OpenSolid.UvRegion qualified as UvRegion
 
 findPoint :: Tolerance Meters => Point3D space -> Surface3D space -> List (SurfacePoint3D space)
@@ -74,7 +74,9 @@ findInteriorSolution ::
   Maybe (SurfacePoint3D space)
 findInteriorSolution point surface = do
   let (du, dv) = Surface3D.partialDerivatives surface
-  let evaluateNewtonRaphson uvPoint = (# surface @ uvPoint - point, du @ uvPoint, dv @ uvPoint #)
+  let newtonRaphsonFunction =
+        NewtonRaphson2D.function3D \uvPoint ->
+          (# surface @ uvPoint - point, du @ uvPoint, dv @ uvPoint #)
   let domain = Surface3D.domain surface
   let isDistant segment = not (point ^ Segment.range segment)
   let isExterior uvRange =
@@ -93,7 +95,9 @@ findInteriorSolution point surface = do
   let resolvedSolution UniqueSolution segment
         | isDistant segment || isExterior segment.domain = Resolved Nothing
         | otherwise = do
-            uvPoint <- NewtonRaphson.Surface.solveIn segment.domain evaluateNewtonRaphson
+            let UvBounds uRange vRange = segment.domain
+            (uValue, vValue) <- NewtonRaphson2D.solveIn uRange vRange newtonRaphsonFunction
+            let uvPoint = UvPoint uValue vValue
             let surfacePoint = SurfacePoint3D.Pin $ Surface3D.Pin.with {uvPoint, point}
             Resolved (if isInteriorSolution uvPoint then Just surfacePoint else Nothing)
   Bisection.find resolvedSolution (Queue.fromBag candidates)
