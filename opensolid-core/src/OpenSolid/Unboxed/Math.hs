@@ -32,6 +32,8 @@ module OpenSolid.Unboxed.Math
   , equalWithin#
   , (&&#)
   , (||#)
+  , ClampTo# (clampTo#)
+  , Midpoint# (midpoint#)
   , Diameter# (diameter#)
   , Exclusion# (exclusion#)
   , inclusion#
@@ -840,6 +842,51 @@ infixr 3 &&#
 Bool# first# ||# Bool# second# = Bool# (GHC.Exts.orI# first# second#)
 
 infixr 2 ||#
+
+----- CLAMP TO -----
+
+class ClampTo# (b :: TYPE bRep) (a :: TYPE aRep) where
+  clampTo# :: b -> a -> a
+
+instance ClampTo# Interval# Double# where
+  {-# INLINE clampTo# #-}
+  clampTo# (Interval## low# high#) value# =
+    case value# <# low# of
+      True# -> low#
+      False# -> case value# ># high# of
+        True# -> high#
+        False# -> value#
+
+instance ClampTo# Vector2I# Vector2D# where
+  {-# INLINE clampTo# #-}
+  clampTo# (Vector2I## xInterval# yInterval#) (Vector2D## xValue# yValue#) =
+    Vector2D## (clampTo# xInterval# xValue#) (clampTo# yInterval# yValue#)
+
+instance ClampTo# Vector3I# Vector3D# where
+  {-# INLINE clampTo# #-}
+  clampTo# (Vector3I## rInterval# gInterval# bInterval#) (Vector3D## rValue# gValue# bValue#) =
+    Vector3D##
+      (clampTo# rInterval# rValue#)
+      (clampTo# gInterval# gValue#)
+      (clampTo# bInterval# bValue#)
+
+----- MIDPOINT -----
+
+class Midpoint# (a :: TYPE aRep) (b :: TYPE bRep) | a -> b where
+  midpoint# :: a -> b
+
+instance Midpoint# Interval# Double# where
+  {-# INLINE midpoint# #-}
+  midpoint# (Interval## low# high#) = 0.5## *# (low# +# high#)
+
+instance Midpoint# Vector2I# Vector2D# where
+  {-# INLINE midpoint# #-}
+  midpoint# (Vector2I## x# y#) = Vector2D## (midpoint# x#) (midpoint# y#)
+
+instance Midpoint# Vector3I# Vector3D# where
+  {-# INLINE midpoint# #-}
+  midpoint# (Vector3I## r# g# b#) =
+    Vector3D## (midpoint# r#) (midpoint# g#) (midpoint# b#)
 
 ----- DIAMETER -----
 
