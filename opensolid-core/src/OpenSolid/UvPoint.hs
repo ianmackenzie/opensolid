@@ -1,6 +1,7 @@
 module OpenSolid.UvPoint
   ( UvPoint
   , data UvPoint
+  , data UvPoint#
   , bottomLeft
   , bottomRight
   , topLeft
@@ -27,11 +28,17 @@ import OpenSolid.Parameter qualified as Parameter
 import OpenSolid.Point2D (Point2D (Point2D))
 import OpenSolid.Point2D qualified as Point2D
 import OpenSolid.Prelude
+import OpenSolid.Primitives (Point2D (Point2D#))
 import OpenSolid.Quadrature qualified as Quadrature
 import OpenSolid.Random qualified as Random
+import OpenSolid.Unboxed.Math
 
 -- | A point in UV parameter space.
 type UvPoint = Point2D Unitless
+
+{-# INLINE UvPoint# #-}
+pattern UvPoint# :: Double# -> Double# -> UvPoint
+pattern UvPoint# u# v# = Point2D# u# v#
 
 {-# COMPLETE UvPoint #-}
 
