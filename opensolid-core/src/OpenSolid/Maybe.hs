@@ -7,6 +7,7 @@ module OpenSolid.Maybe
   , sequence
   , isJust
   , isNothing
+  , withDefault
   )
 where
 
@@ -44,3 +45,8 @@ isJust Nothing = False
 isNothing :: Maybe a -> Bool
 isNothing Nothing = True
 isNothing (Just _) = False
+
+{-# INLINE withDefault #-}
+withDefault :: a -> Maybe a -> a
+withDefault _ (Just value) = value
+withDefault fallback Nothing = fallback
