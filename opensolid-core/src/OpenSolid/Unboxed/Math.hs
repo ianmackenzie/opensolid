@@ -67,6 +67,8 @@ module OpenSolid.Unboxed.Math
   , inverse2D#
   , inverse3D#
   , inverse4D#
+  , inverse2I#
+  , inverse3I#
   , interpolateFrom#
   , quadraticBezier#
   , cubicBezier#
@@ -1362,6 +1364,81 @@ inverse4D# matrix# = do
     (# cofactor12#, cofactor22#, cofactor32#, cofactor42# #)
     (# cofactor13#, cofactor23#, cofactor33#, cofactor43# #)
     (# cofactor14#, cofactor24#, cofactor34#, cofactor44# #)
+    /# determinant#
+
+{-# INLINE inverse2I# #-}
+inverse2I# :: Matrix2I# -> Matrix2I#
+inverse2I# matrix# = do
+  let Matrix2I##
+        (# m11#, m12# #)
+        (# m21#, m22# #) = matrix#
+  Matrix2I##
+    (# m22#, negate# m12# #)
+    (# negate# m21#, m11# #)
+    /# determinant2I# matrix#
+
+inverse3I# :: Matrix3I# -> Matrix3I#
+inverse3I# matrix# = do
+  let Matrix3I##
+        (# m11#, m12#, m13# #)
+        (# m21#, m22#, m23# #)
+        (# m31#, m32#, m33# #) = matrix#
+  let cofactor11# =
+        determinant2I# $
+          Matrix2I##
+            (# m22#, m23# #)
+            (# m32#, m33# #)
+  let cofactor12# =
+        negate# $
+          determinant2I# $
+            Matrix2I##
+              (# m21#, m23# #)
+              (# m31#, m33# #)
+  let cofactor13# =
+        determinant2I# $
+          Matrix2I##
+            (# m21#, m22# #)
+            (# m31#, m32# #)
+  let cofactor21# =
+        negate# $
+          determinant2I# $
+            Matrix2I##
+              (# m12#, m13# #)
+              (# m32#, m33# #)
+  let cofactor22# =
+        determinant2I# $
+          Matrix2I##
+            (# m11#, m13# #)
+            (# m31#, m33# #)
+  let cofactor23# =
+        negate# $
+          determinant2I# $
+            Matrix2I##
+              (# m11#, m12# #)
+              (# m31#, m32# #)
+  let cofactor31# =
+        determinant2I# $
+          Matrix2I##
+            (# m12#, m13# #)
+            (# m22#, m23# #)
+  let cofactor32# =
+        negate# $
+          determinant2I# $
+            Matrix2I##
+              (# m11#, m13# #)
+              (# m21#, m23# #)
+  let cofactor33# =
+        determinant2I# $
+          Matrix2I##
+            (# m11#, m12# #)
+            (# m21#, m22# #)
+  -- Expansion along first column
+  let determinant# = m11# *# cofactor11# +# m21# *# cofactor21# +# m31# *# cofactor31#
+  -- Inverse is transpose of cofactor matrix divided by determinant
+  Matrix3I##
+    (# cofactor11#, cofactor21#, cofactor31# #)
+    (# cofactor12#, cofactor22#, cofactor32# #)
+    (# cofactor13#, cofactor23#, cofactor33# #)
     /# determinant#
 
 {-# INLINE interpolateFrom# #-}
