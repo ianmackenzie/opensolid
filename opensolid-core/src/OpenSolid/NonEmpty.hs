@@ -87,6 +87,8 @@ module OpenSolid.NonEmpty
   , random
   , shuffle
   , pairwise
+  , pairwiseAll
+  , pairwiseAny
   )
 where
 
@@ -457,3 +459,17 @@ shuffle original = do
 pairwise :: (a -> b -> c) -> NonEmpty a -> NonEmpty b -> NonEmpty c
 pairwise function nonEmptyA nonEmptyB =
   combine (\itemA -> map (function itemA) nonEmptyB) nonEmptyA
+
+{-# INLINEABLE pairwiseAll #-}
+pairwiseAll :: (a -> b -> Bool) -> NonEmpty a -> NonEmpty b -> Bool
+pairwiseAll function nonEmptyA nonEmptyB =
+  nonEmptyA & all \itemA ->
+    nonEmptyB & all \itemB ->
+      function itemA itemB
+
+{-# INLINEABLE pairwiseAny #-}
+pairwiseAny :: (a -> b -> Bool) -> NonEmpty a -> NonEmpty b -> Bool
+pairwiseAny function nonEmptyA nonEmptyB =
+  nonEmptyA & any \itemA ->
+    nonEmptyB & any \itemB ->
+      function itemA itemB
