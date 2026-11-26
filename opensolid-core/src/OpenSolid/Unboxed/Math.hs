@@ -44,6 +44,12 @@ module OpenSolid.Unboxed.Math
   , max#
   , min#
   , abs#
+  , sin#
+  , cos#
+  , tan#
+  , asin#
+  , acos#
+  , atan#
   , hypot2#
   , hypot3#
   , hull3#
@@ -922,6 +928,30 @@ min# a# b# =
 {-# INLINE abs# #-}
 abs# :: Double# -> Double#
 abs# = GHC.Exts.fabsDouble#
+
+{-# INLINE sin# #-}
+sin# :: Double# -> Double#
+sin# = GHC.Exts.sinDouble#
+
+{-# INLINE cos# #-}
+cos# :: Double# -> Double#
+cos# = GHC.Exts.cosDouble#
+
+{-# INLINE tan# #-}
+tan# :: Double# -> Double#
+tan# = GHC.Exts.tanDouble#
+
+{-# INLINE asin# #-}
+asin# :: Double# -> Double#
+asin# = GHC.Exts.asinDouble#
+
+{-# INLINE acos# #-}
+acos# :: Double# -> Double#
+acos# = GHC.Exts.acosDouble#
+
+{-# INLINE atan# #-}
+atan# :: Double# -> Double#
+atan# = GHC.Exts.atanDouble#
 
 {-# INLINE hypot2# #-}
 hypot2# :: Double# -> Double# -> Double#
