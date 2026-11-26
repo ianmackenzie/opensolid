@@ -1,5 +1,6 @@
 module OpenSolid.Fuzzy
   ( Fuzzy (Resolved, Unresolved)
+  , sequence
   , collect
   , oneOf
   , map
@@ -21,6 +22,9 @@ isResolved Unresolved = False
 
 map :: (a -> b) -> Fuzzy a -> Fuzzy b
 map = Prelude.fmap
+
+sequence :: Traversable list => list (Fuzzy a) -> Fuzzy (list a)
+sequence = Prelude.sequence
 
 collect :: Traversable list => (a -> Fuzzy b) -> list a -> Fuzzy (list b)
 collect = Prelude.mapM
