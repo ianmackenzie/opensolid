@@ -10,6 +10,7 @@ module OpenSolid.Queue
   , length
   , push
   , pop
+  , extend
   , map
   )
 where
@@ -58,6 +59,9 @@ pop (Queue n [] (NonEmpty tail)) = do
   let (first :| rest) = NonEmpty.reverse tail
   Just (first, Queue (n - 1) rest [])
 pop (Queue _ [] []) = Nothing
+
+extend :: Foldable list => Queue a -> list a -> Queue a
+extend queue items = queue & forEach items push
 
 map :: (a -> b) -> Queue a -> Queue b
 map function (Queue n head tail) = Queue n (List.map function head) (List.map function tail)
