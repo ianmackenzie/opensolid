@@ -13,9 +13,11 @@ where
 import OpenSolid.Prelude
 import Prelude qualified
 
+{-# INLINE map #-}
 map :: (a -> b) -> Maybe a -> Maybe b
 map = Prelude.fmap
 
+{-# INLINE map2 #-}
 map2 :: (a -> b -> c) -> Maybe a -> Maybe b -> Maybe c
 map2 function (Just first) (Just second) = Just (function first second)
 map2 _ Nothing _ = Nothing
@@ -33,10 +35,12 @@ collect = Prelude.mapM
 sequence :: Traversable list => list (Maybe a) -> Maybe (list a)
 sequence = Prelude.sequence
 
+{-# INLINE isJust #-}
 isJust :: Maybe a -> Bool
 isJust (Just _) = True
 isJust Nothing = False
 
+{-# INLINE isNothing #-}
 isNothing :: Maybe a -> Bool
 isNothing Nothing = True
 isNothing (Just _) = False
