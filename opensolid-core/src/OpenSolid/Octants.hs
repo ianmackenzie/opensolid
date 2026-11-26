@@ -18,14 +18,14 @@ import OpenSolid.Prelude
 import Prelude qualified
 
 data Octants a = Octants
-  { bottomBackLeft :: a
-  , bottomBackRight :: a
-  , bottomFrontLeft :: a
-  , bottomFrontRight :: a
-  , topBackLeft :: a
-  , topBackRight :: a
-  , topFrontLeft :: a
-  , topFrontRight :: a
+  { bottomBackLeft :: ~a
+  , bottomBackRight :: ~a
+  , bottomFrontLeft :: ~a
+  , bottomFrontRight :: ~a
+  , topBackLeft :: ~a
+  , topBackRight :: ~a
+  , topFrontLeft :: ~a
+  , topFrontRight :: ~a
   }
 
 instance Foldable Octants where
