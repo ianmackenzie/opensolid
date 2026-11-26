@@ -32,6 +32,7 @@ module OpenSolid.Direction3D
   , rotateAround
   , mirrorAcross
   , random
+  , compromise
   )
 where
 
@@ -211,3 +212,15 @@ random = do
   let cosPhi = Angle.cos phi
   let vector = Vector3D (cosPhi * Angle.cos theta) (cosPhi * Angle.sin theta) (Angle.sin phi)
   Random.return (Unit3D vector)
+
+{-| Choose a direction that is maximally parallel to the two given directions.
+
+This is effectively the 'mean' of the two directions
+(the re-normalized sum of the two unit vectors)
+after flipping the second direction (if necessary)
+to have a non-negative dot product with the first.
+-}
+compromise :: Direction3D space -> Direction3D space -> Direction3D space
+compromise (Unit3D first) (Unit3D second) = do
+  let sum = if first `dot` second >= 0.0 then first + second else first - second
+  Unit3D (sum / Vector3D.magnitude sum)
