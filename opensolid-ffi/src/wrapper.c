@@ -12,29 +12,29 @@
 // Called from client libraries to initialize the Haskell runtime
 void
 opensolid_init() {
-  // Set up RTS options to enable using multiple OS threads
-  int argc = 4;
-  char** argv = malloc(argc * sizeof(char*));
-  argv[0] = "opensolid-ffi";
-  argv[1] = "+RTS";
-  argv[2] = "-N";
-  argv[3] = "-RTS";
-
-  // Configure the runtime to accept "unsafe" options such as -N
-  // (safe because we're not actually forwarding any external/user arguments,
-  // just passing the hardcoded ones above)
+  // Set up RTS options
   RtsConfig rtsConfig = defaultRtsConfig;
-  rtsConfig.rts_opts_enabled = RtsOptsAll;
-  hs_init_ghc(&argc, &argv, rtsConfig);
-
-  // Clean up
-  free(argv);
-}
-
-// Called from client libraries to finalize the Haskell runtime
-void
-opensolid_exit() {
-  hs_exit();
+  // Ignore GHCRTS environment variable
+  rtsConfig.rts_opts_enabled = RtsOptsIgnoreAll;
+  rtsConfig.rts_opts =
+    // Allow using multiple OS threads
+    "-N "
+    // Disable idle GC (since host may not be idle even if the Haskell runtime is)
+    "-I0 "
+    // Don't catch Ctrl-C etc. (let host runtime handle that)
+    "--install-signal-handlers=no "
+    // Don't catch segfaults etc. on Windows (let host runtime handle that)
+    "--install-seh-handlers=no "
+#if defined(_WIN32)
+    // Don't generate crash dumps on Windows
+    // (since crash dump generation requires SEH handlers, disabled above)
+    "--generate-crash-dumps=no "
+#endif
+    ;
+  int argc = 1;
+  char* argv[] = {"opensolid-ffi", NULL};
+  char** pargv = argv;
+  hs_init_ghc(&argc, &pargv, rtsConfig);
 }
 
 // Called from client libraries to dynamically allocate memory,

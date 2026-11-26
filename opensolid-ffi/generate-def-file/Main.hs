@@ -10,7 +10,6 @@ main :: IO ()
 main = do
   let builtins =
         [ "opensolid_init"
-        , "opensolid_exit"
         , "opensolid_malloc"
         , "opensolid_free"
         , "opensolid_release"
