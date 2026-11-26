@@ -590,6 +590,50 @@ instance Multiplication# Matrix4D# Vector4D# Vector4D# where
         (m31# *# a# +# m32# *# b# +# m33# *# c# +# m34# *# d#)
         (m41# *# a# +# m42# *# b# +# m43# *# c# +# m44# *# d#)
 
+instance Multiplication# Matrix2I# Vector2D# Vector2I# where
+  {-# INLINE (*#) #-}
+  Matrix2I##
+    (# m11#, m12# #)
+    (# m21#, m22# #)
+    *# Vector2D## a# b# =
+      Vector2I##
+        (m11# *# a# +# m12# *# b#)
+        (m21# *# a# +# m22# *# b#)
+
+instance Multiplication# Matrix3I# Vector3D# Vector3I# where
+  {-# INLINEABLE (*#) #-}
+  Matrix3I##
+    (# m11#, m12#, m13# #)
+    (# m21#, m22#, m23# #)
+    (# m31#, m32#, m33# #)
+    *# Vector3D## a# b# c# =
+      Vector3I##
+        (m11# *# a# +# m12# *# b# +# m13# *# c#)
+        (m21# *# a# +# m22# *# b# +# m23# *# c#)
+        (m31# *# a# +# m32# *# b# +# m33# *# c#)
+
+instance Multiplication# Matrix2I# Vector2I# Vector2I# where
+  {-# INLINE (*#) #-}
+  Matrix2I##
+    (# m11#, m12# #)
+    (# m21#, m22# #)
+    *# Vector2I## a# b# =
+      Vector2I##
+        (m11# *# a# +# m12# *# b#)
+        (m21# *# a# +# m22# *# b#)
+
+instance Multiplication# Matrix3I# Vector3I# Vector3I# where
+  {-# INLINEABLE (*#) #-}
+  Matrix3I##
+    (# m11#, m12#, m13# #)
+    (# m21#, m22#, m23# #)
+    (# m31#, m32#, m33# #)
+    *# Vector3I## a# b# c# =
+      Vector3I##
+        (m11# *# a# +# m12# *# b# +# m13# *# c#)
+        (m21# *# a# +# m22# *# b# +# m23# *# c#)
+        (m31# *# a# +# m32# *# b# +# m33# *# c#)
+
 ----- DIVISION -----
 
 class
@@ -670,6 +714,26 @@ instance Division# Matrix3D# Double# Matrix3D# where
 instance Division# Matrix4D# Double# Matrix4D# where
   {-# INLINE (/#) #-}
   matrix# /# value# = (1.0## /# value#) *# matrix#
+
+instance Division# Matrix2I# Interval# Matrix2I# where
+  Matrix2I##
+    (# m11#, m12# #)
+    (# m21#, m22# #)
+    /# interval# =
+      Matrix2I##
+        (# m11# /# interval#, m12# /# interval# #)
+        (# m21# /# interval#, m22# /# interval# #)
+
+instance Division# Matrix3I# Interval# Matrix3I# where
+  Matrix3I##
+    (# m11#, m12#, m13# #)
+    (# m21#, m22#, m23# #)
+    (# m31#, m32#, m33# #)
+    /# interval# =
+      Matrix3I##
+        (# m11# /# interval#, m12# /# interval#, m13# /# interval# #)
+        (# m21# /# interval#, m22# /# interval#, m23# /# interval# #)
+        (# m31# /# interval#, m32# /# interval#, m33# /# interval# #)
 
 ----- DOT MULTIPLICATION -----
 
