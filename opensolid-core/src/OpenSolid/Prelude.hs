@@ -79,6 +79,7 @@ module OpenSolid.Prelude
 where
 
 import Control.Exception (Exception, assert)
+import Data.Bits qualified
 import Data.Coerce
 import Data.Function ((&))
 import Data.Function qualified
@@ -294,7 +295,8 @@ infixr 8 **
 
 instance Exponentiation Int Int Int where
   {-# INLINE (**) #-}
-  (**) = (Prelude.^)
+  2 ** n = 1 `Data.Bits.shiftL` n
+  m ** n = m Prelude.^ n
 
 instance Exponentiation Number Number Number where
   {-# INLINE (**) #-}
@@ -302,7 +304,9 @@ instance Exponentiation Number Number Number where
 
 instance Exponentiation Number Int Number where
   {-# INLINE (**) #-}
-  (**) = (Prelude.^^)
+  x ** n
+    | n >= 0 = x Prelude.^ n
+    | otherwise = 1.0 / x Prelude.^ -n
 
 ----- Tolerance -----
 
