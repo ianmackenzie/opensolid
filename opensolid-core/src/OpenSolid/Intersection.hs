@@ -8,7 +8,7 @@ import OpenSolid.Prelude
 import OpenSolid.Queue (Queue)
 import OpenSolid.Queue qualified as Queue
 
-data Problem intersection where
+data Problem solution where
   Problem ::
     Bisection.Segment segment domain =>
     { boundaryTangentSubdomains :: Bag domain boundarySegment
@@ -16,12 +16,12 @@ data Problem intersection where
     , searchTree :: segment
     , resolveTangent :: segment -> Fuzzy (Maybe tangentTag)
     , resolveCrossing :: segment -> Fuzzy (Maybe crossingTag)
-    , solveTangent :: Queue (Bisection.Tagged tangentTag segment) -> List intersection
-    , solveCrossing :: Queue (Bisection.Tagged crossingTag segment) -> List intersection
+    , solveTangent :: Queue (Bisection.Tagged tangentTag segment) -> List solution
+    , solveCrossing :: Queue (Bisection.Tagged crossingTag segment) -> List solution
     } ->
-    Problem intersection
+    Problem solution
 
-solveInterior :: Problem intersection -> List intersection
+solveInterior :: Problem solution -> List solution
 solveInterior
   Problem
     { boundaryTangentSubdomains
