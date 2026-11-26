@@ -8,7 +8,8 @@ module OpenSolid.VectorBounds3D
   , unerase
   , aggregate2
   , aggregate3
-  , aggregateN
+  , aggregate
+  , aggregateOf
   , hull2
   , hull3
   , hull4
@@ -159,36 +160,42 @@ aggregate3 (VectorBounds3D x1 y1 z1) (VectorBounds3D x2 y2 z2) (VectorBounds3D x
     (Interval.aggregate3 y1 y2 y3)
     (Interval.aggregate3 z1 z2 z3)
 
+{-# INLINE aggregate #-}
+aggregate :: NonEmpty (VectorBounds3D units space) -> VectorBounds3D units space
+aggregate = aggregateOf id
+
 -- | Construct a vector bounding box containing all vector bounding boxes in the given list.
-aggregateN :: NonEmpty (VectorBounds3D units space) -> VectorBounds3D units space
-aggregateN (first :| rest) = do
-  let VectorBounds3D# x# y# z# = first
+aggregateOf :: (a -> VectorBounds3D units space) -> NonEmpty a -> VectorBounds3D units space
+aggregateOf function (first :| rest) = do
+  let VectorBounds3D# x# y# z# = function first
   let Interval## xLow# xHigh# = x#
   let Interval## yLow# yHigh# = y#
   let Interval## zLow# zHigh# = z#
-  aggregateImpl xLow# xHigh# yLow# yHigh# zLow# zHigh# rest
+  aggregateImpl function xLow# xHigh# yLow# yHigh# zLow# zHigh# rest
 
 aggregateImpl ::
+  (a -> VectorBounds3D units space) ->
   Double# ->
   Double# ->
   Double# ->
   Double# ->
   Double# ->
   Double# ->
-  List (VectorBounds3D units space) ->
+  List a ->
   VectorBounds3D units space
-aggregateImpl xLow# xHigh# yLow# yHigh# zLow# zHigh# rest = case rest of
+aggregateImpl function xLow# xHigh# yLow# yHigh# zLow# zHigh# rest = case rest of
   [] ->
     VectorBounds3D#
       (Interval## xLow# xHigh#)
       (Interval## yLow# yHigh#)
       (Interval## zLow# zHigh#)
   next : remaining -> do
-    let VectorBounds3D# xNext# yNext# zNext# = next
+    let VectorBounds3D# xNext# yNext# zNext# = function next
     let Interval## xLowNext# xHighNext# = xNext#
     let Interval## yLowNext# yHighNext# = yNext#
     let Interval## zLowNext# zHighNext# = zNext#
     aggregateImpl
+      function
       (min# xLow# xLowNext#)
       (max# xHigh# xHighNext#)
       (min# yLow# yLowNext#)

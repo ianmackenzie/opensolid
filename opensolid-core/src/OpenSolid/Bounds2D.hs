@@ -56,7 +56,6 @@ import OpenSolid.Frame2D qualified as Frame2D
 import OpenSolid.Interval (Interval (Interval))
 import OpenSolid.Interval qualified as Interval
 import OpenSolid.Maybe qualified as Maybe
-import OpenSolid.NonEmpty qualified as NonEmpty
 import OpenSolid.Number qualified as Number
 import OpenSolid.Point2D (Point2D (Point2D))
 import OpenSolid.Point2D qualified as Point2D
@@ -114,10 +113,11 @@ aggregate2 (PositionBounds2D pb1) (PositionBounds2D pb2) =
 
 -- | Construct a bounding box containing all bounding boxes in the given non-empty list.
 aggregate :: NonEmpty (Bounds2D units) -> Bounds2D units
-aggregate list = PositionBounds2D (VectorBounds2D.aggregate (Data.Coerce.coerce list))
+aggregate = aggregateOf id
 
 aggregateOf :: (a -> Bounds2D units) -> NonEmpty a -> Bounds2D units
-aggregateOf function nonEmpty = aggregate (NonEmpty.map function nonEmpty)
+aggregateOf function nonEmpty =
+  PositionBounds2D (VectorBounds2D.aggregateOf (Data.Coerce.coerce . function) nonEmpty)
 
 exclusion :: Point2D units -> Bounds2D units -> Quantity units
 exclusion (Position2D p) (PositionBounds2D pb) = VectorBounds2D.exclusion p pb

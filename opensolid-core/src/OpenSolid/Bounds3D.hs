@@ -121,10 +121,11 @@ aggregate2 (PositionBounds3D pb1) (PositionBounds3D pb2) =
 
 -- | Construct a bounding box containing all bounding boxes in the given non-empty list.
 aggregate :: NonEmpty (Bounds3D space) -> Bounds3D space
-aggregate list = PositionBounds3D (VectorBounds3D.aggregateN (Data.Coerce.coerce list))
+aggregate list = PositionBounds3D (VectorBounds3D.aggregateOf Data.Coerce.coerce list)
 
 aggregateOf :: (a -> Bounds3D space) -> NonEmpty a -> Bounds3D space
-aggregateOf function nonEmpty = aggregate (NonEmpty.map function nonEmpty)
+aggregateOf function nonEmpty =
+  PositionBounds3D (VectorBounds3D.aggregateOf (Data.Coerce.coerce . function) nonEmpty)
 
 centerPoint :: Bounds3D space -> Point3D space
 centerPoint (Bounds3D r f u) =

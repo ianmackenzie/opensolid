@@ -145,35 +145,39 @@ aggregate3 ::
 aggregate3 (VectorBounds2D x1 y1) (VectorBounds2D x2 y2) (VectorBounds2D x3 y3) =
   VectorBounds2D (Interval.aggregate3 x1 x2 x3) (Interval.aggregate3 y1 y2 y3)
 
--- | Construct a vector bounding box containing all vector bounding boxes in the given list.
-aggregate :: NonEmpty (VectorBounds2D units) -> VectorBounds2D units
-aggregate (first :| rest) = do
-  let VectorBounds2D# x# y# = first
+aggregateOf :: (a -> VectorBounds2D units) -> NonEmpty a -> VectorBounds2D units
+aggregateOf function (first :| rest) = do
+  let VectorBounds2D# x# y# = function first
   let Interval## xLow# xHigh# = x#
   let Interval## yLow# yHigh# = y#
-  aggregateImpl xLow# xHigh# yLow# yHigh# rest
+  aggregateImpl function xLow# xHigh# yLow# yHigh# rest
 
 aggregateImpl ::
+  (a -> VectorBounds2D units) ->
   Double# ->
   Double# ->
   Double# ->
   Double# ->
-  List (VectorBounds2D units) ->
+  List a ->
   VectorBounds2D units
-aggregateImpl xLow# xHigh# yLow# yHigh# list = case list of
+aggregateImpl function xLow# xHigh# yLow# yHigh# list = case list of
   [] -> VectorBounds2D# (Interval## xLow# xHigh#) (Interval## yLow# yHigh#)
-  VectorBounds2D# xNext# yNext# : remaining -> do
+  next : remaining -> do
+    let VectorBounds2D# xNext# yNext# = function next
     let Interval## xLowNext# xHighNext# = xNext#
     let Interval## yLowNext# yHighNext# = yNext#
     aggregateImpl
+      function
       (min# xLow# xLowNext#)
       (max# xHigh# xHighNext#)
       (min# yLow# yLowNext#)
       (max# yHigh# yHighNext#)
       remaining
 
-aggregateOf :: (a -> VectorBounds2D units) -> NonEmpty a -> VectorBounds2D units
-aggregateOf function nonEmpty = aggregate (NonEmpty.map function nonEmpty)
+-- | Construct a vector bounding box containing all vector bounding boxes in the given list.
+{-# INLINE aggregate #-}
+aggregate :: NonEmpty (VectorBounds2D units) -> VectorBounds2D units
+aggregate = aggregateOf id
 
 polar :: Interval units -> Interval Radians -> VectorBounds2D units
 polar r theta = VectorBounds2D (r * Interval.cos theta) (r * Interval.sin theta)
