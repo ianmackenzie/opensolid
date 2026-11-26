@@ -3,6 +3,10 @@ module OpenSolid.DirectionBounds3D
   , unsafe
   , unwrap
   , constant
+  , aggregate2
+  , aggregate3
+  , aggregate
+  , aggregateOf
   , xComponent
   , yComponent
   , zComponent
@@ -12,6 +16,7 @@ module OpenSolid.DirectionBounds3D
   )
 where
 
+import Data.Coerce qualified
 import OpenSolid.Direction3D (Direction3D)
 import OpenSolid.Interval (Interval)
 import OpenSolid.Prelude
@@ -190,6 +195,29 @@ unwrap (UnitBounds3D vectorBounds) = vectorBounds
 
 constant :: Direction3D space -> DirectionBounds3D space
 constant direction = UnitBounds3D (VectorBounds3D.constant (Vector3D.unit direction))
+
+aggregate2 ::
+  DirectionBounds3D space ->
+  DirectionBounds3D space ->
+  DirectionBounds3D space
+aggregate2 (UnitBounds3D vectorBounds1) (UnitBounds3D vectorBounds2) =
+  UnitBounds3D (VectorBounds3D.aggregate2 vectorBounds1 vectorBounds2)
+
+aggregate3 ::
+  DirectionBounds3D space ->
+  DirectionBounds3D space ->
+  DirectionBounds3D space ->
+  DirectionBounds3D space
+aggregate3 (UnitBounds3D vectorBounds1) (UnitBounds3D vectorBounds2) (UnitBounds3D vectorBounds3) =
+  UnitBounds3D (VectorBounds3D.aggregate3 vectorBounds1 vectorBounds2 vectorBounds3)
+
+-- | Construct a vector bounding box containing all vector bounding boxes in the given list.
+aggregate :: NonEmpty (DirectionBounds3D space) -> DirectionBounds3D space
+aggregate = aggregateOf id
+
+aggregateOf :: (a -> DirectionBounds3D space) -> NonEmpty a -> DirectionBounds3D space
+aggregateOf function list =
+  UnitBounds3D (VectorBounds3D.aggregateOf (Data.Coerce.coerce . function) list)
 
 xComponent :: DirectionBounds3D space -> Interval Unitless
 xComponent (UnitBounds3D vectorBounds) = VectorBounds3D.xComponent vectorBounds
