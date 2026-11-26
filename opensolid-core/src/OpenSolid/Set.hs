@@ -600,7 +600,7 @@ pairwiseFilterMapWithIndicesNN
 clusters :: Bounds b => (b -> b -> Bool) -> (a -> a -> Bool) -> Set b a -> NonEmpty (NonEmpty a)
 clusters boundsPredicate itemPredicate set = do
   let callback index1 index2 item1 item2 =
-        if index1 /= index2 && itemPredicate item1 item2
+        if index1 < index2 && itemPredicate item1 item2
           then Just (index1, index2)
           else Nothing
   let edges = pairwiseFilterMapWithIndices boundsPredicate callback set set
