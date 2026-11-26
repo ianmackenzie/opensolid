@@ -46,9 +46,11 @@ data Segment space = Segment
   }
 
 instance Bounded (Segment space) UvBounds where
+  {-# INLINE bounds #-}
   bounds = domain
 
 instance space1 ~ space2 => Bounded (Segment space1) (Bounds3D space2) where
+  {-# INLINE bounds #-}
   bounds = range
 
 instance Bisection.Segment (Segment space) UvBounds where
