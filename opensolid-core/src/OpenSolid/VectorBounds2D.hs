@@ -56,7 +56,7 @@ where
 import Data.Coerce qualified
 import {-# SOURCE #-} OpenSolid.DirectionBounds2D (DirectionBounds2D)
 import {-# SOURCE #-} OpenSolid.DirectionBounds2D qualified as DirectionBounds2D
-import OpenSolid.Interval (Interval (Interval))
+import OpenSolid.Interval (Interval (Interval, Interval#))
 import OpenSolid.Interval qualified as Interval
 import OpenSolid.Maybe qualified as Maybe
 import OpenSolid.NonEmpty qualified as NonEmpty
@@ -69,9 +69,9 @@ import OpenSolid.Primitives
   , Orientation2D (Orientation2D)
   , Plane3D
   , PlaneOrientation3D (PlaneOrientation3D)
-  , Vector2D (V2D#)
+  , Vector2D (V2D#, Vector2D#)
   , Vector3D (Vector3D)
-  , VectorBounds2D (VB2D#, VectorBounds2D)
+  , VectorBounds2D (VB2D#, VectorBounds2D, VectorBounds2D#)
   , VectorBounds3D (VectorBounds3D)
   , VectorTransform2D (VectorTransform2D)
   )
@@ -102,8 +102,8 @@ hull2 (Vector2D x1 y1) (Vector2D x2 y2) =
   VectorBounds2D (Interval x1 x2) (Interval y1 y2)
 
 hull3 :: Vector2D units -> Vector2D units -> Vector2D units -> VectorBounds2D units
-hull3 (V2D# (Vector2D# x1# y1#)) (V2D# (Vector2D# x2# y2#)) (V2D# (Vector2D# x3# y3#)) =
-  VB2D# (VectorBounds2D# (hull3# x1# x2# x3#) (hull3# y1# y2# y3#))
+hull3 (Vector2D# x1# y1#) (Vector2D# x2# y2#) (Vector2D# x3# y3#) =
+  VectorBounds2D# (hull3# x1# x2# x3#) (hull3# y1# y2# y3#)
 
 hull4 ::
   Vector2D units ->
@@ -112,19 +112,19 @@ hull4 ::
   Vector2D units ->
   VectorBounds2D units
 hull4 v1 v2 v3 v4 = do
-  let !(V2D# (Vector2D# x1# y1#)) = v1
-  let !(V2D# (Vector2D# x2# y2#)) = v2
-  let !(V2D# (Vector2D# x3# y3#)) = v3
-  let !(V2D# (Vector2D# x4# y4#)) = v4
-  VB2D# (VectorBounds2D# (hull4# x1# x2# x3# x4#) (hull4# y1# y2# y3# y4#))
+  let Vector2D# x1# y1# = v1
+  let Vector2D# x2# y2# = v2
+  let Vector2D# x3# y3# = v3
+  let Vector2D# x4# y4# = v4
+  VectorBounds2D# (hull4# x1# x2# x3# x4#) (hull4# y1# y2# y3# y4#)
 
 hull :: NonEmpty (Vector2D units) -> VectorBounds2D units
-hull (V2D# (Vector2D# x# y#) :| rest) = hullImpl x# x# y# y# rest
+hull (Vector2D# x# y# :| rest) = hullImpl x# x# y# y# rest
 
 hullImpl :: Double# -> Double# -> Double# -> Double# -> List (Vector2D units) -> VectorBounds2D units
 hullImpl xLow# xHigh# yLow# yHigh# vectors = case vectors of
-  [] -> VB2D# (VectorBounds2D# (Interval# xLow# xHigh#) (Interval# yLow# yHigh#))
-  V2D# (Vector2D# x# y#) : remaining ->
+  [] -> VectorBounds2D (Interval# xLow# xHigh#) (Interval# yLow# yHigh#)
+  Vector2D# x# y# : remaining ->
     hullImpl (min# xLow# x#) (max# xHigh# x#) (min# yLow# y#) (max# yHigh# y#) remaining
 
 hullOf :: (a -> Vector2D units) -> NonEmpty a -> VectorBounds2D units
@@ -148,9 +148,9 @@ aggregate3 (VectorBounds2D x1 y1) (VectorBounds2D x2 y2) (VectorBounds2D x3 y3) 
 -- | Construct a vector bounding box containing all vector bounding boxes in the given list.
 aggregate :: NonEmpty (VectorBounds2D units) -> VectorBounds2D units
 aggregate (first :| rest) = do
-  let !(VB2D# (VectorBounds2D# x# y#)) = first
-  let !(Interval# xLow# xHigh#) = x#
-  let !(Interval# yLow# yHigh#) = y#
+  let VectorBounds2D# x# y# = first
+  let Interval## xLow# xHigh# = x#
+  let Interval## yLow# yHigh# = y#
   aggregateImpl xLow# xHigh# yLow# yHigh# rest
 
 aggregateImpl ::
@@ -161,10 +161,10 @@ aggregateImpl ::
   List (VectorBounds2D units) ->
   VectorBounds2D units
 aggregateImpl xLow# xHigh# yLow# yHigh# list = case list of
-  [] -> VB2D# (VectorBounds2D# (Interval# xLow# xHigh#) (Interval# yLow# yHigh#))
-  VB2D# (VectorBounds2D# xNext# yNext#) : remaining -> do
-    let !(Interval# xLowNext# xHighNext#) = xNext#
-    let !(Interval# yLowNext# yHighNext#) = yNext#
+  [] -> VectorBounds2D# (Interval## xLow# xHigh#) (Interval## yLow# yHigh#)
+  VectorBounds2D# xNext# yNext# : remaining -> do
+    let Interval## xLowNext# xHighNext# = xNext#
+    let Interval## yLowNext# yHighNext# = yNext#
     aggregateImpl
       (min# xLow# xLowNext#)
       (max# xHigh# xHighNext#)
@@ -248,10 +248,10 @@ clampNormalized (Interval low high) =
   Interval (Number.clampTo normalizedBounds low) (Number.clampTo normalizedBounds high)
 
 exclusion :: Vector2D units -> VectorBounds2D units -> Quantity units
-exclusion (V2D# vector#) (VB2D# bounds#) = Q# (exclusion# vector# bounds#)
+exclusion (V2D# vector#) (VB2D# bounds#) = Quantity# (exclusion# vector# bounds#)
 
 inclusion :: Vector2D units -> VectorBounds2D units -> Quantity units
-inclusion (V2D# vector#) (VB2D# bounds#) = Q# (inclusion# vector# bounds#)
+inclusion (V2D# vector#) (VB2D# bounds#) = Quantity# (inclusion# vector# bounds#)
 
 member :: Vector2D units -> VectorBounds2D units -> Bool
 member (Vector2D vx vy) (VectorBounds2D x y) = Interval.member vx x && Interval.member vy y
@@ -264,10 +264,10 @@ isContainedIn :: VectorBounds2D units -> VectorBounds2D units -> Bool
 isContainedIn bounds1 bounds2 = contains bounds2 bounds1
 
 separation :: VectorBounds2D units -> VectorBounds2D units -> Quantity units
-separation (VB2D# bounds1#) (VB2D# bounds2#) = Q# (separation# bounds1# bounds2#)
+separation (VB2D# bounds1#) (VB2D# bounds2#) = Quantity# (separation# bounds1# bounds2#)
 
 overlap :: VectorBounds2D units -> VectorBounds2D units -> Quantity units
-overlap (VB2D# first#) (VB2D# second#) = Q# (overlap# first# second#)
+overlap (VB2D# first#) (VB2D# second#) = Quantity# (overlap# first# second#)
 
 intersection :: VectorBounds2D units -> VectorBounds2D units -> Maybe (VectorBounds2D units)
 intersection (VectorBounds2D x1 y1) (VectorBounds2D x2 y2) =

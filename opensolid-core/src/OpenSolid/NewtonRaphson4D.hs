@@ -26,12 +26,12 @@ solveFrom ::
   Function ->
   Fuzzy (Number, Number, Number, Number)
 solveFrom a0 b0 c0 d0 function = do
-  let !(Q# a0#) = a0
-  let !(Q# b0#) = b0
-  let !(Q# c0#) = c0
-  let !(Q# d0#) = d0
-  let inputs0# = Vector4D# a0# b0# c0# d0#
-  let !(# outputs0#, jacobian0# #) = function inputs0#
+  let Quantity# a0# = a0
+  let Quantity# b0# = b0
+  let Quantity# c0# = c0
+  let Quantity# d0# = d0
+  let inputs0# = Vector4D## a0# b0# c0# d0#
+  let (# outputs0#, jacobian0# #) = function inputs0#
   let magnitude0# = magnitude# outputs0#
   solve function inputs0# outputs0# magnitude0# jacobian0#
 
@@ -66,15 +66,15 @@ solve ::
 solve function inputs1# outputs1# magnitude1# jacobian1# = do
   let step# = inverse4D# jacobian1# *# outputs1#
   let inputs2# = inputs1# -# step#
-  let !(# outputs2#, jacobian2# #) = function inputs2#
+  let (# outputs2#, jacobian2# #) = function inputs2#
   let magnitude2# = magnitude# outputs2#
   case magnitude2# <# 0.5## *# magnitude1# of
     True# -> solve function inputs2# outputs2# magnitude2# jacobian2#
     False# -> validate inputs1# step#
 
 validate :: Vector4D# -> Vector4D# -> Fuzzy (Number, Number, Number, Number)
-validate (Vector4D# a# b# c# d#) step# = do
-  let !(N# tolerance#) = Tolerance.unitless
+validate (Vector4D## a# b# c# d#) step# = do
+  let Number# tolerance# = Tolerance.unitless
   case magnitude# step# <# tolerance# of
-    True# -> Resolved (N# a#, N# b#, N# c#, N# d#)
+    True# -> Resolved (Number# a#, Number# b#, Number# c#, Number# d#)
     False# -> Unresolved

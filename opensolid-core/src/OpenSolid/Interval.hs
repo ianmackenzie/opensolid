@@ -1,7 +1,7 @@
 {-# LANGUAGE UnboxedTuples #-}
 
 module OpenSolid.Interval
-  ( Interval (Interval, I#)
+  ( Interval (Interval, Interval#, I#)
   , constant
   , unit
   , coerce
@@ -103,13 +103,19 @@ If either argument is NaN, then the result will be open/infinite
 pattern Interval :: Quantity units -> Quantity units -> Interval units
 pattern Interval low high <- (viewInterval -> (# low, high #))
  where
-  Interval (Q# a#) (Q# b#) = I# (Interval# a# b#)
+  Interval (Quantity# a#) (Quantity# b#) = Interval# a# b#
 
 {-# INLINE viewInterval #-}
 viewInterval :: Interval units -> (# Quantity units, Quantity units #)
-viewInterval (I# (Interval# low# high#)) = (# Q# low#, Q# high# #)
+viewInterval (Interval# low# high#) = (# Quantity# low#, Quantity# high# #)
 
 {-# COMPLETE Interval #-}
+
+{-# INLINE Interval# #-}
+pattern Interval# :: Double# -> Double# -> Interval units
+pattern Interval# low# high# = I# (Interval## low# high#)
+
+{-# COMPLETE Interval# #-}
 
 instance FFI (Interval Unitless) where
   representation = FFI.classRepresentation "Interval"
@@ -139,12 +145,12 @@ instance Units.Coercion (Interval units1) (Interval units2) where
 
 instance At (Interval units) Number (Quantity units) where
   {-# INLINE (@) #-}
-  I# (Interval# low# high#) @ Q# t# = Q# (interpolateFrom# low# high# t#)
+  Interval# low# high# @ Quantity# t# = Quantity# (interpolateFrom# low# high# t#)
 
 instance units1 ~ units2 => Intersects (Quantity units1) (Interval units2) units1 where
   {-# INLINE (^) #-}
-  Q# value# ^ I# interval# = do
-    let !(Q# tolerance#) = ?tolerance
+  Quantity# value# ^ I# interval# = do
+    let Quantity# tolerance# = ?tolerance
     B# (intersects# tolerance# value# interval#)
 
 instance units1 ~ units2 => Intersects (Interval units1) (Quantity units2) units1 where
@@ -154,7 +160,7 @@ instance units1 ~ units2 => Intersects (Interval units1) (Quantity units2) units
 instance units1 ~ units2 => Intersects (Interval units1) (Interval units2) units1 where
   {-# INLINE (^) #-}
   I# first# ^ I# second# = do
-    let !(Q# tolerance#) = ?tolerance
+    let Quantity# tolerance# = ?tolerance
     B# (intersects# tolerance# first# second#)
 
 instance Negation (Interval units) where
@@ -177,11 +183,11 @@ instance units1 ~ units2 => Addition (Interval units1) (Interval units2) (Interv
 
 instance units1 ~ units2 => Addition (Interval units1) (Quantity units2) (Interval units1) where
   {-# INLINE (+) #-}
-  I# interval# + Q# value# = I# (interval# +# value#)
+  I# interval# + Quantity# value# = I# (interval# +# value#)
 
 instance units1 ~ units2 => Addition (Quantity units1) (Interval units2) (Interval units1) where
   {-# INLINE (+) #-}
-  Q# value# + I# interval# = I# (value# +# interval#)
+  Quantity# value# + I# interval# = I# (value# +# interval#)
 
 instance units1 ~ units2 => Subtraction (Interval units1) (Interval units2) (Interval units1) where
   {-# INLINE (-) #-}
@@ -189,33 +195,33 @@ instance units1 ~ units2 => Subtraction (Interval units1) (Interval units2) (Int
 
 instance units1 ~ units2 => Subtraction (Interval units1) (Quantity units2) (Interval units1) where
   {-# INLINE (-) #-}
-  I# interval# - Q# value# = I# (interval# -# value#)
+  I# interval# - Quantity# value# = I# (interval# -# value#)
 
 instance units1 ~ units2 => Subtraction (Quantity units1) (Interval units2) (Interval units1) where
   {-# INLINE (-) #-}
-  Q# value# - I# interval# = I# (value# -# interval#)
+  Quantity# value# - I# interval# = I# (value# -# interval#)
 
 instance Multiplication_ (Quantity units1) (Interval units2) (Interval (units1 ?*? units2)) where
   {-# INLINE (?*?) #-}
-  Q# value# ?*? I# interval# = I# (value# *# interval#)
+  Quantity# value# ?*? I# interval# = I# (value# *# interval#)
 
 instance
   Units.Product units1 units2 units3 =>
   Multiplication (Quantity units1) (Interval units2) (Interval units3)
   where
   {-# INLINE (*) #-}
-  Q# value# * I# interval# = I# (value# *# interval#)
+  Quantity# value# * I# interval# = I# (value# *# interval#)
 
 instance Multiplication_ (Interval units1) (Quantity units2) (Interval (units1 ?*? units2)) where
   {-# INLINE (?*?) #-}
-  I# interval# ?*? Q# value# = I# (interval# *# value#)
+  I# interval# ?*? Quantity# value# = I# (interval# *# value#)
 
 instance
   Units.Product units1 units2 units3 =>
   Multiplication (Interval units1) (Quantity units2) (Interval units3)
   where
   {-# INLINE (*) #-}
-  I# interval# * Q# value# = I# (interval# *# value#)
+  I# interval# * Quantity# value# = I# (interval# *# value#)
 
 instance Multiplication_ (Interval units1) (Interval units2) (Interval (units1 ?*? units2)) where
   {-# INLINE (?*?) #-}
@@ -263,25 +269,25 @@ instance
 
 instance Division_ (Quantity units1) (Interval units2) (Interval (units1 ?/? units2)) where
   {-# INLINE (?/?) #-}
-  Q# value# ?/? I# interval# = I# (value# /# interval#)
+  Quantity# value# ?/? I# interval# = I# (value# /# interval#)
 
 instance
   Units.Quotient units1 units2 units3 =>
   Division (Quantity units1) (Interval units2) (Interval units3)
   where
   {-# INLINE (/) #-}
-  Q# value# / I# interval# = I# (value# /# interval#)
+  Quantity# value# / I# interval# = I# (value# /# interval#)
 
 instance Division_ (Interval units1) (Quantity units2) (Interval (units1 ?/? units2)) where
   {-# INLINE (?/?) #-}
-  I# interval# ?/? Q# value# = I# (interval# /# value#)
+  I# interval# ?/? Quantity# value# = I# (interval# /# value#)
 
 instance
   Units.Quotient units1 units2 units3 =>
   Division (Interval units1) (Quantity units2) (Interval units3)
   where
   {-# INLINE (/) #-}
-  I# interval# / Q# value# = I# (interval# /# value#)
+  I# interval# / Quantity# value# = I# (interval# /# value#)
 
 instance Division_ (Interval units1) (Interval units2) (Interval (units1 ?/? units2)) where
   {-# INLINE (?/?) #-}
@@ -323,23 +329,23 @@ infinite :: Interval units
 infinite = Interval -Quantity.infinity Quantity.infinity
 
 aggregate2 :: Interval units -> Interval units -> Interval units
-aggregate2 (I# (Interval# low1# high1#)) (I# (Interval# low2# high2#)) =
-  I# (Interval# (min# low1# low2#) (max# high1# high2#))
+aggregate2 (Interval# low1# high1#) (Interval# low2# high2#) =
+  Interval# (min# low1# low2#) (max# high1# high2#)
 
 aggregate3 :: Interval units -> Interval units -> Interval units -> Interval units
 aggregate3 first second third = do
-  let !(I# (Interval# low1# high1#)) = first
-  let !(I# (Interval# low2# high2#)) = second
-  let !(I# (Interval# low3# high3#)) = third
-  I# (Interval# (low1# `min#` low2# `min#` low3#) (high1# `max#` high2# `max#` high3#))
+  let Interval# low1# high1# = first
+  let Interval# low2# high2# = second
+  let Interval# low3# high3# = third
+  Interval# (low1# `min#` low2# `min#` low3#) (high1# `max#` high2# `max#` high3#)
 
 -- | Build a bounding range containing all ranges in the given non-empty list.
 aggregate :: NonEmpty (Interval units) -> Interval units
-aggregate (I# (Interval# low# high#) :| rest) = aggregateImpl low# high# rest
+aggregate (Interval# low# high# :| rest) = aggregateImpl low# high# rest
 
 aggregateImpl :: Double# -> Double# -> List (Interval units) -> Interval units
-aggregateImpl low# high# [] = I# (Interval# low# high#)
-aggregateImpl low# high# (I# (Interval# nextLow# nextHigh#) : remaining) =
+aggregateImpl low# high# [] = Interval# low# high#
+aggregateImpl low# high# (Interval# nextLow# nextHigh# : remaining) =
   aggregateImpl (min# low# nextLow#) (max# high# nextHigh#) remaining
 
 aggregateOf :: (a -> Interval units) -> NonEmpty a -> Interval units
@@ -354,19 +360,19 @@ intersection (Interval low1 high1) (Interval low2 high2)
 
 {-# INLINE hull3 #-}
 hull3 :: Quantity units -> Quantity units -> Quantity units -> Interval units
-hull3 (Q# a#) (Q# b#) (Q# c#) = I# (hull3# a# b# c#)
+hull3 (Quantity# a#) (Quantity# b#) (Quantity# c#) = I# (hull3# a# b# c#)
 
 {-# INLINE hull4 #-}
 hull4 :: Quantity units -> Quantity units -> Quantity units -> Quantity units -> Interval units
-hull4 (Q# a#) (Q# b#) (Q# c#) (Q# d#) = I# (hull4# a# b# c# d#)
+hull4 (Quantity# a#) (Quantity# b#) (Quantity# c#) (Quantity# d#) = I# (hull4# a# b# c# d#)
 
 -- | Build a bounding range containing all values in the given non-empty list.
 hull :: NonEmpty (Quantity units) -> Interval units
-hull (Q# first# :| rest) = hullImpl first# first# rest
+hull (Quantity# first# :| rest) = hullImpl first# first# rest
 
 hullImpl :: Double# -> Double# -> List (Quantity units) -> Interval units
-hullImpl low# high# [] = I# (Interval# low# high#)
-hullImpl low# high# (Q# next# : remaining) =
+hullImpl low# high# [] = Interval# low# high#
+hullImpl low# high# (Quantity# next# : remaining) =
   hullImpl (min# low# next#) (max# high# next#) remaining
 
 hullOf :: (a -> Quantity units) -> NonEmpty a -> Interval units
@@ -392,7 +398,7 @@ endpoints (Interval low high) = (low, high)
 
 {-# INLINE width #-}
 width :: Interval units -> Quantity units
-width (I# interval#) = Q# (diameter# interval#)
+width (I# interval#) = Quantity# (diameter# interval#)
 
 {-# INLINE maxAbs #-}
 maxAbs :: Interval units -> Quantity units
@@ -427,7 +433,7 @@ sqrt :: Units.Squared units1 units2 => Interval units2 -> Interval units1
 sqrt = sqrt_ . Units.unspecialize
 
 hypot2 :: Interval units -> Interval units -> Interval units
-hypot2 (I# (Interval# xMin# xMax#)) (I# (Interval# yMin# yMax#)) = do
+hypot2 (Interval# xMin# xMax#) (Interval# yMin# yMax#) = do
   let positiveX# = xMin# >=# 0.0##
   let negativeX# = xMax# <=# 0.0##
   let positiveY# = yMin# >=# 0.0##
@@ -435,7 +441,7 @@ hypot2 (I# (Interval# xMin# xMax#)) (I# (Interval# yMin# yMax#)) = do
   let xMagnitude# = max# (abs# xMin#) (abs# xMax#)
   let yMagnitude# = max# (abs# yMin#) (abs# yMax#)
   let maxMagnitude# = hypot2# xMagnitude# yMagnitude#
-  I# $ case (# positiveX#, negativeX#, positiveY#, negativeY# #) of
+  case (# positiveX#, negativeX#, positiveY#, negativeY# #) of
     (# True#, _, True#, _ #) -> Interval# (hypot2# xMin# yMin#) maxMagnitude#
     (# True#, _, _, True# #) -> Interval# (hypot2# xMin# yMax#) maxMagnitude#
     (# _, True#, True#, _ #) -> Interval# (hypot2# xMax# yMin#) maxMagnitude#
@@ -459,10 +465,10 @@ member :: Quantity units -> Interval units -> Bool
 member value (Interval low high) = low <= value && value <= high
 
 exclusion :: Quantity units -> Interval units -> Quantity units
-exclusion (Q# value#) (I# interval#) = Q# (exclusion# value# interval#)
+exclusion (Quantity# value#) (I# interval#) = Quantity# (exclusion# value# interval#)
 
 inclusion :: Quantity units -> Interval units -> Quantity units
-inclusion (Q# value#) (I# interval#) = Q# (inclusion# value# interval#)
+inclusion (Quantity# value#) (I# interval#) = Quantity# (inclusion# value# interval#)
 
 {-| Check if one bounding range contains another.
 
@@ -477,10 +483,10 @@ containedIn :: Interval units -> Interval units -> Bool
 containedIn interval value = contains value interval
 
 separation :: Interval units -> Interval units -> Quantity units
-separation (I# first#) (I# second#) = Q# (separation# first# second#)
+separation (I# first#) (I# second#) = Quantity# (separation# first# second#)
 
 overlap :: Interval units -> Interval units -> Quantity units
-overlap (I# first#) (I# second#) = Q# (overlap# first# second#)
+overlap (I# first#) (I# second#) = Quantity# (overlap# first# second#)
 
 bisect :: Interval units -> (Interval units, Interval units)
 bisect (Interval low high) = do

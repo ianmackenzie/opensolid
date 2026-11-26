@@ -65,19 +65,19 @@ toDouble (Number double) = double
 
 {-# INLINE fromInt #-}
 fromInt :: Int -> Number
-fromInt int = Number (Prelude.fromIntegral int)
+fromInt = Prelude.fromIntegral
 
 {-# INLINE floor #-}
 floor :: Number -> Int
-floor (Number double) = Prelude.floor double
+floor = Prelude.floor
 
 {-# INLINE ceiling #-}
 ceiling :: Number -> Int
-ceiling (Number double) = Prelude.ceiling double
+ceiling = Prelude.ceiling
 
 {-# INLINE round #-}
 round :: Number -> Int
-round (Number double) = Prelude.round double
+round = Prelude.round
 
 parse :: Text -> Result Text Number
 parse = Text.Parse.number
@@ -91,11 +91,11 @@ sign value = if value < 0.0 then Negative else Positive
 
 {-# INLINE isNaN #-}
 isNaN :: Number -> Bool
-isNaN (Number double) = Prelude.isNaN double
+isNaN = Prelude.isNaN
 
 {-# INLINE isInfinite #-}
 isInfinite :: Number -> Bool
-isInfinite (Number double) = Prelude.isInfinite double
+isInfinite = Prelude.isInfinite
 
 {-# INLINE squared #-}
 squared :: Number -> Number
@@ -107,7 +107,7 @@ cubed value = value * value * value
 
 {-# INLINE abs #-}
 abs :: Number -> Number
-abs (Number double) = Number (Prelude.abs double)
+abs = Prelude.abs
 
 clampTo :: Interval Unitless -> Number -> Number
 clampTo interval value = min (max (Interval.lower interval) value) (Interval.upper interval)
@@ -121,7 +121,7 @@ midpoint :: Number -> Number -> Number
 midpoint a b = 0.5 * (a + b)
 
 pi :: Number
-pi = Number Prelude.pi
+pi = Prelude.pi
 
 halfPi :: Number
 halfPi = 0.5 * pi
@@ -138,47 +138,47 @@ sqrt x = if x <= 0.0 then 0.0 else Prelude.sqrt x
 
 {-# INLINE hypot2 #-}
 hypot2 :: Number -> Number -> Number
-hypot2 (N# x#) (N# y#) = N# (hypot2# x# y#)
+hypot2 (Number# x#) (Number# y#) = Number# (hypot2# x# y#)
 
 {-# INLINE hypot3 #-}
 hypot3 :: Number -> Number -> Number -> Number
-hypot3 (N# x#) (N# y#) (N# z#) = N# (hypot3# x# y# z#)
+hypot3 (Number# x#) (Number# y#) (Number# z#) = Number# (hypot3# x# y# z#)
 
 {-# INLINE sin #-}
 sin :: Number -> Number
-sin (Number double) = Number (Prelude.sin double)
+sin = Prelude.sin
 
 {-# INLINE cos #-}
 cos :: Number -> Number
-cos (Number double) = Number (Prelude.cos double)
+cos = Prelude.cos
 
 {-# INLINE tan #-}
 tan :: Number -> Number
-tan (Number double) = Number (Prelude.tan double)
+tan = Prelude.tan
 
 {-# INLINE asin #-}
 asin :: Number -> Number
-asin (Number double) = Number (Prelude.asin double)
+asin = Prelude.asin
 
 {-# INLINE acos #-}
 acos :: Number -> Number
-acos (Number double) = Number (Prelude.acos double)
+acos = Prelude.acos
 
 {-# INLINE atan #-}
 atan :: Number -> Number
-atan (Number double) = Number (Prelude.atan double)
+atan = Prelude.atan
 
 {-# INLINE atan2 #-}
 atan2 :: Quantity units -> Quantity units -> Number
-atan2 (Quantity (Number y)) (Quantity (Number x)) = Number (Prelude.atan2 y x)
+atan2 (Quantity y) (Quantity x) = Prelude.atan2 y x
 
 {-# INLINE log #-}
 log :: Number -> Number
-log (Number double) = Number (Prelude.log double)
+log = Prelude.log
 
 {-# INLINE logBase #-}
 logBase :: Number -> Number -> Number
-logBase (Number base) (Number value) = Number (Prelude.logBase base value)
+logBase = Prelude.logBase
 
 sum :: List Number -> Number
 sum = Prelude.sum

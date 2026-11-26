@@ -55,7 +55,7 @@ import OpenSolid.Angle (Angle)
 import {-# SOURCE #-} OpenSolid.DirectionBounds3D (DirectionBounds3D)
 import {-# SOURCE #-} OpenSolid.DirectionBounds3D qualified as DirectionBounds3D
 import OpenSolid.Frame3D qualified as Frame3D
-import OpenSolid.Interval (Interval (I#, Interval))
+import OpenSolid.Interval (Interval (I#, Interval, Interval#))
 import OpenSolid.Interval qualified as Interval
 import OpenSolid.Number qualified as Number
 import OpenSolid.Prelude
@@ -64,7 +64,7 @@ import OpenSolid.Primitives
   , Direction3D (Direction3D)
   , Frame3D
   , Vector3D (V3D#, Vector3D)
-  , VectorBounds3D (VB3D#, VectorBounds3D)
+  , VectorBounds3D (VectorBounds3D, VectorBounds3D#)
   , VectorTransform3D (VectorTransform3D)
   )
 import OpenSolid.Quantity qualified as Quantity
@@ -99,7 +99,7 @@ hull3 ::
   Vector3D units space ->
   VectorBounds3D units space
 hull3 (V3D# x1# y1# z1#) (V3D# x2# y2# z2#) (V3D# x3# y3# z3#) =
-  VB3D# (VectorBounds3D# (hull3# x1# x2# x3#) (hull3# y1# y2# y3#) (hull3# z1# z2# z3#))
+  VectorBounds3D# (hull3# x1# x2# x3#) (hull3# y1# y2# y3#) (hull3# z1# z2# z3#)
 
 hull4 ::
   Vector3D units space ->
@@ -108,11 +108,10 @@ hull4 ::
   Vector3D units space ->
   VectorBounds3D units space
 hull4 (V3D# x1# y1# z1#) (V3D# x2# y2# z2#) (V3D# x3# y3# z3#) (V3D# x4# y4# z4#) =
-  VB3D# $
-    VectorBounds3D#
-      (hull4# x1# x2# x3# x4#)
-      (hull4# y1# y2# y3# y4#)
-      (hull4# z1# z2# z3# z4#)
+  VectorBounds3D#
+    (hull4# x1# x2# x3# x4#)
+    (hull4# y1# y2# y3# y4#)
+    (hull4# z1# z2# z3# z4#)
 
 hullN :: NonEmpty (Vector3D units space) -> VectorBounds3D units space
 hullN (V3D# x# y# z# :| rest) = hullImpl x# x# y# y# z# z# rest
@@ -128,11 +127,10 @@ hullImpl ::
   VectorBounds3D units space
 hullImpl xLow# xHigh# yLow# yHigh# zLow# zHigh# vectors = case vectors of
   [] ->
-    VB3D# $
-      VectorBounds3D#
-        (Interval# xLow# xHigh#)
-        (Interval# yLow# yHigh#)
-        (Interval# zLow# zHigh#)
+    VectorBounds3D#
+      (Interval## xLow# xHigh#)
+      (Interval## yLow# yHigh#)
+      (Interval## zLow# zHigh#)
   V3D# x# y# z# : remaining ->
     hullImpl
       (min# xLow# x#)
@@ -164,10 +162,10 @@ aggregate3 (VectorBounds3D x1 y1 z1) (VectorBounds3D x2 y2 z2) (VectorBounds3D x
 -- | Construct a vector bounding box containing all vector bounding boxes in the given list.
 aggregateN :: NonEmpty (VectorBounds3D units space) -> VectorBounds3D units space
 aggregateN (first :| rest) = do
-  let !(VB3D# (VectorBounds3D# x# y# z#)) = first
-  let !(Interval# xLow# xHigh#) = x#
-  let !(Interval# yLow# yHigh#) = y#
-  let !(Interval# zLow# zHigh#) = z#
+  let VectorBounds3D# x# y# z# = first
+  let Interval## xLow# xHigh# = x#
+  let Interval## yLow# yHigh# = y#
+  let Interval## zLow# zHigh# = z#
   aggregateImpl xLow# xHigh# yLow# yHigh# zLow# zHigh# rest
 
 aggregateImpl ::
@@ -181,16 +179,15 @@ aggregateImpl ::
   VectorBounds3D units space
 aggregateImpl xLow# xHigh# yLow# yHigh# zLow# zHigh# rest = case rest of
   [] ->
-    VB3D# $
-      VectorBounds3D#
-        (Interval# xLow# xHigh#)
-        (Interval# yLow# yHigh#)
-        (Interval# zLow# zHigh#)
+    VectorBounds3D#
+      (Interval## xLow# xHigh#)
+      (Interval## yLow# yHigh#)
+      (Interval## zLow# zHigh#)
   next : remaining -> do
-    let !(VB3D# (VectorBounds3D# xNext# yNext# zNext#)) = next
-    let !(Interval# xLowNext# xHighNext#) = xNext#
-    let !(Interval# yLowNext# yHighNext#) = yNext#
-    let !(Interval# zLowNext# zHighNext#) = zNext#
+    let VectorBounds3D# xNext# yNext# zNext# = next
+    let Interval## xLowNext# xHighNext# = xNext#
+    let Interval## yLowNext# yHighNext# = yNext#
+    let Interval## zLowNext# zHighNext# = zNext#
     aggregateImpl
       (min# xLow# xLowNext#)
       (max# xHigh# xHighNext#)
@@ -225,11 +222,10 @@ squaredMagnitude_ (VectorBounds3D x y z) =
 
 magnitude :: VectorBounds3D units space -> Interval units
 magnitude bounds = do
-  let !(VB3D# bounds#) = bounds
-  let !(VectorBounds3D# r# f# u#) = bounds#
-  let !(Interval# rMin# rMax#) = r#
-  let !(Interval# fMin# fMax#) = f#
-  let !(Interval# uMin# uMax#) = u#
+  let VectorBounds3D# r# f# u# = bounds
+  let Interval## rMin# rMax# = r#
+  let Interval## fMin# fMax# = f#
+  let Interval## uMin# uMax# = u#
   let positiveR# = rMin# >=# 0.0##
   let negativeR# = rMax# <=# 0.0##
   let positiveF# = fMin# >=# 0.0##
@@ -265,17 +261,16 @@ magnitude bounds = do
           (# _, _, _, _, True#, _ #) -> uMin#
           (# _, _, _, _, _, True# #) -> negate# uMax#
           (# _, _, _, _, _, _ #) -> 0.0##
-  I# (Interval# minMagnitude# (maxMagnitude# bounds))
+  Interval# minMagnitude# (maxMagnitude# bounds)
 
 maxMagnitude :: VectorBounds3D units space -> Quantity units
-maxMagnitude bounds = Q# (maxMagnitude# bounds)
+maxMagnitude bounds = Quantity# (maxMagnitude# bounds)
 
 maxMagnitude# :: VectorBounds3D units space -> Double#
-maxMagnitude# (VB3D# bounds#) = do
-  let !(VectorBounds3D# r# f# u#) = bounds#
-  let !(Interval# rMin# rMax#) = r#
-  let !(Interval# fMin# fMax#) = f#
-  let !(Interval# uMin# uMax#) = u#
+maxMagnitude# (VectorBounds3D# r# f# u#) = do
+  let Interval## rMin# rMax# = r#
+  let Interval## fMin# fMax# = f#
+  let Interval## uMin# uMax# = u#
   let rMagnitude# = max# (abs# rMin#) (abs# rMax#)
   let fMagnitude# = max# (abs# fMin#) (abs# fMax#)
   let uMagnitude# = max# (abs# uMin#) (abs# uMax#)
@@ -492,14 +487,11 @@ tripleProduct_ ::
   VectorBounds3D units space ->
   Interval ((units ?*? units) ?*? units)
 tripleProduct_ bounds1 bounds2 bounds3 = do
-  let !(VB3D# bounds1#) = bounds1
-  let !(VB3D# bounds2#) = bounds2
-  let !(VB3D# bounds3#) = bounds3
-  let !(VectorBounds3D# r1# f1# u1#) = bounds1#
-  let !(VectorBounds3D# r2# f2# u2#) = bounds2#
-  let !(VectorBounds3D# r3# f3# u3#) = bounds3#
+  let VectorBounds3D# r1# f1# u1# = bounds1
+  let VectorBounds3D# r2# f2# u2# = bounds2
+  let VectorBounds3D# r3# f3# u3# = bounds3
   let matrix# =
-        MatrixBounds3D#
+        MatrixBounds3D##
           (# r1#, r2#, r3# #)
           (# f1#, f2#, f3# #)
           (# u1#, u2#, u3# #)

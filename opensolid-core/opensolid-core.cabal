@@ -47,6 +47,7 @@ common config
     -Wsafe
     -Wno-missed-extra-shared-lib
     -Wno-x-data-list-nonempty-unzip
+    -Wno-unbanged-strict-patterns
     -fwrite-ide-info
     -hiedir=.hie
     -haddock

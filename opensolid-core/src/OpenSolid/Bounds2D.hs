@@ -211,7 +211,7 @@ corners box =
 
 {-# INLINE diameter #-}
 diameter :: Bounds2D units -> Quantity units
-diameter (B2D# bounds#) = Q# (diameter# bounds#)
+diameter (B2D# bounds#) = Quantity# (diameter# bounds#)
 
 area_ :: Bounds2D units -> Quantity (units ?*? units)
 area_ (Bounds2D x y) = Interval.width x ?*? Interval.width y

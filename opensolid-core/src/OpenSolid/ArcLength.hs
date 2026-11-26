@@ -47,14 +47,14 @@ evaluate tree s = case tree of
     | s < leftLength -> evaluate leftTree s
     | otherwise -> evaluate rightTree (s - leftLength)
   Leaf segmentLength t1# t2# t3# t4# t5# t6# -> do
-    let !(N# r#) = Number.clampTo Interval.unit (s / segmentLength)
-    N# (quinticBezier# t1# t2# t3# t4# t5# t6# r#)
+    let Number# r# = Number.clampTo Interval.unit (s / segmentLength)
+    Number# (quinticBezier# t1# t2# t3# t4# t5# t6# r#)
   DegenerateStart segmentLength q1# q2# q3# q4# -> do
-    let !(N# r#) = Number.clampTo Interval.unit (s / segmentLength)
-    N# (sqrt# (cubicBezier# q1# q2# q3# q4# r#))
+    let Number# r# = Number.clampTo Interval.unit (s / segmentLength)
+    Number# (sqrt# (cubicBezier# q1# q2# q3# q4# r#))
   DegenerateEnd segmentLength q1# q2# q3# q4# -> do
-    let !(N# r#) = 1.0 - Number.clampTo Interval.unit (s / segmentLength)
-    N# (1.0## -# sqrt# (cubicBezier# q1# q2# q3# q4# r#))
+    let Number# r# = 1.0 - Number.clampTo Interval.unit (s / segmentLength)
+    Number# (1.0## -# sqrt# (cubicBezier# q1# q2# q3# q4# r#))
 
 buildTree ::
   Int ->
@@ -102,14 +102,14 @@ buildTree
               let qEnd = Quantity.squared tEnd
               let dqdrStart = 2.0 * segmentLength / d2sdt2Start
               let dqdrEnd = 2.0 * tEnd * segmentLength / dsdtEnd
-              let !(Q# q1#, Q# q2#, Q# q3#, Q# q4#) =
+              let (Quantity# q1#, Quantity# q2#, Quantity# q3#, Quantity# q4#) =
                     Bezier.cubicHermite 0.0 dqdrStart qEnd dqdrEnd
               (segmentLength, DegenerateStart segmentLength q1# q2# q3# q4#)
           | includesDegenerateEnd -> do
               let qStart = Quantity.squared (1.0 - tStart)
               let dqdrStart = 2.0 * (1.0 - tStart) * segmentLength / dsdtStart
               let dqdrEnd = -2.0 * segmentLength / d2sdt2End
-              let !(Q# q1#, Q# q2#, Q# q3#, Q# q4#) =
+              let (Quantity# q1#, Quantity# q2#, Quantity# q3#, Quantity# q4#) =
                     Bezier.cubicHermite 0.0 dqdrEnd qStart dqdrStart
               (segmentLength, DegenerateEnd segmentLength q1# q2# q3# q4#)
           | otherwise -> do
@@ -119,8 +119,14 @@ buildTree
                     -segmentLength ?*? d2sdt2Start * dtdrStart / Quantity.squared_ dsdtStart
               let d2tdr2End =
                     -segmentLength ?*? d2sdt2End * dtdrEnd / Quantity.squared_ dsdtEnd
-              let !(Q# t1#, Q# t2#, Q# t3#, Q# t4#, Q# t5#, Q# t6#) =
+              let (t1, t2, t3, t4, t5, t6) =
                     Bezier.quinticHermite tStart dtdrStart d2tdr2Start tEnd dtdrEnd d2tdr2End
+              let Quantity# t1# = t1
+              let Quantity# t2# = t2
+              let Quantity# t3# = t3
+              let Quantity# t4# = t4
+              let Quantity# t5# = t5
+              let Quantity# t6# = t6
               (segmentLength, Leaf segmentLength t1# t2# t3# t4# t5# t6#)
       else do
         let (leftLength, leftTree) =

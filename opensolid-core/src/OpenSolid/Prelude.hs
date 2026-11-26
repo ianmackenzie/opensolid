@@ -42,13 +42,13 @@ module OpenSolid.Prelude
   , At ((@))
   , On (on)
   , Intersects ((^))
-  , Quantity (Quantity, Q#)
+  , Quantity (Quantity, Quantity#)
   , Unitless
   , Radians
   , Meters
   , Number
   , data Number
-  , data N#
+  , data Number#
   , Sign (Sign, Positive, Negative)
   , fromInteger
   , fromRational
@@ -487,12 +487,12 @@ infixl 0 !!
 ----- Quantity -----
 
 type Quantity :: Type -> Type
-newtype Quantity units = Quantity_ Prelude.Double
+newtype Quantity units = Q Prelude.Double
   deriving (Eq, Ord)
   deriving newtype (Storable, Hashable)
 
 instance Show (Quantity units) where
-  showsPrec precedence (Quantity_ double) =
+  showsPrec precedence (Q double) =
     Show.constructor precedence "Quantity" double
 
 type Number = Quantity Unitless
@@ -505,23 +505,23 @@ pattern Quantity number <- (Data.Coerce.coerce -> number)
  where
   Quantity = Data.Coerce.coerce
 
-{-# COMPLETE Q# #-}
+{-# COMPLETE Quantity# #-}
 
-{-# INLINE Q# #-}
-pattern Q# :: Double# -> Quantity units
-pattern Q# x# = Quantity_ (D# x#)
+{-# INLINE Quantity# #-}
+pattern Quantity# :: Double# -> Quantity units
+pattern Quantity# x# = Q (D# x#)
 
 {-# COMPLETE Number #-}
 
 {-# INLINE Number #-}
 pattern Number :: Double -> Number
-pattern Number double = Quantity_ double
+pattern Number double = Q double
 
-{-# COMPLETE N# #-}
+{-# COMPLETE Number# #-}
 
-{-# INLINE N# #-}
-pattern N# :: Double# -> Number
-pattern N# x# = Number (D# x#)
+{-# INLINE Number# #-}
+pattern Number# :: Double# -> Number
+pattern Number# x# = Number (D# x#)
 
 deriving newtype instance Prelude.Num Number
 
@@ -545,7 +545,7 @@ instance Units.Coercion (Quantity units1) (Quantity units2) where
 
 instance Negation (Quantity units) where
   {-# INLINE negate #-}
-  negate (Quantity_ x) = Quantity_ (Prelude.negate x)
+  negate (Q x) = Q (Prelude.negate x)
 
 instance Multiplication Sign (Quantity units) (Quantity units) where
   {-# INLINE (*) #-}
@@ -557,22 +557,22 @@ instance Multiplication (Quantity units) Sign (Quantity units) where
 
 instance units1 ~ units2 => Addition (Quantity units1) (Quantity units2) (Quantity units1) where
   {-# INLINE (+) #-}
-  Quantity_ x + Quantity_ y = Quantity_ (x + y)
+  Q x + Q y = Q (x + y)
 
 instance units1 ~ units2 => Subtraction (Quantity units1) (Quantity units2) (Quantity units1) where
   {-# INLINE (-) #-}
-  Quantity_ x - Quantity_ y = Quantity_ (x - y)
+  Q x - Q y = Q (x - y)
 
 instance
   Units.Product units1 units2 units3 =>
   Multiplication (Quantity units1) (Quantity units2) (Quantity units3)
   where
   {-# INLINE (*) #-}
-  Quantity_ x * Quantity_ y = Quantity_ (x * y)
+  Q x * Q y = Q (x * y)
 
 instance Multiplication_ (Quantity units1) (Quantity units2) (Quantity (units1 ?*? units2)) where
   {-# INLINE (?*?) #-}
-  Quantity_ x ?*? Quantity_ y = Quantity_ (x * y)
+  Q x ?*? Q y = Q (x * y)
 
 instance DotMultiplication_ (Quantity units1) (Quantity units2) (Quantity (units1 ?*? units2)) where
   {-# INLINE dot_ #-}
@@ -587,20 +587,20 @@ instance
 
 instance Division_ (Quantity units1) (Quantity units2) (Quantity (units1 ?/? units2)) where
   {-# INLINE (?/?) #-}
-  Quantity_ x ?/? Quantity_ y = Quantity_ (x / y)
+  Q x ?/? Q y = Q (x / y)
 
 instance
   Units.Quotient units1 units2 units3 =>
   Division (Quantity units1) (Quantity units2) (Quantity units3)
   where
   {-# INLINE (/) #-}
-  Quantity_ x / Quantity_ y = Quantity_ (x / y)
+  Q x / Q y = Q (x / y)
 
 instance DivMod (Quantity units) where
   {-# INLINE (//) #-}
-  Quantity_ x // Quantity_ y = x // y
+  Q x // Q y = x // y
   {-# INLINE (%) #-}
-  Quantity_ x % Quantity_ y = Quantity_ (x % y)
+  Q x % Q y = Q (x % y)
 
 ----- At -----
 

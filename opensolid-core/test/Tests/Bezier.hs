@@ -65,7 +65,7 @@ unboxedQuinticHermiteEvaluation = Test.check 100 "unboxedQuinticHermiteEvaluatio
   endPoint <- Test.generate randomNumber
   endFirstDerivative <- Test.generate randomNumber
   endSecondDerivative <- Test.generate randomNumber
-  let !(Q# p1#, Q# p2#, Q# p3#, Q# p4#, Q# p5#, Q# p6#) =
+  let (Quantity# p1#, Quantity# p2#, Quantity# p3#, Quantity# p4#, Quantity# p5#, Quantity# p6#) =
         Bezier.quinticHermite
           startPoint
           startFirstDerivative
@@ -80,7 +80,7 @@ unboxedQuinticHermiteEvaluation = Test.check 100 "unboxedQuinticHermiteEvaluatio
           endPoint
           [endFirstDerivative, endSecondDerivative]
   t <- Test.generate Parameter.random
-  let !(Q# t#) = t
-  let actual = Q# (quinticBezier# p1# p2# p3# p4# p5# p6# t#)
+  let Quantity# t# = t
+  let actual = Quantity# (quinticBezier# p1# p2# p3# p4# p5# p6# t#)
   let expected = curve @ t
   Test.expect (unitless (actual ~~ expected)) & Test.log {actual, expected}

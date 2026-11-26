@@ -1,11 +1,11 @@
 {-# LANGUAGE UnboxedTuples #-}
 
 module OpenSolid.Primitives
-  ( Vector2D (Vector2D, V2D#)
+  ( Vector2D (Vector2D, Vector2D#, V2D#)
   , Direction2D (Unit2D, Direction2D)
   , Orientation2D (Orientation2D)
   , Point2D (Point2D, Position2D)
-  , VectorBounds2D (VectorBounds2D, VB2D#)
+  , VectorBounds2D (VectorBounds2D, VectorBounds2D#, VB2D#)
   , Bounds2D (Bounds2D, PositionBounds2D, B2D#)
   , Axis2D (..)
   , Frame2D (..)
@@ -16,7 +16,7 @@ module OpenSolid.Primitives
   , PlaneOrientation3D (..)
   , Orientation3D (..)
   , Point3D (Point3D, Position3D)
-  , VectorBounds3D (VectorBounds3D, VB3D#)
+  , VectorBounds3D (VectorBounds3D, VectorBounds3D#, VB3D#)
   , Bounds3D (Bounds3D, PositionBounds3D)
   , Axis3D (..)
   , Plane3D (..)
@@ -50,23 +50,29 @@ type role Vector2D phantom
 type Vector2D :: Type -> Type
 data Vector2D units = V2D# Vector2D#
 
-instance Eq (Vector2D units) where
-  {-# INLINE (==) #-}
-  V2D# (Vector2D# x1# y1#) == V2D# (Vector2D# x2# y2#) =
-    B# (x1# ==# x2# &&# y1# ==# y2#)
+{-# INLINE Vector2D# #-}
+pattern Vector2D# :: Double# -> Double# -> Vector2D units
+pattern Vector2D# x# y# = V2D# (Vector2D## x# y#)
+
+{-# COMPLETE Vector2D# #-}
 
 -- | Construct a vector from its X and Y components.
 {-# INLINE Vector2D #-}
 pattern Vector2D :: Quantity units -> Quantity units -> Vector2D units
 pattern Vector2D vx vy <- (viewVector2D -> (# vx, vy #))
  where
-  Vector2D (Q# vx#) (Q# vy#) = V2D# (Vector2D# vx# vy#)
+  Vector2D (Quantity# vx#) (Quantity# vy#) = Vector2D# vx# vy#
 
 {-# INLINE viewVector2D #-}
 viewVector2D :: Vector2D units -> (# Quantity units, Quantity units #)
-viewVector2D (V2D# (Vector2D# vx# vy#)) = (# Q# vx#, Q# vy# #)
+viewVector2D (Vector2D# vx# vy#) = (# Quantity# vx#, Quantity# vy# #)
 
 {-# COMPLETE Vector2D #-}
+
+instance Eq (Vector2D units) where
+  {-# INLINE (==) #-}
+  Vector2D# x1# y1# == Vector2D# x2# y2# =
+    B# (x1# ==# x2# &&# y1# ==# y2#)
 
 instance Show (Vector2D units) where
   showsPrec precedence (Vector2D vx vy) =
@@ -89,14 +95,14 @@ instance Units.Coercion (Vector2D units1) (Vector2D units2) where
 
 instance ApproximateEquality (Vector2D units) units where
   {-# INLINE (~=) #-}
-  V2D# (Vector2D# x1# y1#) ~= V2D# (Vector2D# x2# y2#) = do
-    let !(Q# tolerance#) = ?tolerance
+  Vector2D# x1# y1# ~= Vector2D# x2# y2# = do
+    let Quantity# tolerance# = ?tolerance
     let magnitude# = hypot2# (x2# -# x1#) (y2# -# y1#)
     B# (magnitude# <=# tolerance#)
 
 instance Zero (Vector2D units) where
   {-# INLINE zero #-}
-  zero = V2D# (Vector2D# 0.0## 0.0##)
+  zero = Vector2D# 0.0## 0.0##
 
 instance Negation (Vector2D units) where
   {-# INLINE negate #-}
@@ -128,25 +134,25 @@ instance
 
 instance Multiplication_ (Quantity units1) (Vector2D units2) (Vector2D (units1 ?*? units2)) where
   {-# INLINE (?*?) #-}
-  Q# scale# ?*? V2D# vector# = V2D# (scale# *# vector#)
+  Quantity# scale# ?*? V2D# vector# = V2D# (scale# *# vector#)
 
 instance
   Units.Product units1 units2 units3 =>
   Multiplication (Quantity units1) (Vector2D units2) (Vector2D units3)
   where
   {-# INLINE (*) #-}
-  Q# scale# * V2D# vector# = V2D# (scale# *# vector#)
+  Quantity# scale# * V2D# vector# = V2D# (scale# *# vector#)
 
 instance Multiplication_ (Vector2D units1) (Quantity units2) (Vector2D (units1 ?*? units2)) where
   {-# INLINE (?*?) #-}
-  V2D# vector# ?*? Q# scale# = V2D# (vector# *# scale#)
+  V2D# vector# ?*? Quantity# scale# = V2D# (vector# *# scale#)
 
 instance
   Units.Product units1 units2 units3 =>
   Multiplication (Vector2D units1) (Quantity units2) (Vector2D units3)
   where
   {-# INLINE (*) #-}
-  V2D# vector# * Q# scale# = V2D# (vector# *# scale#)
+  V2D# vector# * Quantity# scale# = V2D# (vector# *# scale#)
 
 instance
   Multiplication_
@@ -182,14 +188,14 @@ instance
 
 instance Division_ (Vector2D units1) (Quantity units2) (Vector2D (units1 ?/? units2)) where
   {-# INLINE (?/?) #-}
-  V2D# vector# ?/? Q# scale# = V2D# (vector# /# scale#)
+  V2D# vector# ?/? Quantity# scale# = V2D# (vector# /# scale#)
 
 instance
   Units.Quotient units1 units2 units3 =>
   Division (Vector2D units1) (Quantity units2) (Vector2D units3)
   where
   {-# INLINE (/) #-}
-  V2D# vector# / Q# scale# = V2D# (vector# /# scale#)
+  V2D# vector# / Quantity# scale# = V2D# (vector# /# scale#)
 
 instance
   DotMultiplication_
@@ -419,16 +425,22 @@ type role VectorBounds2D phantom
 type VectorBounds2D :: Type -> Type
 data VectorBounds2D units = VB2D# VectorBounds2D#
 
+{-# INLINE VectorBounds2D# #-}
+pattern VectorBounds2D# :: Interval# -> Interval# -> VectorBounds2D units
+pattern VectorBounds2D# x# y# = VB2D# (VectorBounds2D## x# y#)
+
+{-# COMPLETE VectorBounds2D# #-}
+
 -- | Construct a vector bounds from its X and Y components.
 {-# INLINE VectorBounds2D #-}
 pattern VectorBounds2D :: Interval units -> Interval units -> VectorBounds2D units
 pattern VectorBounds2D x y <- (viewVectorBounds2D -> (# x, y #))
  where
-  VectorBounds2D (I# x#) (I# y#) = VB2D# (VectorBounds2D# x# y#)
+  VectorBounds2D (I# x#) (I# y#) = VectorBounds2D# x# y#
 
 {-# INLINE viewVectorBounds2D #-}
 viewVectorBounds2D :: VectorBounds2D units -> (# Interval units, Interval units #)
-viewVectorBounds2D (VB2D# (VectorBounds2D# x# y#)) = (# I# x#, I# y# #)
+viewVectorBounds2D (VectorBounds2D# x# y#) = (# I# x#, I# y# #)
 
 {-# COMPLETE VectorBounds2D #-}
 
@@ -448,7 +460,7 @@ instance
   where
   {-# INLINE (^) #-}
   V2D# vector# ^ VB2D# vectorBounds# = do
-    let !(Q# tolerance#) = ?tolerance
+    let Quantity# tolerance# = ?tolerance
     B# (intersects# tolerance# vector# vectorBounds#)
 
 instance
@@ -464,7 +476,7 @@ instance
   where
   {-# INLINE (^) #-}
   VB2D# first# ^ VB2D# second# = do
-    let !(Q# tolerance#) = ?tolerance
+    let Quantity# tolerance# = ?tolerance
     B# (intersects# tolerance# first# second#)
 
 instance Negation (VectorBounds2D units) where
@@ -530,14 +542,14 @@ instance
     (VectorBounds2D (units1 ?*? units2))
   where
   {-# INLINE (?*?) #-}
-  Q# value# ?*? VB2D# vectorBounds# = VB2D# (value# *# vectorBounds#)
+  Quantity# value# ?*? VB2D# vectorBounds# = VB2D# (value# *# vectorBounds#)
 
 instance
   Units.Product units1 units2 units3 =>
   Multiplication (Quantity units1) (VectorBounds2D units2) (VectorBounds2D units3)
   where
   {-# INLINE (*) #-}
-  Q# value# * VB2D# vectorBounds# = VB2D# (value# *# vectorBounds#)
+  Quantity# value# * VB2D# vectorBounds# = VB2D# (value# *# vectorBounds#)
 
 instance
   Multiplication_
@@ -546,14 +558,14 @@ instance
     (VectorBounds2D (units1 ?*? units2))
   where
   {-# INLINE (?*?) #-}
-  VB2D# vectorBounds# ?*? Q# value# = VB2D# (vectorBounds# *# value#)
+  VB2D# vectorBounds# ?*? Quantity# value# = VB2D# (vectorBounds# *# value#)
 
 instance
   Units.Product units1 units2 units3 =>
   Multiplication (VectorBounds2D units1) (Quantity units2) (VectorBounds2D units3)
   where
   {-# INLINE (*) #-}
-  VB2D# vectorBounds# * Q# value# = VB2D# (vectorBounds# *# value#)
+  VB2D# vectorBounds# * Quantity# value# = VB2D# (vectorBounds# *# value#)
 
 instance
   Multiplication_
@@ -594,14 +606,14 @@ instance
     (VectorBounds2D (units1 ?/? units2))
   where
   {-# INLINE (?/?) #-}
-  VB2D# vectorBounds# ?/? Q# value# = VB2D# (vectorBounds# /# value#)
+  VB2D# vectorBounds# ?/? Quantity# value# = VB2D# (vectorBounds# /# value#)
 
 instance
   Units.Quotient units1 units2 units3 =>
   Division (VectorBounds2D units1) (Quantity units2) (VectorBounds2D units3)
   where
   {-# INLINE (/) #-}
-  VB2D# vectorBounds# / Q# value# = VB2D# (vectorBounds# /# value#)
+  VB2D# vectorBounds# / Quantity# value# = VB2D# (vectorBounds# /# value#)
 
 instance
   Division_
@@ -1054,11 +1066,11 @@ instance Eq (Vector3D units space) where
 pattern Vector3D :: Quantity units -> Quantity units -> Quantity units -> Vector3D units space
 pattern Vector3D vx vy vz <- (viewVector3D -> (# vx, vy, vz #))
  where
-  Vector3D (Q# vx#) (Q# vy#) (Q# vz#) = V3D# vx# vy# vz#
+  Vector3D (Quantity# vx#) (Quantity# vy#) (Quantity# vz#) = V3D# vx# vy# vz#
 
 {-# INLINE viewVector3D #-}
 viewVector3D :: Vector3D units space -> (# Quantity units, Quantity units, Quantity units #)
-viewVector3D (V3D# vx# vy# vz#) = (# Q# vx#, Q# vy#, Q# vz# #)
+viewVector3D (V3D# vx# vy# vz#) = (# Quantity# vx#, Quantity# vy#, Quantity# vz# #)
 
 {-# COMPLETE Vector3D #-}
 
@@ -1462,6 +1474,12 @@ type role VectorBounds3D phantom phantom
 type VectorBounds3D :: Type -> Type -> Type
 data VectorBounds3D units space = VB3D# VectorBounds3D#
 
+{-# INLINE VectorBounds3D# #-}
+pattern VectorBounds3D# :: Interval# -> Interval# -> Interval# -> VectorBounds3D units space
+pattern VectorBounds3D# r# f# u# = VB3D# (VectorBounds3D## r# f# u#)
+
+{-# COMPLETE VectorBounds3D# #-}
+
 -- | Construct a vector bounds from its rightward, forward and upward components.
 {-# INLINE VectorBounds3D #-}
 pattern VectorBounds3D ::
@@ -1471,13 +1489,13 @@ pattern VectorBounds3D ::
   VectorBounds3D units space
 pattern VectorBounds3D r f u <- (viewVectorBounds3D -> (# r, f, u #))
  where
-  VectorBounds3D (I# r#) (I# f#) (I# u#) = VB3D# (VectorBounds3D# r# f# u#)
+  VectorBounds3D (I# r#) (I# f#) (I# u#) = VectorBounds3D# r# f# u#
 
 {-# INLINE viewVectorBounds3D #-}
 viewVectorBounds3D ::
   VectorBounds3D units space ->
   (# Interval units, Interval units, Interval units #)
-viewVectorBounds3D (VB3D# (VectorBounds3D# r# f# u#)) = (# I# r#, I# f#, I# u# #)
+viewVectorBounds3D (VectorBounds3D# r# f# u#) = (# I# r#, I# f#, I# u# #)
 
 {-# COMPLETE VectorBounds3D #-}
 
@@ -1512,7 +1530,7 @@ instance
   where
   {-# INLINE (^) #-}
   VB3D# first# ^ VB3D# second# = do
-    let !(Q# tolerance#) = ?tolerance
+    let Quantity# tolerance# = ?tolerance
     B# (intersects# tolerance# first# second#)
 
 instance Negation (VectorBounds3D units space) where
@@ -1612,7 +1630,7 @@ instance
     (VectorBounds3D (units1 ?*? units2) space)
   where
   {-# INLINE (?*?) #-}
-  Q# value# ?*? VB3D# vectorBounds# = VB3D# (value# *# vectorBounds#)
+  Quantity# value# ?*? VB3D# vectorBounds# = VB3D# (value# *# vectorBounds#)
 
 instance
   Units.Product units1 units2 units3 =>
@@ -1622,7 +1640,7 @@ instance
     (VectorBounds3D units3 space)
   where
   {-# INLINE (*) #-}
-  Q# value# * VB3D# vectorBounds# = VB3D# (value# *# vectorBounds#)
+  Quantity# value# * VB3D# vectorBounds# = VB3D# (value# *# vectorBounds#)
 
 instance
   Multiplication_
@@ -1631,7 +1649,7 @@ instance
     (VectorBounds3D (units1 ?*? units2) space)
   where
   {-# INLINE (?*?) #-}
-  VB3D# vectorBounds# ?*? Q# value# = VB3D# (vectorBounds# *# value#)
+  VB3D# vectorBounds# ?*? Quantity# value# = VB3D# (vectorBounds# *# value#)
 
 instance
   Units.Product units1 units2 units3 =>
@@ -1641,7 +1659,7 @@ instance
     (VectorBounds3D units3 space)
   where
   {-# INLINE (*) #-}
-  VB3D# vectorBounds# * Q# value# = VB3D# (vectorBounds# *# value#)
+  VB3D# vectorBounds# * Quantity# value# = VB3D# (vectorBounds# *# value#)
 
 instance
   Multiplication_
@@ -1688,14 +1706,14 @@ instance
     (VectorBounds3D (units1 ?/? units2) space)
   where
   {-# INLINE (?/?) #-}
-  VB3D# vectorBounds# ?/? Q# value# = VB3D# (vectorBounds# /# value#)
+  VB3D# vectorBounds# ?/? Quantity# value# = VB3D# (vectorBounds# /# value#)
 
 instance
   Units.Quotient units1 units2 units3 =>
   Division (VectorBounds3D units1 space) (Quantity units2) (VectorBounds3D units3 space)
   where
   {-# INLINE (/) #-}
-  VB3D# vectorBounds# / Q# value# = VB3D# (vectorBounds# /# value#)
+  VB3D# vectorBounds# / Quantity# value# = VB3D# (vectorBounds# /# value#)
 
 instance
   Division_

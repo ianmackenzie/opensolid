@@ -34,7 +34,7 @@ import OpenSolid.Binary (ByteString)
 import OpenSolid.Bounds2D qualified as Bounds2D
 import OpenSolid.Bounds3D qualified as Bounds3D
 import OpenSolid.IO qualified as IO
-import OpenSolid.Interval (Interval (I#, Interval))
+import OpenSolid.Interval (Interval (Interval, Interval#))
 import OpenSolid.Interval qualified as Interval
 import OpenSolid.Number qualified as Number
 import OpenSolid.Point2D qualified as Point2D
@@ -45,15 +45,15 @@ import OpenSolid.Primitives
   , Bounds3D (PositionBounds3D)
   , Point2D (Point2D, Position2D)
   , Point3D (Position3D)
+  , Vector2D (Vector2D#)
   , Vector3D (V3D#)
-  , VectorBounds2D (VB2D#)
-  , VectorBounds3D (VB3D#)
+  , VectorBounds2D (VectorBounds2D#)
+  , VectorBounds3D (VectorBounds3D#)
   )
 import OpenSolid.Quantity qualified as Quantity
 import OpenSolid.Unboxed.Math
 import OpenSolid.UvBounds (UvBounds)
 import OpenSolid.UvPoint (UvPoint)
-import OpenSolid.Vector2D (Vector2D (V2D#))
 import OpenSolid.Vector2D qualified as Vector2D
 import OpenSolid.Vector3D qualified as Vector3D
 import OpenSolid.VectorBounds2D qualified as VectorBounds2D
@@ -75,15 +75,15 @@ callFunction bytecode callback =
 
 curveValue1D :: Compiled Number Number -> Number -> Quantity units
 curveValue1D (Constant value) _ = Quantity.unerase value
-curveValue1D (Bytecode bytecode) (Q# t#) = callFunction bytecode \f# ->
-  Q# (opensolid_cmm_curve1d_value f# t#)
+curveValue1D (Bytecode bytecode) (Quantity# t#) = callFunction bytecode \f# ->
+  Quantity# (opensolid_cmm_curve1d_value f# t#)
 
 curveRange1D :: Compiled Number Number -> Interval Unitless -> Interval units
 curveRange1D (Constant value) _ = Interval.constant (Quantity.unerase value)
 curveRange1D (Bytecode bytecode) tRange = callFunction bytecode \f# -> do
-  let !(I# (Interval# tLow# tHigh#)) = tRange
-  let !(# xLow#, xHigh# #) = opensolid_cmm_curve1d_bounds f# tLow# tHigh#
-  I# (Interval# xLow# xHigh#)
+  let Interval# tLow# tHigh# = tRange
+  let (# xLow#, xHigh# #) = opensolid_cmm_curve1d_bounds f# tLow# tHigh#
+  Interval# xLow# xHigh#
 
 ----- Curve2D -----
 
@@ -114,15 +114,15 @@ vectorCurveRange2D (Bytecode bytecode) tRange =
   vectorCurveBytecodeRange2D bytecode tRange & VectorBounds2D.unerase
 
 vectorCurveBytecodeValue2D :: ByteString -> Number -> Vector2D Unitless
-vectorCurveBytecodeValue2D bytecode (Q# t#) = callFunction bytecode \f# -> do
-  let !(# x#, y# #) = opensolid_cmm_curve2d_value f# t#
-  V2D# (Vector2D# x# y#)
+vectorCurveBytecodeValue2D bytecode (Quantity# t#) = callFunction bytecode \f# -> do
+  let (# x#, y# #) = opensolid_cmm_curve2d_value f# t#
+  Vector2D# x# y#
 
 vectorCurveBytecodeRange2D :: ByteString -> Interval Unitless -> VectorBounds2D Unitless
 vectorCurveBytecodeRange2D bytecode tRange = callFunction bytecode \f# -> do
-  let !(I# (Interval# tLow# tHigh#)) = tRange
-  let !(# xLow#, xHigh#, yLow#, yHigh# #) = opensolid_cmm_curve2d_bounds f# tLow# tHigh#
-  VB2D# (VectorBounds2D# (Interval# xLow# xHigh#) (Interval# yLow# yHigh#))
+  let (Interval# tLow# tHigh#) = tRange
+  let (# xLow#, xHigh#, yLow#, yHigh# #) = opensolid_cmm_curve2d_bounds f# tLow# tHigh#
+  VectorBounds2D# (Interval## xLow# xHigh#) (Interval## yLow# yHigh#)
 
 ----- Curve3D -----
 
@@ -158,35 +158,35 @@ vectorCurveRange3D (Bytecode bytecode) tRange =
   vectorCurveBytecodeRange3D bytecode tRange & VectorBounds3D.unerase
 
 vectorCurveBytecodeValue3D :: ByteString -> Number -> Vector3D Unitless Void
-vectorCurveBytecodeValue3D bytecode (Q# t#) = callFunction bytecode \f# -> do
-  let !(# x#, y#, z# #) = opensolid_cmm_curve3d_value f# t#
+vectorCurveBytecodeValue3D bytecode (Quantity# t#) = callFunction bytecode \f# -> do
+  let (# x#, y#, z# #) = opensolid_cmm_curve3d_value f# t#
   V3D# x# y# z#
 
 vectorCurveBytecodeRange3D :: ByteString -> Interval Unitless -> VectorBounds3D Unitless Void
 vectorCurveBytecodeRange3D bytecode tRange = callFunction bytecode \f# -> do
-  let !(I# (Interval# tLow# tHigh#)) = tRange
-  let !(# xLow#, xHigh#, yLow#, yHigh#, zLow#, zHigh# #) =
+  let Interval# tLow# tHigh# = tRange
+  let (# xLow#, xHigh#, yLow#, yHigh#, zLow#, zHigh# #) =
         opensolid_cmm_curve3d_bounds f# tLow# tHigh#
-  let x# = Interval# xLow# xHigh#
-  let y# = Interval# yLow# yHigh#
-  let z# = Interval# zLow# zHigh#
-  VB3D# (VectorBounds3D# x# y# z#)
+  let x# = Interval## xLow# xHigh#
+  let y# = Interval## yLow# yHigh#
+  let z# = Interval## zLow# zHigh#
+  VectorBounds3D# x# y# z#
 
 ----- Surface1D -----
 
 surfaceValue1D :: Compiled UvPoint Number -> UvPoint -> Quantity units
 surfaceValue1D (Constant value) _ = Quantity.unerase value
-surfaceValue1D (Bytecode bytecode) (Point2D (Q# u#) (Q# v#)) =
+surfaceValue1D (Bytecode bytecode) (Point2D (Quantity# u#) (Quantity# v#)) =
   callFunction bytecode \f# ->
-    Q# (opensolid_cmm_surface1d_value f# u# v#)
+    Quantity# (opensolid_cmm_surface1d_value f# u# v#)
 
 surfaceRange1D :: Compiled UvPoint Number -> UvBounds -> Interval units
 surfaceRange1D (Constant value) _ = Interval.constant (Quantity.unerase value)
 surfaceRange1D (Bytecode bytecode) uvBounds =
   callFunction bytecode \f# -> do
-    let !(B2D# (VectorBounds2D# (Interval# uLow# uHigh#) (Interval# vLow# vHigh#))) = uvBounds
-    let !(# xLow#, xHigh# #) = opensolid_cmm_surface1d_bounds f# uLow# uHigh# vLow# vHigh#
-    I# (Interval# xLow# xHigh#)
+    let B2D# (VectorBounds2D## (Interval## uLow# uHigh#) (Interval## vLow# vHigh#)) = uvBounds
+    let (# xLow#, xHigh# #) = opensolid_cmm_surface1d_bounds f# uLow# uHigh# vLow# vHigh#
+    Interval# xLow# xHigh#
 
 ----- Surface2D -----
 
@@ -221,18 +221,18 @@ vectorSurfaceRange2D (Bytecode bytecode) uvBounds =
   vectorSurfaceBytecodeRange2D bytecode uvBounds & VectorBounds2D.unerase
 
 vectorSurfaceBytecodeValue2D :: ByteString -> UvPoint -> Vector2D Unitless
-vectorSurfaceBytecodeValue2D bytecode (Point2D (Q# u#) (Q# v#)) =
+vectorSurfaceBytecodeValue2D bytecode (Point2D (Quantity# u#) (Quantity# v#)) =
   callFunction bytecode \f# -> do
-    let !(# x#, y# #) = opensolid_cmm_surface2d_value f# u# v#
-    V2D# (Vector2D# x# y#)
+    let (# x#, y# #) = opensolid_cmm_surface2d_value f# u# v#
+    Vector2D# x# y#
 
 vectorSurfaceBytecodeRange2D :: ByteString -> UvBounds -> VectorBounds2D Unitless
 vectorSurfaceBytecodeRange2D bytecode uvBounds =
   callFunction bytecode \f# -> do
-    let !(B2D# (VectorBounds2D# (Interval# uLow# uHigh#) (Interval# vLow# vHigh#))) = uvBounds
-    let !(# xLow#, xHigh#, yLow#, yHigh# #) =
+    let B2D# (VectorBounds2D## (Interval## uLow# uHigh#) (Interval## vLow# vHigh#)) = uvBounds
+    let (# xLow#, xHigh#, yLow#, yHigh# #) =
           opensolid_cmm_surface2d_bounds f# uLow# uHigh# vLow# vHigh#
-    VB2D# (VectorBounds2D# (Interval# xLow# xHigh#) (Interval# yLow# yHigh#))
+    VectorBounds2D# (Interval## xLow# xHigh#) (Interval## yLow# yHigh#)
 
 ----- Surface3D -----
 
@@ -273,21 +273,21 @@ vectorSurfaceRange3D (Bytecode bytecode) uvBounds =
   vectorSurfaceBytecodeRange3D bytecode uvBounds & VectorBounds3D.unerase
 
 vectorSurfaceBytecodeValue3D :: ByteString -> UvPoint -> Vector3D Unitless Void
-vectorSurfaceBytecodeValue3D bytecode (Point2D (Q# u#) (Q# v#)) =
+vectorSurfaceBytecodeValue3D bytecode (Point2D (Quantity# u#) (Quantity# v#)) =
   callFunction bytecode \f# -> do
-    let !(# x#, y#, z# #) = opensolid_cmm_surface3d_value f# u# v#
+    let (# x#, y#, z# #) = opensolid_cmm_surface3d_value f# u# v#
     V3D# x# y# z#
 
 vectorSurfaceBytecodeRange3D :: ByteString -> UvBounds -> VectorBounds3D Unitless Void
 vectorSurfaceBytecodeRange3D bytecode uvBounds =
   callFunction bytecode \f# -> do
-    let !(B2D# (VectorBounds2D# (Interval# uLow# uHigh#) (Interval# vLow# vHigh#))) = uvBounds
-    let !(# xLow#, xHigh#, yLow#, yHigh#, zLow#, zHigh# #) =
+    let B2D# (VectorBounds2D## (Interval## uLow# uHigh#) (Interval## vLow# vHigh#)) = uvBounds
+    let (# xLow#, xHigh#, yLow#, yHigh#, zLow#, zHigh# #) =
           opensolid_cmm_surface3d_bounds f# uLow# uHigh# vLow# vHigh#
-    let x# = Interval# xLow# xHigh#
-    let y# = Interval# yLow# yHigh#
-    let z# = Interval# zLow# zHigh#
-    VB3D# (VectorBounds3D# x# y# z#)
+    let x# = Interval## xLow# xHigh#
+    let y# = Interval## yLow# yHigh#
+    let z# = Interval## zLow# zHigh#
+    VectorBounds3D# x# y# z#
 
 ----- Newton-Raphson solving -----
 

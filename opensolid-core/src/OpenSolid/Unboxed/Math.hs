@@ -5,20 +5,19 @@ module OpenSolid.Unboxed.Math
   ( Bool# (True#, False#)
   , Double#
   , Int#
-  , Double (D#)
   , data B#
-  , Interval# (Interval#)
-  , Vector2D# (Vector2D#)
-  , Vector3D# (Vector3D#)
-  , Vector4D# (Vector4D#)
-  , VectorBounds2D# (VectorBounds2D#)
-  , VectorBounds3D# (VectorBounds3D#)
-  , Matrix2D# (Matrix2D#)
-  , Matrix3D# (Matrix3D#)
-  , Matrix4D# (Matrix4D#)
-  , MatrixBounds2D# (MatrixBounds2D#)
-  , MatrixBounds3D# (MatrixBounds3D#)
-  , MatrixBounds4D# (MatrixBounds4D#)
+  , Interval# (Interval##)
+  , Vector2D# (Vector2D##)
+  , Vector3D# (Vector3D##)
+  , Vector4D# (Vector4D##)
+  , VectorBounds2D# (VectorBounds2D##)
+  , VectorBounds3D# (VectorBounds3D##)
+  , Matrix2D# (Matrix2D##)
+  , Matrix3D# (Matrix3D##)
+  , Matrix4D# (Matrix4D##)
+  , MatrixBounds2D# (MatrixBounds2D##)
+  , MatrixBounds3D# (MatrixBounds3D##)
+  , MatrixBounds4D# (MatrixBounds4D##)
   , Negation# (negate#)
   , Addition# ((+#))
   , Subtraction# ((-#))
@@ -72,7 +71,7 @@ module OpenSolid.Unboxed.Math
   )
 where
 
-import GHC.Exts (Double (D#), Double#, Int#, TYPE)
+import GHC.Exts (Double#, Int#, TYPE)
 import GHC.Exts qualified
 import OpenSolid.Prelude
 
@@ -94,13 +93,14 @@ pattern B# bool# <- (\case False -> False#; True -> True# -> bool#)
  where
   B# (Bool# value#) = GHC.Exts.isTrue# value#
 
-newtype Interval# = Interval_ (# Double#, Double# #)
-{-# INLINE Interval# #-}
-pattern Interval# :: Double# -> Double# -> Interval#
-pattern Interval# low# high# <- Interval_ (# low#, high# #)
+newtype Interval# = I## (# Double#, Double# #)
+
+{-# INLINE Interval## #-}
+pattern Interval## :: Double# -> Double# -> Interval#
+pattern Interval## low# high# <- I## (# low#, high# #)
  where
-  Interval# a# b# =
-    Interval_ $ case (# a# <=# b#, b# <=# a# #) of
+  Interval## a# b# =
+    I## $ case (# a# <=# b#, b# <=# a# #) of
       (# True#, False# #) -> (# a#, b# #)
       (# False#, True# #) -> (# b#, a# #)
       -- Values are equal so either order would work
@@ -110,121 +110,131 @@ pattern Interval# low# high# <- Interval_ (# low#, high# #)
       -- since we can't guarantee anything
       (# False#, False# #) -> (# -1.0## /# 0.0##, 1.0## /# 0.0## #)
 
-{-# COMPLETE Interval# #-}
+{-# COMPLETE Interval## #-}
 
-newtype Vector2D# = Vector2D_ (# Double#, Double# #)
-{-# INLINE Vector2D# #-}
-pattern Vector2D# :: Double# -> Double# -> Vector2D#
-pattern Vector2D# x# y# = Vector2D_ (# x#, y# #)
+newtype Vector2D# = V2D## (# Double#, Double# #)
 
-{-# COMPLETE Vector2D# #-}
+{-# INLINE Vector2D## #-}
+pattern Vector2D## :: Double# -> Double# -> Vector2D#
+pattern Vector2D## x# y# = V2D## (# x#, y# #)
 
-newtype Vector3D# = Vector3D_ (# Double#, Double#, Double# #)
-{-# INLINE Vector3D# #-}
-pattern Vector3D# :: Double# -> Double# -> Double# -> Vector3D#
-pattern Vector3D# r# f# u# = Vector3D_ (# r#, f#, u# #)
+{-# COMPLETE Vector2D## #-}
 
-{-# COMPLETE Vector3D# #-}
+newtype Vector3D# = V3D## (# Double#, Double#, Double# #)
 
-newtype Vector4D# = Vector4D_ (# Double#, Double#, Double#, Double# #)
-{-# INLINE Vector4D# #-}
-pattern Vector4D# :: Double# -> Double# -> Double# -> Double# -> Vector4D#
-pattern Vector4D# a# b# c# d# = Vector4D_ (# a#, b#, c#, d# #)
+{-# INLINE Vector3D## #-}
+pattern Vector3D## :: Double# -> Double# -> Double# -> Vector3D#
+pattern Vector3D## r# f# u# = V3D## (# r#, f#, u# #)
 
-{-# COMPLETE Vector4D# #-}
+{-# COMPLETE Vector3D## #-}
 
-newtype VectorBounds2D# = VectorBounds2D_ (# Interval#, Interval# #)
-{-# INLINE VectorBounds2D# #-}
-pattern VectorBounds2D# :: Interval# -> Interval# -> VectorBounds2D#
-pattern VectorBounds2D# x# y# = VectorBounds2D_ (# x#, y# #)
+newtype Vector4D# = V4D## (# Double#, Double#, Double#, Double# #)
 
-{-# COMPLETE VectorBounds2D# #-}
+{-# INLINE Vector4D## #-}
+pattern Vector4D## :: Double# -> Double# -> Double# -> Double# -> Vector4D#
+pattern Vector4D## a# b# c# d# = V4D## (# a#, b#, c#, d# #)
 
-newtype VectorBounds3D# = VectorBounds3D_ (# Interval#, Interval#, Interval# #)
-{-# INLINE VectorBounds3D# #-}
-pattern VectorBounds3D# :: Interval# -> Interval# -> Interval# -> VectorBounds3D#
-pattern VectorBounds3D# r# f# u# = VectorBounds3D_ (# r#, f#, u# #)
+{-# COMPLETE Vector4D## #-}
 
-{-# COMPLETE VectorBounds3D# #-}
+newtype VectorBounds2D# = VB2D## (# Interval#, Interval# #)
+
+{-# INLINE VectorBounds2D## #-}
+pattern VectorBounds2D## :: Interval# -> Interval# -> VectorBounds2D#
+pattern VectorBounds2D## x# y# = VB2D## (# x#, y# #)
+
+{-# COMPLETE VectorBounds2D## #-}
+
+newtype VectorBounds3D# = VB3D## (# Interval#, Interval#, Interval# #)
+
+{-# INLINE VectorBounds3D## #-}
+pattern VectorBounds3D## :: Interval# -> Interval# -> Interval# -> VectorBounds3D#
+pattern VectorBounds3D## r# f# u# = VB3D## (# r#, f#, u# #)
+
+{-# COMPLETE VectorBounds3D## #-}
 
 type Row2D# = (# Double#, Double# #)
 
-newtype Matrix2D# = Matrix2D_ (# Row2D#, Row2D# #)
-{-# INLINE Matrix2D# #-}
-pattern Matrix2D# ::
+newtype Matrix2D# = M2D## (# Row2D#, Row2D# #)
+
+{-# INLINE Matrix2D## #-}
+pattern Matrix2D## ::
   (# Double#, Double# #) ->
   (# Double#, Double# #) ->
   Matrix2D#
-pattern Matrix2D# row1# row2# = Matrix2D_ (# row1#, row2# #)
+pattern Matrix2D## row1# row2# = M2D## (# row1#, row2# #)
 
-{-# COMPLETE Matrix2D# #-}
+{-# COMPLETE Matrix2D## #-}
 
 type Row3D# = (# Double#, Double#, Double# #)
 
-newtype Matrix3D# = Matrix3D_ (# Row3D#, Row3D#, Row3D# #)
-{-# INLINE Matrix3D# #-}
-pattern Matrix3D# ::
+newtype Matrix3D# = M3D## (# Row3D#, Row3D#, Row3D# #)
+
+{-# INLINE Matrix3D## #-}
+pattern Matrix3D## ::
   (# Double#, Double#, Double# #) ->
   (# Double#, Double#, Double# #) ->
   (# Double#, Double#, Double# #) ->
   Matrix3D#
-pattern Matrix3D# row1# row2# row3# = Matrix3D_ (# row1#, row2#, row3# #)
+pattern Matrix3D## row1# row2# row3# = M3D## (# row1#, row2#, row3# #)
 
-{-# COMPLETE Matrix3D# #-}
+{-# COMPLETE Matrix3D## #-}
 
 type Row4D# = (# Double#, Double#, Double#, Double# #)
 
-newtype Matrix4D# = Matrix4D_ (# Row4D#, Row4D#, Row4D#, Row4D# #)
-{-# INLINE Matrix4D# #-}
-pattern Matrix4D# ::
+newtype Matrix4D# = M4D## (# Row4D#, Row4D#, Row4D#, Row4D# #)
+
+{-# INLINE Matrix4D## #-}
+pattern Matrix4D## ::
   (# Double#, Double#, Double#, Double# #) ->
   (# Double#, Double#, Double#, Double# #) ->
   (# Double#, Double#, Double#, Double# #) ->
   (# Double#, Double#, Double#, Double# #) ->
   Matrix4D#
-pattern Matrix4D# row1# row2# row3# row4# = Matrix4D_ (# row1#, row2#, row3#, row4# #)
+pattern Matrix4D## row1# row2# row3# row4# = M4D## (# row1#, row2#, row3#, row4# #)
 
-{-# COMPLETE Matrix4D# #-}
+{-# COMPLETE Matrix4D## #-}
 
 type RowBounds2D# = (# Interval#, Interval# #)
 
-newtype MatrixBounds2D# = MatrixBounds2D_ (# RowBounds2D#, RowBounds2D# #)
-{-# INLINE MatrixBounds2D# #-}
-pattern MatrixBounds2D# ::
+newtype MatrixBounds2D# = MB2D## (# RowBounds2D#, RowBounds2D# #)
+
+{-# INLINE MatrixBounds2D## #-}
+pattern MatrixBounds2D## ::
   (# Interval#, Interval# #) ->
   (# Interval#, Interval# #) ->
   MatrixBounds2D#
-pattern MatrixBounds2D# row1# row2# = MatrixBounds2D_ (# row1#, row2# #)
+pattern MatrixBounds2D## row1# row2# = MB2D## (# row1#, row2# #)
 
-{-# COMPLETE MatrixBounds2D# #-}
+{-# COMPLETE MatrixBounds2D## #-}
 
 type RowBounds3D# = (# Interval#, Interval#, Interval# #)
 
-newtype MatrixBounds3D# = MatrixBounds3D_ (# RowBounds3D#, RowBounds3D#, RowBounds3D# #)
-{-# INLINE MatrixBounds3D# #-}
-pattern MatrixBounds3D# ::
+newtype MatrixBounds3D# = MB3D## (# RowBounds3D#, RowBounds3D#, RowBounds3D# #)
+
+{-# INLINE MatrixBounds3D## #-}
+pattern MatrixBounds3D## ::
   (# Interval#, Interval#, Interval# #) ->
   (# Interval#, Interval#, Interval# #) ->
   (# Interval#, Interval#, Interval# #) ->
   MatrixBounds3D#
-pattern MatrixBounds3D# row1# row2# row3# = MatrixBounds3D_ (# row1#, row2#, row3# #)
+pattern MatrixBounds3D## row1# row2# row3# = MB3D## (# row1#, row2#, row3# #)
 
-{-# COMPLETE MatrixBounds3D# #-}
+{-# COMPLETE MatrixBounds3D## #-}
 
 type RowBounds4D# = (# Interval#, Interval#, Interval#, Interval# #)
 
-newtype MatrixBounds4D#
-  = MatrixBounds4D_ (# RowBounds4D#, RowBounds4D#, RowBounds4D#, RowBounds4D# #)
-{-# INLINE MatrixBounds4D# #-}
-pattern MatrixBounds4D# ::
+newtype MatrixBounds4D# = MB4D## (# RowBounds4D#, RowBounds4D#, RowBounds4D#, RowBounds4D# #)
+
+{-# INLINE MatrixBounds4D## #-}
+pattern MatrixBounds4D## ::
   (# Interval#, Interval#, Interval#, Interval# #) ->
   (# Interval#, Interval#, Interval#, Interval# #) ->
   (# Interval#, Interval#, Interval#, Interval# #) ->
   (# Interval#, Interval#, Interval#, Interval# #) ->
   MatrixBounds4D#
-pattern MatrixBounds4D# row1# row2# row3# row4# = MatrixBounds4D_ (# row1#, row2#, row3#, row4# #)
+pattern MatrixBounds4D## row1# row2# row3# row4# = MB4D## (# row1#, row2#, row3#, row4# #)
 
-{-# COMPLETE MatrixBounds4D# #-}
+{-# COMPLETE MatrixBounds4D## #-}
 
 ----- NEGATION -----
 
@@ -237,27 +247,27 @@ instance Negation# Double# where
 
 instance Negation# Interval# where
   {-# INLINE negate# #-}
-  negate# (Interval_ (# low#, high# #)) = Interval_ (# negate# high#, negate# low# #)
+  negate# (I## (# low#, high# #)) = I## (# negate# high#, negate# low# #)
 
 instance Negation# Vector2D# where
   {-# INLINE negate# #-}
-  negate# (Vector2D# x# y#) = Vector2D# (negate# x#) (negate# y#)
+  negate# (Vector2D## x# y#) = Vector2D## (negate# x#) (negate# y#)
 
 instance Negation# Vector3D# where
   {-# INLINE negate# #-}
-  negate# (Vector3D# r# f# u#) = Vector3D# (negate# r#) (negate# f#) (negate# u#)
+  negate# (Vector3D## r# f# u#) = Vector3D## (negate# r#) (negate# f#) (negate# u#)
 
 instance Negation# Vector4D# where
   {-# INLINE negate# #-}
-  negate# (Vector4D# a# b# c# d#) = Vector4D# (negate# a#) (negate# b#) (negate# c#) (negate# d#)
+  negate# (Vector4D## a# b# c# d#) = Vector4D## (negate# a#) (negate# b#) (negate# c#) (negate# d#)
 
 instance Negation# VectorBounds2D# where
   {-# INLINE negate# #-}
-  negate# (VectorBounds2D# x# y#) = VectorBounds2D# (negate# x#) (negate# y#)
+  negate# (VectorBounds2D## x# y#) = VectorBounds2D## (negate# x#) (negate# y#)
 
 instance Negation# VectorBounds3D# where
   {-# INLINE negate# #-}
-  negate# (VectorBounds3D# r# f# u#) = VectorBounds3D# (negate# r#) (negate# f#) (negate# u#)
+  negate# (VectorBounds3D## r# f# u#) = VectorBounds3D## (negate# r#) (negate# f#) (negate# u#)
 
 ----- ADDITION -----
 
@@ -275,56 +285,57 @@ instance Addition# Double# Double# Double# where
 
 instance Addition# Double# Interval# Interval# where
   {-# INLINE (+#) #-}
-  value# +# Interval# low# high# = Interval# (value# +# low#) (value# +# high#)
+  value# +# Interval## low# high# = Interval## (value# +# low#) (value# +# high#)
 
 instance Addition# Interval# Double# Interval# where
   {-# INLINE (+#) #-}
-  Interval# low# high# +# value# = Interval# (low# +# value#) (high# +# value#)
+  Interval## low# high# +# value# = Interval## (low# +# value#) (high# +# value#)
 
 instance Addition# Interval# Interval# Interval# where
   {-# INLINE (+#) #-}
-  Interval# low1# high1# +# Interval# low2# high2# = Interval# (low1# +# low2#) (high1# +# high2#)
+  Interval## low1# high1# +# Interval## low2# high2# =
+    Interval## (low1# +# low2#) (high1# +# high2#)
 
 instance Addition# Vector2D# Vector2D# Vector2D# where
   {-# INLINE (+#) #-}
-  Vector2D# x1# y1# +# Vector2D# x2# y2# = Vector2D# (x1# +# x2#) (y1# +# y2#)
+  Vector2D## x1# y1# +# Vector2D## x2# y2# = Vector2D## (x1# +# x2#) (y1# +# y2#)
 
 instance Addition# Vector2D# VectorBounds2D# VectorBounds2D# where
   {-# INLINE (+#) #-}
-  Vector2D# x1# y1# +# VectorBounds2D# x2# y2# = VectorBounds2D# (x1# +# x2#) (y1# +# y2#)
+  Vector2D## x1# y1# +# VectorBounds2D## x2# y2# = VectorBounds2D## (x1# +# x2#) (y1# +# y2#)
 
 instance Addition# VectorBounds2D# Vector2D# VectorBounds2D# where
   {-# INLINE (+#) #-}
-  VectorBounds2D# x1# y1# +# Vector2D# x2# y2# = VectorBounds2D# (x1# +# x2#) (y1# +# y2#)
+  VectorBounds2D## x1# y1# +# Vector2D## x2# y2# = VectorBounds2D## (x1# +# x2#) (y1# +# y2#)
 
 instance Addition# VectorBounds2D# VectorBounds2D# VectorBounds2D# where
   {-# INLINE (+#) #-}
-  VectorBounds2D# x1# y1# +# VectorBounds2D# x2# y2# = VectorBounds2D# (x1# +# x2#) (y1# +# y2#)
+  VectorBounds2D## x1# y1# +# VectorBounds2D## x2# y2# = VectorBounds2D## (x1# +# x2#) (y1# +# y2#)
 
 instance Addition# Vector3D# Vector3D# Vector3D# where
   {-# INLINE (+#) #-}
-  Vector3D# r1# f1# u1# +# Vector3D# r2# f2# u2# =
-    Vector3D# (r1# +# r2#) (f1# +# f2#) (u1# +# u2#)
+  Vector3D## r1# f1# u1# +# Vector3D## r2# f2# u2# =
+    Vector3D## (r1# +# r2#) (f1# +# f2#) (u1# +# u2#)
 
 instance Addition# Vector3D# VectorBounds3D# VectorBounds3D# where
   {-# INLINE (+#) #-}
-  Vector3D# r1# f1# u1# +# VectorBounds3D# r2# f2# u2# =
-    VectorBounds3D# (r1# +# r2#) (f1# +# f2#) (u1# +# u2#)
+  Vector3D## r1# f1# u1# +# VectorBounds3D## r2# f2# u2# =
+    VectorBounds3D## (r1# +# r2#) (f1# +# f2#) (u1# +# u2#)
 
 instance Addition# VectorBounds3D# Vector3D# VectorBounds3D# where
   {-# INLINE (+#) #-}
-  VectorBounds3D# r1# f1# u1# +# Vector3D# r2# f2# u2# =
-    VectorBounds3D# (r1# +# r2#) (f1# +# f2#) (u1# +# u2#)
+  VectorBounds3D## r1# f1# u1# +# Vector3D## r2# f2# u2# =
+    VectorBounds3D## (r1# +# r2#) (f1# +# f2#) (u1# +# u2#)
 
 instance Addition# VectorBounds3D# VectorBounds3D# VectorBounds3D# where
   {-# INLINE (+#) #-}
-  VectorBounds3D# r1# f1# u1# +# VectorBounds3D# r2# f2# u2# =
-    VectorBounds3D# (r1# +# r2#) (f1# +# f2#) (u1# +# u2#)
+  VectorBounds3D## r1# f1# u1# +# VectorBounds3D## r2# f2# u2# =
+    VectorBounds3D## (r1# +# r2#) (f1# +# f2#) (u1# +# u2#)
 
 instance Addition# Vector4D# Vector4D# Vector4D# where
   {-# INLINE (+#) #-}
-  Vector4D# a1# b1# c1# d1# +# Vector4D# a2# b2# c2# d2# =
-    Vector4D# (a1# +# a2#) (b1# +# b2#) (c1# +# c2#) (d1# +# d2#)
+  Vector4D## a1# b1# c1# d1# +# Vector4D## a2# b2# c2# d2# =
+    Vector4D## (a1# +# a2#) (b1# +# b2#) (c1# +# c2#) (d1# +# d2#)
 
 ----- SUBTRACTION -----
 
@@ -342,56 +353,57 @@ instance Subtraction# Double# Double# Double# where
 
 instance Subtraction# Double# Interval# Interval# where
   {-# INLINE (-#) #-}
-  value# -# Interval# low# high# = Interval# (value# -# high#) (value# -# low#)
+  value# -# Interval## low# high# = Interval## (value# -# high#) (value# -# low#)
 
 instance Subtraction# Interval# Double# Interval# where
   {-# INLINE (-#) #-}
-  Interval# low# high# -# value# = Interval# (low# -# value#) (high# -# value#)
+  Interval## low# high# -# value# = Interval## (low# -# value#) (high# -# value#)
 
 instance Subtraction# Interval# Interval# Interval# where
   {-# INLINE (-#) #-}
-  Interval# low1# high1# -# Interval# low2# high2# = Interval# (low1# -# high2#) (high1# -# low2#)
+  Interval## low1# high1# -# Interval## low2# high2# =
+    Interval## (low1# -# high2#) (high1# -# low2#)
 
 instance Subtraction# Vector2D# Vector2D# Vector2D# where
   {-# INLINE (-#) #-}
-  Vector2D# x1# y1# -# Vector2D# x2# y2# = Vector2D# (x1# -# x2#) (y1# -# y2#)
+  Vector2D## x1# y1# -# Vector2D## x2# y2# = Vector2D## (x1# -# x2#) (y1# -# y2#)
 
 instance Subtraction# Vector2D# VectorBounds2D# VectorBounds2D# where
   {-# INLINE (-#) #-}
-  Vector2D# x1# y1# -# VectorBounds2D# x2# y2# = VectorBounds2D# (x1# -# x2#) (y1# -# y2#)
+  Vector2D## x1# y1# -# VectorBounds2D## x2# y2# = VectorBounds2D## (x1# -# x2#) (y1# -# y2#)
 
 instance Subtraction# VectorBounds2D# Vector2D# VectorBounds2D# where
   {-# INLINE (-#) #-}
-  VectorBounds2D# x1# y1# -# Vector2D# x2# y2# = VectorBounds2D# (x1# -# x2#) (y1# -# y2#)
+  VectorBounds2D## x1# y1# -# Vector2D## x2# y2# = VectorBounds2D## (x1# -# x2#) (y1# -# y2#)
 
 instance Subtraction# VectorBounds2D# VectorBounds2D# VectorBounds2D# where
   {-# INLINE (-#) #-}
-  VectorBounds2D# x1# y1# -# VectorBounds2D# x2# y2# = VectorBounds2D# (x1# -# x2#) (y1# -# y2#)
+  VectorBounds2D## x1# y1# -# VectorBounds2D## x2# y2# = VectorBounds2D## (x1# -# x2#) (y1# -# y2#)
 
 instance Subtraction# Vector3D# Vector3D# Vector3D# where
   {-# INLINE (-#) #-}
-  Vector3D# r1# f1# u1# -# Vector3D# r2# f2# u2# =
-    Vector3D# (r1# -# r2#) (f1# -# f2#) (u1# -# u2#)
+  Vector3D## r1# f1# u1# -# Vector3D## r2# f2# u2# =
+    Vector3D## (r1# -# r2#) (f1# -# f2#) (u1# -# u2#)
 
 instance Subtraction# Vector3D# VectorBounds3D# VectorBounds3D# where
   {-# INLINE (-#) #-}
-  Vector3D# r1# f1# u1# -# VectorBounds3D# r2# f2# u2# =
-    VectorBounds3D# (r1# -# r2#) (f1# -# f2#) (u1# -# u2#)
+  Vector3D## r1# f1# u1# -# VectorBounds3D## r2# f2# u2# =
+    VectorBounds3D## (r1# -# r2#) (f1# -# f2#) (u1# -# u2#)
 
 instance Subtraction# VectorBounds3D# Vector3D# VectorBounds3D# where
   {-# INLINE (-#) #-}
-  VectorBounds3D# r1# f1# u1# -# Vector3D# r2# f2# u2# =
-    VectorBounds3D# (r1# -# r2#) (f1# -# f2#) (u1# -# u2#)
+  VectorBounds3D## r1# f1# u1# -# Vector3D## r2# f2# u2# =
+    VectorBounds3D## (r1# -# r2#) (f1# -# f2#) (u1# -# u2#)
 
 instance Subtraction# VectorBounds3D# VectorBounds3D# VectorBounds3D# where
   {-# INLINE (-#) #-}
-  VectorBounds3D# r1# f1# u1# -# VectorBounds3D# r2# f2# u2# =
-    VectorBounds3D# (r1# -# r2#) (f1# -# f2#) (u1# -# u2#)
+  VectorBounds3D## r1# f1# u1# -# VectorBounds3D## r2# f2# u2# =
+    VectorBounds3D## (r1# -# r2#) (f1# -# f2#) (u1# -# u2#)
 
 instance Subtraction# Vector4D# Vector4D# Vector4D# where
   {-# INLINE (-#) #-}
-  Vector4D# a1# b1# c1# d1# -# Vector4D# a2# b2# c2# d2# =
-    Vector4D# (a1# -# a2#) (b1# -# b2#) (c1# -# c2#) (d1# -# d2#)
+  Vector4D## a1# b1# c1# d1# -# Vector4D## a2# b2# c2# d2# =
+    Vector4D## (a1# -# a2#) (b1# -# b2#) (c1# -# c2#) (d1# -# d2#)
 
 ----- MULTIPLICATION -----
 
@@ -409,96 +421,96 @@ instance Multiplication# Double# Double# Double# where
 
 instance Multiplication# Double# Interval# Interval# where
   {-# INLINE (*#) #-}
-  value# *# Interval# low# high# = Interval# (value# *# low#) (value# *# high#)
+  value# *# Interval## low# high# = Interval## (value# *# low#) (value# *# high#)
 
 instance Multiplication# Interval# Double# Interval# where
   {-# INLINE (*#) #-}
-  Interval# low# high# *# value# = Interval# (low# *# value#) (high# *# value#)
+  Interval## low# high# *# value# = Interval## (low# *# value#) (high# *# value#)
 
 instance Multiplication# Interval# Interval# Interval# where
   {-# INLINE (*#) #-}
-  Interval# low1# high1# *# Interval# low2# high2# =
+  Interval## low1# high1# *# Interval## low2# high2# =
     hull4# (low1# *# low2#) (low1# *# high2#) (high1# *# low2#) (high1# *# high2#)
 
 instance Multiplication# Double# Vector2D# Vector2D# where
   {-# INLINE (*#) #-}
-  value# *# Vector2D# x# y# = Vector2D# (value# *# x#) (value# *# y#)
+  value# *# Vector2D## x# y# = Vector2D## (value# *# x#) (value# *# y#)
 
 instance Multiplication# Vector2D# Double# Vector2D# where
   {-# INLINE (*#) #-}
-  Vector2D# x# y# *# value# = Vector2D# (x# *# value#) (y# *# value#)
+  Vector2D## x# y# *# value# = Vector2D## (x# *# value#) (y# *# value#)
 
 instance Multiplication# Interval# Vector2D# VectorBounds2D# where
   {-# INLINE (*#) #-}
-  interval# *# Vector2D# x# y# = VectorBounds2D# (interval# *# x#) (interval# *# y#)
+  interval# *# Vector2D## x# y# = VectorBounds2D## (interval# *# x#) (interval# *# y#)
 
 instance Multiplication# Vector2D# Interval# VectorBounds2D# where
   {-# INLINE (*#) #-}
-  Vector2D# x# y# *# interval# = VectorBounds2D# (x# *# interval#) (y# *# interval#)
+  Vector2D## x# y# *# interval# = VectorBounds2D## (x# *# interval#) (y# *# interval#)
 
 instance Multiplication# Double# VectorBounds2D# VectorBounds2D# where
   {-# INLINE (*#) #-}
-  value# *# VectorBounds2D# x# y# = VectorBounds2D# (value# *# x#) (value# *# y#)
+  value# *# VectorBounds2D## x# y# = VectorBounds2D## (value# *# x#) (value# *# y#)
 
 instance Multiplication# VectorBounds2D# Double# VectorBounds2D# where
   {-# INLINE (*#) #-}
-  VectorBounds2D# x# y# *# value# = VectorBounds2D# (x# *# value#) (y# *# value#)
+  VectorBounds2D## x# y# *# value# = VectorBounds2D## (x# *# value#) (y# *# value#)
 
 instance Multiplication# Interval# VectorBounds2D# VectorBounds2D# where
   {-# INLINE (*#) #-}
-  interval# *# VectorBounds2D# x# y# = VectorBounds2D# (interval# *# x#) (interval# *# y#)
+  interval# *# VectorBounds2D## x# y# = VectorBounds2D## (interval# *# x#) (interval# *# y#)
 
 instance Multiplication# VectorBounds2D# Interval# VectorBounds2D# where
   {-# INLINE (*#) #-}
-  VectorBounds2D# x# y# *# interval# = VectorBounds2D# (x# *# interval#) (y# *# interval#)
+  VectorBounds2D## x# y# *# interval# = VectorBounds2D## (x# *# interval#) (y# *# interval#)
 
 instance Multiplication# Double# Vector3D# Vector3D# where
   {-# INLINE (*#) #-}
-  value# *# Vector3D# r# f# u# =
-    Vector3D# (value# *# r#) (value# *# f#) (value# *# u#)
+  value# *# Vector3D## r# f# u# =
+    Vector3D## (value# *# r#) (value# *# f#) (value# *# u#)
 
 instance Multiplication# Vector3D# Double# Vector3D# where
   {-# INLINE (*#) #-}
-  Vector3D# r# f# u# *# value# =
-    Vector3D# (r# *# value#) (f# *# value#) (u# *# value#)
+  Vector3D## r# f# u# *# value# =
+    Vector3D## (r# *# value#) (f# *# value#) (u# *# value#)
 
 instance Multiplication# Interval# Vector3D# VectorBounds3D# where
   {-# INLINE (*#) #-}
-  interval# *# Vector3D# r# f# u# =
-    VectorBounds3D# (interval# *# r#) (interval# *# f#) (interval# *# u#)
+  interval# *# Vector3D## r# f# u# =
+    VectorBounds3D## (interval# *# r#) (interval# *# f#) (interval# *# u#)
 
 instance Multiplication# Vector3D# Interval# VectorBounds3D# where
   {-# INLINE (*#) #-}
-  Vector3D# r# f# u# *# interval# =
-    VectorBounds3D# (r# *# interval#) (f# *# interval#) (u# *# interval#)
+  Vector3D## r# f# u# *# interval# =
+    VectorBounds3D## (r# *# interval#) (f# *# interval#) (u# *# interval#)
 
 instance Multiplication# Double# VectorBounds3D# VectorBounds3D# where
   {-# INLINE (*#) #-}
-  value# *# VectorBounds3D# r# f# u# =
-    VectorBounds3D# (value# *# r#) (value# *# f#) (value# *# u#)
+  value# *# VectorBounds3D## r# f# u# =
+    VectorBounds3D## (value# *# r#) (value# *# f#) (value# *# u#)
 
 instance Multiplication# VectorBounds3D# Double# VectorBounds3D# where
   {-# INLINE (*#) #-}
-  VectorBounds3D# r# f# u# *# value# =
-    VectorBounds3D# (r# *# value#) (f# *# value#) (u# *# value#)
+  VectorBounds3D## r# f# u# *# value# =
+    VectorBounds3D## (r# *# value#) (f# *# value#) (u# *# value#)
 
 instance Multiplication# Interval# VectorBounds3D# VectorBounds3D# where
   {-# INLINE (*#) #-}
-  interval# *# VectorBounds3D# r# f# u# =
-    VectorBounds3D# (interval# *# r#) (interval# *# f#) (interval# *# u#)
+  interval# *# VectorBounds3D## r# f# u# =
+    VectorBounds3D## (interval# *# r#) (interval# *# f#) (interval# *# u#)
 
 instance Multiplication# VectorBounds3D# Interval# VectorBounds3D# where
   {-# INLINE (*#) #-}
-  VectorBounds3D# r# f# u# *# interval# =
-    VectorBounds3D# (r# *# interval#) (f# *# interval#) (u# *# interval#)
+  VectorBounds3D## r# f# u# *# interval# =
+    VectorBounds3D## (r# *# interval#) (f# *# interval#) (u# *# interval#)
 
 instance Multiplication# Double# Matrix2D# Matrix2D# where
   {-# INLINE (*#) #-}
   value#
-    *# Matrix2D#
+    *# Matrix2D##
          (# m11#, m12# #)
          (# m21#, m22# #) =
-      Matrix2D#
+      Matrix2D##
         (# value# *# m11#, value# *# m12# #)
         (# value# *# m21#, value# *# m22# #)
 
@@ -509,11 +521,11 @@ instance Multiplication# Matrix2D# Double# Matrix2D# where
 instance Multiplication# Double# Matrix3D# Matrix3D# where
   {-# INLINE (*#) #-}
   value#
-    *# Matrix3D#
+    *# Matrix3D##
          (# m11#, m12#, m13# #)
          (# m21#, m22#, m23# #)
          (# m31#, m32#, m33# #) =
-      Matrix3D#
+      Matrix3D##
         (# value# *# m11#, value# *# m12#, value# *# m13# #)
         (# value# *# m21#, value# *# m22#, value# *# m23# #)
         (# value# *# m31#, value# *# m32#, value# *# m33# #)
@@ -525,12 +537,12 @@ instance Multiplication# Matrix3D# Double# Matrix3D# where
 instance Multiplication# Double# Matrix4D# Matrix4D# where
   {-# INLINE (*#) #-}
   value#
-    *# Matrix4D#
+    *# Matrix4D##
          (# m11#, m12#, m13#, m14# #)
          (# m21#, m22#, m23#, m24# #)
          (# m31#, m32#, m33#, m34# #)
          (# m41#, m42#, m43#, m44# #) =
-      Matrix4D#
+      Matrix4D##
         (# value# *# m11#, value# *# m12#, value# *# m13#, value# *# m14# #)
         (# value# *# m21#, value# *# m22#, value# *# m23#, value# *# m24# #)
         (# value# *# m31#, value# *# m32#, value# *# m33#, value# *# m34# #)
@@ -542,35 +554,35 @@ instance Multiplication# Matrix4D# Double# Matrix4D# where
 
 instance Multiplication# Matrix2D# Vector2D# Vector2D# where
   {-# INLINE (*#) #-}
-  Matrix2D#
+  Matrix2D##
     (# m11#, m12# #)
     (# m21#, m22# #)
-    *# Vector2D# a# b# =
-      Vector2D#
+    *# Vector2D## a# b# =
+      Vector2D##
         (m11# *# a# +# m12# *# b#)
         (m21# *# a# +# m22# *# b#)
 
 instance Multiplication# Matrix3D# Vector3D# Vector3D# where
   {-# INLINEABLE (*#) #-}
-  Matrix3D#
+  Matrix3D##
     (# m11#, m12#, m13# #)
     (# m21#, m22#, m23# #)
     (# m31#, m32#, m33# #)
-    *# Vector3D# a# b# c# =
-      Vector3D#
+    *# Vector3D## a# b# c# =
+      Vector3D##
         (m11# *# a# +# m12# *# b# +# m13# *# c#)
         (m21# *# a# +# m22# *# b# +# m23# *# c#)
         (m31# *# a# +# m32# *# b# +# m33# *# c#)
 
 instance Multiplication# Matrix4D# Vector4D# Vector4D# where
   {-# INLINEABLE (*#) #-}
-  Matrix4D#
+  Matrix4D##
     (# m11#, m12#, m13#, m14# #)
     (# m21#, m22#, m23#, m24# #)
     (# m31#, m32#, m33#, m34# #)
     (# m41#, m42#, m43#, m44# #)
-    *# Vector4D# a# b# c# d# =
-      Vector4D#
+    *# Vector4D## a# b# c# d# =
+      Vector4D##
         (m11# *# a# +# m12# *# b# +# m13# *# c# +# m14# *# d#)
         (m21# *# a# +# m22# *# b# +# m23# *# c# +# m24# *# d#)
         (m31# *# a# +# m32# *# b# +# m33# *# c# +# m34# *# d#)
@@ -592,58 +604,58 @@ instance Division# Double# Double# Double# where
 
 instance Division# Double# Interval# Interval# where
   {-# INLINE (/#) #-}
-  value# /# Interval# low# high# =
+  value# /# Interval## low# high# =
     case (# low# <=# 0.0##, high# >=# 0.0## #) of
-      (# True#, True# #) -> Interval# (-1.0## /# 0.0##) (1.0## /# 0.0##)
-      (# _, _ #) -> Interval# (value# /# low#) (value# /# high#)
+      (# True#, True# #) -> Interval## (-1.0## /# 0.0##) (1.0## /# 0.0##)
+      (# _, _ #) -> Interval## (value# /# low#) (value# /# high#)
 
 instance Division# Interval# Double# Interval# where
   {-# INLINE (/#) #-}
-  Interval# low# high# /# value# =
+  Interval## low# high# /# value# =
     case value# ==# 0.0## of
-      True# -> Interval# (-1.0## /# 0.0##) (1.0## /# 0.0##)
-      False# -> Interval# (low# /# value#) (high# /# value#)
+      True# -> Interval## (-1.0## /# 0.0##) (1.0## /# 0.0##)
+      False# -> Interval## (low# /# value#) (high# /# value#)
 
 instance Division# Interval# Interval# Interval# where
   {-# INLINE (/#) #-}
-  Interval# low1# high1# /# Interval# low2# high2# =
+  Interval## low1# high1# /# Interval## low2# high2# =
     case (# low2# <=# 0.0##, high2# >=# 0.0## #) of
-      (# True#, True# #) -> Interval# (-1.0## /# 0.0##) (1.0## /# 0.0##)
+      (# True#, True# #) -> Interval## (-1.0## /# 0.0##) (1.0## /# 0.0##)
       (# _, _ #) -> hull4# (low1# /# low2#) (low1# /# high2#) (high1# /# low2#) (high1# /# high2#)
 
 instance Division# Vector2D# Double# Vector2D# where
   {-# INLINE (/#) #-}
-  Vector2D# x# y# /# value# = Vector2D# (x# /# value#) (y# /# value#)
+  Vector2D## x# y# /# value# = Vector2D## (x# /# value#) (y# /# value#)
 
 instance Division# Vector3D# Double# Vector3D# where
   {-# INLINE (/#) #-}
-  Vector3D# r# f# u# /# value# = Vector3D# (r# /# value#) (f# /# value#) (u# /# value#)
+  Vector3D## r# f# u# /# value# = Vector3D## (r# /# value#) (f# /# value#) (u# /# value#)
 
 instance Division# Vector2D# Interval# VectorBounds2D# where
   {-# INLINE (/#) #-}
-  Vector2D# x# y# /# interval# = VectorBounds2D# (x# /# interval#) (y# /# interval#)
+  Vector2D## x# y# /# interval# = VectorBounds2D## (x# /# interval#) (y# /# interval#)
 
 instance Division# Vector3D# Interval# VectorBounds3D# where
   {-# INLINE (/#) #-}
-  Vector3D# r# f# u# /# interval# =
-    VectorBounds3D# (r# /# interval#) (f# /# interval#) (u# /# interval#)
+  Vector3D## r# f# u# /# interval# =
+    VectorBounds3D## (r# /# interval#) (f# /# interval#) (u# /# interval#)
 
 instance Division# VectorBounds2D# Double# VectorBounds2D# where
   {-# INLINE (/#) #-}
-  VectorBounds2D# x# y# /# value# = VectorBounds2D# (x# /# value#) (y# /# value#)
+  VectorBounds2D## x# y# /# value# = VectorBounds2D## (x# /# value#) (y# /# value#)
 
 instance Division# VectorBounds3D# Double# VectorBounds3D# where
   {-# INLINE (/#) #-}
-  VectorBounds3D# r# f# u# /# value# = VectorBounds3D# (r# /# value#) (f# /# value#) (u# /# value#)
+  VectorBounds3D## r# f# u# /# value# = VectorBounds3D## (r# /# value#) (f# /# value#) (u# /# value#)
 
 instance Division# VectorBounds2D# Interval# VectorBounds2D# where
   {-# INLINE (/#) #-}
-  VectorBounds2D# x# y# /# interval# = VectorBounds2D# (x# /# interval#) (y# /# interval#)
+  VectorBounds2D## x# y# /# interval# = VectorBounds2D## (x# /# interval#) (y# /# interval#)
 
 instance Division# VectorBounds3D# Interval# VectorBounds3D# where
   {-# INLINE (/#) #-}
-  VectorBounds3D# r# f# u# /# interval# =
-    VectorBounds3D# (r# /# interval#) (f# /# interval#) (u# /# interval#)
+  VectorBounds3D## r# f# u# /# interval# =
+    VectorBounds3D## (r# /# interval#) (f# /# interval#) (u# /# interval#)
 
 instance Division# Matrix2D# Double# Matrix2D# where
   {-# INLINE (/#) #-}
@@ -667,47 +679,47 @@ class
 
 instance DotMultiplication# Vector2D# Vector2D# Double# where
   {-# INLINE dot# #-}
-  Vector2D# x1# y1# `dot#` Vector2D# x2# y2# =
+  Vector2D## x1# y1# `dot#` Vector2D## x2# y2# =
     x1# *# x2# +# y1# *# y2#
 
 instance DotMultiplication# Vector2D# VectorBounds2D# Interval# where
   {-# INLINE dot# #-}
-  Vector2D# x1# y1# `dot#` VectorBounds2D# x2# y2# =
+  Vector2D## x1# y1# `dot#` VectorBounds2D## x2# y2# =
     x1# *# x2# +# y1# *# y2#
 
 instance DotMultiplication# VectorBounds2D# Vector2D# Interval# where
   {-# INLINE dot# #-}
-  VectorBounds2D# x1# y1# `dot#` Vector2D# x2# y2# =
+  VectorBounds2D## x1# y1# `dot#` Vector2D## x2# y2# =
     x1# *# x2# +# y1# *# y2#
 
 instance DotMultiplication# VectorBounds2D# VectorBounds2D# Interval# where
   {-# INLINE dot# #-}
-  VectorBounds2D# x1# y1# `dot#` VectorBounds2D# x2# y2# =
+  VectorBounds2D## x1# y1# `dot#` VectorBounds2D## x2# y2# =
     x1# *# x2# +# y1# *# y2#
 
 instance DotMultiplication# Vector3D# Vector3D# Double# where
   {-# INLINE dot# #-}
-  Vector3D# r1# f1# u1# `dot#` Vector3D# r2# f2# u2# =
+  Vector3D## r1# f1# u1# `dot#` Vector3D## r2# f2# u2# =
     r1# *# r2# +# f1# *# f2# +# u1# *# u2#
 
 instance DotMultiplication# Vector3D# VectorBounds3D# Interval# where
   {-# INLINE dot# #-}
-  Vector3D# r1# f1# u1# `dot#` VectorBounds3D# r2# f2# u2# =
+  Vector3D## r1# f1# u1# `dot#` VectorBounds3D## r2# f2# u2# =
     r1# *# r2# +# f1# *# f2# +# u1# *# u2#
 
 instance DotMultiplication# VectorBounds3D# Vector3D# Interval# where
   {-# INLINE dot# #-}
-  VectorBounds3D# r1# f1# u1# `dot#` Vector3D# r2# f2# u2# =
+  VectorBounds3D## r1# f1# u1# `dot#` Vector3D## r2# f2# u2# =
     r1# *# r2# +# f1# *# f2# +# u1# *# u2#
 
 instance DotMultiplication# VectorBounds3D# VectorBounds3D# Interval# where
   {-# INLINE dot# #-}
-  VectorBounds3D# r1# f1# u1# `dot#` VectorBounds3D# r2# f2# u2# =
+  VectorBounds3D## r1# f1# u1# `dot#` VectorBounds3D## r2# f2# u2# =
     r1# *# r2# +# f1# *# f2# +# u1# *# u2#
 
 instance DotMultiplication# Vector4D# Vector4D# Double# where
   {-# INLINE dot# #-}
-  Vector4D# a1# b1# c1# d1# `dot#` Vector4D# a2# b2# c2# d2# =
+  Vector4D## a1# b1# c1# d1# `dot#` Vector4D## a2# b2# c2# d2# =
     a1# *# a2# +# b1# *# b2# +# c1# *# c2# +# d1# *# d2#
 
 ----- COMPARISON -----
@@ -770,11 +782,11 @@ class Diameter# (a :: TYPE rep) where
 
 instance Diameter# Interval# where
   {-# INLINE diameter# #-}
-  diameter# (Interval# low# high#) = high# -# low#
+  diameter# (Interval## low# high#) = high# -# low#
 
 instance Diameter# VectorBounds2D# where
   {-# INLINE diameter# #-}
-  diameter# (VectorBounds2D# x# y#) = hypot2# (diameter# x#) (diameter# y#)
+  diameter# (VectorBounds2D## x# y#) = hypot2# (diameter# x#) (diameter# y#)
 
 ----- EXCLUSION -----
 
@@ -788,13 +800,13 @@ class Exclusion# (a :: TYPE aRep) (b :: TYPE bRep) | b -> a where
 
 instance Exclusion# Double# Interval# where
   {-# INLINE exclusion# #-}
-  exclusion# value# (Interval# low# high#) = max# (low# -# value#) (value# -# high#)
+  exclusion# value# (Interval## low# high#) = max# (low# -# value#) (value# -# high#)
   {-# INLINE inclusion# #-}
   inclusion# value# interval# = negate# (exclusion# value# interval#)
 
 instance Exclusion# Vector2D# VectorBounds2D# where
   {-# INLINEABLE exclusion# #-}
-  exclusion# (Vector2D# vx# vy#) (VectorBounds2D# bx# by#) = do
+  exclusion# (Vector2D## vx# vy#) (VectorBounds2D## bx# by#) = do
     let exclusionX# = exclusion# vx# bx#
     let exclusionY# = exclusion# vy# by#
     let positiveX# = exclusionX# ># 0.0##
@@ -819,14 +831,14 @@ class Separation# (a :: TYPE rep) where
 
 instance Separation# Interval# where
   {-# INLINE separation# #-}
-  separation# (Interval# low1# high1#) (Interval# low2# high2#) =
+  separation# (Interval## low1# high1#) (Interval## low2# high2#) =
     max# (low1# -# high2#) (low2# -# high1#)
   {-# INLINE overlap# #-}
   overlap# first# second# = negate# (separation# first# second#)
 
 instance Separation# VectorBounds2D# where
   {-# INLINEABLE separation# #-}
-  separation# (VectorBounds2D# x1# y1#) (VectorBounds2D# x2# y2#) = do
+  separation# (VectorBounds2D## x1# y1#) (VectorBounds2D## x2# y2#) = do
     let separationX# = separation# x1# x2#
     let separationY# = separation# y1# y2#
     let positiveX# = separationX# ># 0.0##
@@ -861,7 +873,7 @@ instance Intersects# Interval# Interval# where
 
 instance Intersects# Vector2D# VectorBounds2D# where
   {-# INLINE intersects# #-}
-  intersects# tolerance# (Vector2D# vx# vy#) (VectorBounds2D# bx# by#) =
+  intersects# tolerance# (Vector2D## vx# vy#) (VectorBounds2D## bx# by#) =
     intersects# tolerance# vx# bx# &&# intersects# tolerance# vy# by#
 
 instance Intersects# VectorBounds2D# Vector2D# where
@@ -871,12 +883,12 @@ instance Intersects# VectorBounds2D# Vector2D# where
 
 instance Intersects# VectorBounds2D# VectorBounds2D# where
   {-# INLINE intersects# #-}
-  intersects# tolerance# (VectorBounds2D# x1# y1#) (VectorBounds2D# x2# y2#) =
+  intersects# tolerance# (VectorBounds2D## x1# y1#) (VectorBounds2D## x2# y2#) =
     intersects# tolerance# x1# x2# &&# intersects# tolerance# y1# y2#
 
 instance Intersects# Vector3D# VectorBounds3D# where
   {-# INLINE intersects# #-}
-  intersects# tolerance# (Vector3D# vr# vf# vu#) (VectorBounds3D# br# bf# bu#) =
+  intersects# tolerance# (Vector3D## vr# vf# vu#) (VectorBounds3D## br# bf# bu#) =
     intersects# tolerance# vr# br#
       &&# intersects# tolerance# vf# bf#
       &&# intersects# tolerance# vu# bu#
@@ -888,7 +900,7 @@ instance Intersects# VectorBounds3D# Vector3D# where
 
 instance Intersects# VectorBounds3D# VectorBounds3D# where
   {-# INLINE intersects# #-}
-  intersects# tolerance# (VectorBounds3D# r1# f1# u1#) (VectorBounds3D# r2# f2# u2#) =
+  intersects# tolerance# (VectorBounds3D## r1# f1# u1#) (VectorBounds3D## r2# f2# u2#) =
     intersects# tolerance# r1# r2#
       &&# intersects# tolerance# f1# f2#
       &&# intersects# tolerance# u1# u2#
@@ -964,42 +976,41 @@ hypot3# x# y# z# = sqrt# (x# *# x# +# y# *# y# +# z# *# z#)
 {-# INLINE hull3# #-}
 hull3# :: Double# -> Double# -> Double# -> Interval#
 hull3# a# b# c# =
-  Interval# (a# `min#` b# `min#` c#) (a# `max#` b# `max#` c#)
+  Interval## (a# `min#` b# `min#` c#) (a# `max#` b# `max#` c#)
 
 {-# INLINE hull4# #-}
 hull4# :: Double# -> Double# -> Double# -> Double# -> Interval#
 hull4# a# b# c# d# =
-  Interval# (a# `min#` b# `min#` c# `min#` d#) (a# `max#` b# `max#` c# `max#` d#)
+  Interval## (a# `min#` b# `min#` c# `min#` d#) (a# `max#` b# `max#` c# `max#` d#)
 
 {-# INLINE determinant2D# #-}
 determinant2D# :: Matrix2D# -> Double#
 determinant2D# matrix# = do
-  let !( Matrix2D#
-           (# m11#, m12# #)
-           (# m21#, m22# #)
-         ) = matrix#
+  let Matrix2D##
+        (# m11#, m12# #)
+        (# m21#, m22# #) = matrix#
   m11# *# m22# -# m12# *# m21#
 
 columns2D# :: Vector2D# -> Vector2D# -> Matrix2D#
-columns2D# (Vector2D# m11# m21#) (Vector2D# m12# m22#) =
-  Matrix2D#
+columns2D# (Vector2D## m11# m21#) (Vector2D## m12# m22#) =
+  Matrix2D##
     (# m11#, m12# #)
     (# m21#, m22# #)
 
 columns3D# :: Vector3D# -> Vector3D# -> Vector3D# -> Matrix3D#
-columns3D# (Vector3D# m11# m21# m31#) (Vector3D# m12# m22# m32#) (Vector3D# m13# m23# m33#) =
-  Matrix3D#
+columns3D# (Vector3D## m11# m21# m31#) (Vector3D## m12# m22# m32#) (Vector3D## m13# m23# m33#) =
+  Matrix3D##
     (# m11#, m12#, m13# #)
     (# m21#, m22#, m23# #)
     (# m31#, m32#, m33# #)
 
 columns4D# :: Vector4D# -> Vector4D# -> Vector4D# -> Vector4D# -> Matrix4D#
 columns4D#
-  (Vector4D# m11# m21# m31# m41#)
-  (Vector4D# m12# m22# m32# m42#)
-  (Vector4D# m13# m23# m33# m43#)
-  (Vector4D# m14# m24# m34# m44#) =
-    Matrix4D#
+  (Vector4D## m11# m21# m31# m41#)
+  (Vector4D## m12# m22# m32# m42#)
+  (Vector4D## m13# m23# m33# m43#)
+  (Vector4D## m14# m24# m34# m44#) =
+    Matrix4D##
       (# m11#, m12#, m13#, m14# #)
       (# m21#, m22#, m23#, m24# #)
       (# m31#, m32#, m33#, m34# #)
@@ -1008,34 +1019,32 @@ columns4D#
 {-# INLINE determinantBounds2D# #-}
 determinantBounds2D# :: MatrixBounds2D# -> Interval#
 determinantBounds2D# matrixBounds# = do
-  let !( MatrixBounds2D#
-           (# m11#, m12# #)
-           (# m21#, m22# #)
-         ) = matrixBounds#
+  let MatrixBounds2D##
+        (# m11#, m12# #)
+        (# m21#, m22# #) = matrixBounds#
   m11# *# m22# -# m12# *# m21#
 
 {-# INLINE determinant3D# #-}
 determinant3D# :: Matrix3D# -> Double#
 determinant3D# matrix# = do
-  let !( Matrix3D#
-           (# m11#, m12#, m13# #)
-           (# m21#, m22#, m23# #)
-           (# m31#, m32#, m33# #)
-         ) = matrix#
+  let Matrix3D##
+        (# m11#, m12#, m13# #)
+        (# m21#, m22#, m23# #)
+        (# m31#, m32#, m33# #) = matrix#
   let cofactor11# =
         determinant2D# $
-          Matrix2D#
+          Matrix2D##
             (# m22#, m23# #)
             (# m32#, m33# #)
   let cofactor21# =
         negate# $
           determinant2D# $
-            Matrix2D#
+            Matrix2D##
               (# m12#, m13# #)
               (# m32#, m33# #)
   let cofactor31# =
         determinant2D# $
-          Matrix2D#
+          Matrix2D##
             (# m12#, m13# #)
             (# m22#, m23# #)
   m11# *# cofactor11# +# m21# *# cofactor21# +# m31# *# cofactor31#
@@ -1043,25 +1052,24 @@ determinant3D# matrix# = do
 {-# INLINEABLE determinantBounds3D# #-}
 determinantBounds3D# :: MatrixBounds3D# -> Interval#
 determinantBounds3D# matrixBounds# = do
-  let !( MatrixBounds3D#
-           (# m11#, m12#, m13# #)
-           (# m21#, m22#, m23# #)
-           (# m31#, m32#, m33# #)
-         ) = matrixBounds#
+  let MatrixBounds3D##
+        (# m11#, m12#, m13# #)
+        (# m21#, m22#, m23# #)
+        (# m31#, m32#, m33# #) = matrixBounds#
   let cofactor11# =
         determinantBounds2D# $
-          MatrixBounds2D#
+          MatrixBounds2D##
             (# m22#, m23# #)
             (# m32#, m33# #)
   let cofactor21# =
         negate# $
           determinantBounds2D# $
-            MatrixBounds2D#
+            MatrixBounds2D##
               (# m12#, m13# #)
               (# m32#, m33# #)
   let cofactor31# =
         determinantBounds2D# $
-          MatrixBounds2D#
+          MatrixBounds2D##
             (# m12#, m13# #)
             (# m22#, m23# #)
   m11# *# cofactor11# +# m21# *# cofactor21# +# m31# *# cofactor31#
@@ -1069,11 +1077,10 @@ determinantBounds3D# matrixBounds# = do
 {-# INLINE inverse2D# #-}
 inverse2D# :: Matrix2D# -> Matrix2D#
 inverse2D# matrix# = do
-  let !( Matrix2D#
-           (# m11#, m12# #)
-           (# m21#, m22# #)
-         ) = matrix#
-  Matrix2D#
+  let Matrix2D##
+        (# m11#, m12# #)
+        (# m21#, m22# #) = matrix#
+  Matrix2D##
     (# m22#, negate# m12# #)
     (# negate# m21#, m11# #)
     /# determinant2D# matrix#
@@ -1081,64 +1088,63 @@ inverse2D# matrix# = do
 {-# INLINEABLE inverse3D# #-}
 inverse3D# :: Matrix3D# -> Matrix3D#
 inverse3D# matrix# = do
-  let !( Matrix3D#
-           (# m11#, m12#, m13# #)
-           (# m21#, m22#, m23# #)
-           (# m31#, m32#, m33# #)
-         ) = matrix#
+  let Matrix3D##
+        (# m11#, m12#, m13# #)
+        (# m21#, m22#, m23# #)
+        (# m31#, m32#, m33# #) = matrix#
   let cofactor11# =
         determinant2D# $
-          Matrix2D#
+          Matrix2D##
             (# m22#, m23# #)
             (# m32#, m33# #)
   let cofactor12# =
         negate# $
           determinant2D# $
-            Matrix2D#
+            Matrix2D##
               (# m21#, m23# #)
               (# m31#, m33# #)
   let cofactor13# =
         determinant2D# $
-          Matrix2D#
+          Matrix2D##
             (# m21#, m22# #)
             (# m31#, m32# #)
   let cofactor21# =
         negate# $
           determinant2D# $
-            Matrix2D#
+            Matrix2D##
               (# m12#, m13# #)
               (# m32#, m33# #)
   let cofactor22# =
         determinant2D# $
-          Matrix2D#
+          Matrix2D##
             (# m11#, m13# #)
             (# m31#, m33# #)
   let cofactor23# =
         negate# $
           determinant2D# $
-            Matrix2D#
+            Matrix2D##
               (# m11#, m12# #)
               (# m31#, m32# #)
   let cofactor31# =
         determinant2D# $
-          Matrix2D#
+          Matrix2D##
             (# m12#, m13# #)
             (# m22#, m23# #)
   let cofactor32# =
         negate# $
           determinant2D# $
-            Matrix2D#
+            Matrix2D##
               (# m11#, m13# #)
               (# m21#, m23# #)
   let cofactor33# =
         determinant2D# $
-          Matrix2D#
+          Matrix2D##
             (# m11#, m12# #)
             (# m21#, m22# #)
   -- Expansion along first column
   let determinant# = m11# *# cofactor11# +# m21# *# cofactor21# +# m31# *# cofactor31#
   -- Inverse is transpose of cofactor matrix divided by determinant
-  Matrix3D#
+  Matrix3D##
     (# cofactor11#, cofactor21#, cofactor31# #)
     (# cofactor12#, cofactor22#, cofactor32# #)
     (# cofactor13#, cofactor23#, cofactor33# #)
@@ -1147,14 +1153,13 @@ inverse3D# matrix# = do
 {-# INLINEABLE inverse4D# #-}
 inverse4D# :: Matrix4D# -> Matrix4D#
 inverse4D# matrix# = do
-  let !( Matrix4D#
-           (# m11#, m12#, m13#, m14# #)
-           (# m21#, m22#, m23#, m24# #)
-           (# m31#, m32#, m33#, m34# #)
-           (# m41#, m42#, m43#, m44# #)
-         ) = matrix#
+  let Matrix4D##
+        (# m11#, m12#, m13#, m14# #)
+        (# m21#, m22#, m23#, m24# #)
+        (# m31#, m32#, m33#, m34# #)
+        (# m41#, m42#, m43#, m44# #) = matrix#
   -- Shared 2x2 minors from rows 1 and 2 (upperRC#) and rows 3 and 4 (lowerRC#)
-  let minor2D# row1# row2# = determinant2D# (Matrix2D# row1# row2#)
+  let minor2D# row1# row2# = determinant2D# (Matrix2D## row1# row2#)
   let upper12# =
         minor2D#
           (# m11#, m12# #)
@@ -1226,7 +1231,7 @@ inverse4D# matrix# = do
   let determinant# =
         m11# *# cofactor11# +# m21# *# cofactor21# +# m31# *# cofactor31# +# m41# *# cofactor41#
   -- Inverse is transpose of cofactor matrix divided by determinant
-  Matrix4D#
+  Matrix4D##
     (# cofactor11#, cofactor21#, cofactor31#, cofactor41# #)
     (# cofactor12#, cofactor22#, cofactor32#, cofactor42# #)
     (# cofactor13#, cofactor23#, cofactor33#, cofactor43# #)

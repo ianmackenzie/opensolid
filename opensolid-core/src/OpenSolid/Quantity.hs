@@ -1,5 +1,5 @@
 module OpenSolid.Quantity
-  ( Quantity (Quantity, Q#)
+  ( Quantity (Quantity, Quantity#)
   , zero
   , unit
   , infinity
