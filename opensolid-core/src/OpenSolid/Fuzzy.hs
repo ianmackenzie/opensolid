@@ -4,6 +4,7 @@ module OpenSolid.Fuzzy
   , oneOf
   , map
   , fromMaybe
+  , isResolved
   )
 where
 
@@ -13,6 +14,10 @@ import Prelude qualified
 fromMaybe :: Maybe a -> Fuzzy a
 fromMaybe (Just value) = Resolved value
 fromMaybe Nothing = Unresolved
+
+isResolved :: Fuzzy a -> Bool
+isResolved (Resolved _) = True
+isResolved Unresolved = False
 
 map :: (a -> b) -> Fuzzy a -> Fuzzy b
 map = Prelude.fmap
