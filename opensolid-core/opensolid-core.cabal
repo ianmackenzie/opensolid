@@ -178,6 +178,7 @@ library
     OpenSolid.NewtonRaphson.Curve
     OpenSolid.NewtonRaphson.Surface
     OpenSolid.NewtonRaphson2D
+    OpenSolid.NewtonRaphson3D
     OpenSolid.NewtonRaphson4D
     OpenSolid.NonEmpty
     OpenSolid.Nonzero
