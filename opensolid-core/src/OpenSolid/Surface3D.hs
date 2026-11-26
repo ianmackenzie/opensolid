@@ -63,7 +63,6 @@ import OpenSolid.Interval (Interval (Interval))
 import OpenSolid.Interval qualified as Interval
 import OpenSolid.Length (Length)
 import OpenSolid.Length qualified as Length
-import OpenSolid.Maybe qualified as Maybe
 import OpenSolid.NonEmpty qualified as NonEmpty
 import OpenSolid.Nonzero (Nonzero (Nonzero))
 import OpenSolid.Plane3D (Plane3D)
@@ -71,6 +70,7 @@ import OpenSolid.Plane3D qualified as Plane3D
 import OpenSolid.Point2D qualified as Point2D
 import OpenSolid.Point3D (Point3D)
 import OpenSolid.Prelude
+import OpenSolid.Quadrants (Quadrants (..))
 import OpenSolid.Region2D (Region2D)
 import OpenSolid.Region2D qualified as Region2D
 import OpenSolid.Region2D.Boundary qualified as Region2D.Boundary
@@ -82,6 +82,7 @@ import {-# SOURCE #-} OpenSolid.Surface3D.FindPoint qualified as Surface3D.FindP
 import OpenSolid.Surface3D.Pin (Pin)
 import OpenSolid.Surface3D.Pole (Pole)
 import OpenSolid.Surface3D.Segment (Segment (..))
+import OpenSolid.Surface3D.Segment qualified as Segment
 import OpenSolid.SurfaceCurve3D (SurfaceCurve3D)
 import OpenSolid.SurfaceCurve3D qualified as SurfaceCurve3D
 import OpenSolid.SurfaceFunction1D qualified as SurfaceFunction1D
@@ -286,7 +287,8 @@ buildBoundaries surfaceFunction surfaceDomain = do
 buildSearchTree :: Surface3D space -> Segment space
 buildSearchTree surface =
   subsegment
-    { leftNeighbor = Nothing
+    { location = Segment.Location {depth = 0, uIndex = 0, vIndex = 0}
+    , leftNeighbor = Nothing
     , rightNeighbor = Nothing
     , bottomNeighbor = Nothing
     , topNeighbor = Nothing
@@ -295,7 +297,8 @@ buildSearchTree surface =
     surface
 
 subsegment ::
-  ( "leftNeighbor" ::: Maybe (Segment space)
+  ( "location" ::: Segment.Location
+  , "leftNeighbor" ::: Maybe (Segment space)
   , "rightNeighbor" ::: Maybe (Segment space)
   , "bottomNeighbor" ::: Maybe (Segment space)
   , "topNeighbor" ::: Maybe (Segment space)
@@ -304,6 +307,7 @@ subsegment ::
   Surface3D space ->
   Segment space
 subsegment params uvRange surface = do
+  let Segment.Location {depth, uIndex, vIndex} = params.location
   let UvBounds uRange vRange = uvRange
   let Interval uLow uHigh = uRange
   let Interval vLow vHigh = vRange
@@ -315,54 +319,72 @@ subsegment params uvRange surface = do
   let (duRange, dvRange) = derivativeRanges
   let (uLeft, uRight) = Interval.bisect uRange
   let (vBottom, vTop) = Interval.bisect vRange
+  let getQuadrant selector maybeNeighbor = do
+        neighbor <- maybeNeighbor
+        Just (selector neighbor.quadrants)
+  let childLocation uOffset vOffset =
+        Segment.Location
+          { depth = depth + 1
+          , uIndex = 2 * uIndex + uOffset
+          , vIndex = 2 * vIndex + vOffset
+          }
   let bottomLeftChild =
         subsegment
-          { leftNeighbor = Maybe.map (.bottomRightChild) params.leftNeighbor
+          { location = childLocation 0 0
+          , leftNeighbor = getQuadrant (.bottomRight) params.leftNeighbor
           , rightNeighbor = Just bottomRightChild
-          , bottomNeighbor = Maybe.map (.topLeftChild) params.bottomNeighbor
+          , bottomNeighbor = getQuadrant (.topLeft) params.bottomNeighbor
           , topNeighbor = Just topLeftChild
           }
           (UvBounds uLeft vBottom)
           surface
       bottomRightChild =
         subsegment
-          { leftNeighbor = Just bottomLeftChild
-          , rightNeighbor = Maybe.map (.bottomLeftChild) params.rightNeighbor
-          , bottomNeighbor = Maybe.map (.topRightChild) params.bottomNeighbor
+          { location = childLocation 1 0
+          , leftNeighbor = Just bottomLeftChild
+          , rightNeighbor = getQuadrant (.bottomLeft) params.rightNeighbor
+          , bottomNeighbor = getQuadrant (.topRight) params.bottomNeighbor
           , topNeighbor = Just topRightChild
           }
           (UvBounds uRight vBottom)
           surface
       topLeftChild =
         subsegment
-          { leftNeighbor = Maybe.map (.topRightChild) params.leftNeighbor
+          { location = childLocation 0 1
+          , leftNeighbor = getQuadrant (.topRight) params.leftNeighbor
           , rightNeighbor = Just topRightChild
           , bottomNeighbor = Just bottomLeftChild
-          , topNeighbor = Maybe.map (.bottomLeftChild) params.topNeighbor
+          , topNeighbor = getQuadrant (.bottomLeft) params.topNeighbor
           }
           (UvBounds uLeft vTop)
           surface
       topRightChild =
         subsegment
-          { leftNeighbor = Just topLeftChild
-          , rightNeighbor = Maybe.map (.topLeftChild) params.rightNeighbor
+          { location = childLocation 1 1
+          , leftNeighbor = Just topLeftChild
+          , rightNeighbor = getQuadrant (.topLeft) params.rightNeighbor
           , bottomNeighbor = Just bottomRightChild
-          , topNeighbor = Maybe.map (.bottomRightChild) params.topNeighbor
+          , topNeighbor = getQuadrant (.bottomRight) params.topNeighbor
           }
           (UvBounds uRight vTop)
           surface
   Segment
-    { domain = uvRange
+    { location = params.location
+    , domain = uvRange
     , range = surface @ uvRange
     , partialDerivativeRanges = derivativeRanges
     , secondPartialDerivativeRanges = secondPartialDerivatives surface @ uvRange
+    , normalVectorRange = duRange `cross` dvRange
     , normalDirectionRange = normalDirection surface @ uvRange
     , isDegenerate = isDegenerateLeft || isDegenerateRight || isDegenerateBottom || isDegenerateTop
     , isMonotonic = VectorBounds3D.areIndependent duRange dvRange
-    , bottomLeftChild
-    , bottomRightChild
-    , topLeftChild
-    , topRightChild
+    , quadrants =
+        Quadrants
+          { bottomLeft = bottomLeftChild
+          , bottomRight = bottomRightChild
+          , topLeft = topLeftChild
+          , topRight = topRightChild
+          }
     , leftNeighbor = params.leftNeighbor
     , rightNeighbor = params.rightNeighbor
     , bottomNeighbor = params.bottomNeighbor

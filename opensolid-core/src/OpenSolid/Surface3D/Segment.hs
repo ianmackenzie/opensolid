@@ -1,17 +1,23 @@
 module OpenSolid.Surface3D.Segment
   ( Segment (..)
+  , Location (..)
+  , location
   , domain
   , range
   , partialDerivativeRanges
   , secondPartialDerivativeRanges
+  , normalVectorRange
   , normalDirectionRange
   , isDegenerate
   , isMonotonic
+  , quadrants
   , areDistinct
   , haveCrossingNormals
   )
 where
 
+import Data.Hashable (Hashable)
+import GHC.Generics (Generic)
 import OpenSolid.Bisection qualified as Bisection
 import OpenSolid.Bounded (Bounded)
 import OpenSolid.Bounded qualified as Bounded
@@ -20,11 +26,22 @@ import OpenSolid.DirectionBounds3D (DirectionBounds3D)
 import OpenSolid.DirectionBounds3D qualified as DirectionBounds3D
 import OpenSolid.NonEmpty qualified as NonEmpty
 import OpenSolid.Prelude
+import OpenSolid.Quadrants (Quadrants)
+import OpenSolid.Quadrants qualified as Quadrants
+import OpenSolid.Units (SquareMeters)
 import OpenSolid.UvBounds (UvBounds)
 import OpenSolid.VectorBounds3D (VectorBounds3D)
 
+data Location = Location
+  { depth :: Int
+  , uIndex :: Int
+  , vIndex :: Int
+  }
+  deriving (Eq, Generic, Hashable)
+
 data Segment space = Segment
-  { domain :: UvBounds
+  { location :: Location
+  , domain :: UvBounds
   , range :: ~(Bounds3D space)
   , partialDerivativeRanges :: (VectorBounds3D Meters space, VectorBounds3D Meters space)
   , secondPartialDerivativeRanges ::
@@ -32,13 +49,11 @@ data Segment space = Segment
       , VectorBounds3D Meters space
       , VectorBounds3D Meters space
       )
+  , normalVectorRange :: ~(VectorBounds3D SquareMeters space)
   , normalDirectionRange :: ~(DirectionBounds3D space)
   , isDegenerate :: ~Bool
   , isMonotonic :: ~Bool
-  , bottomLeftChild :: ~(Segment space)
-  , bottomRightChild :: ~(Segment space)
-  , topLeftChild :: ~(Segment space)
-  , topRightChild :: ~(Segment space)
+  , quadrants :: Quadrants (Segment space)
   , leftNeighbor :: Maybe (Segment space)
   , rightNeighbor :: Maybe (Segment space)
   , bottomNeighbor :: Maybe (Segment space)
@@ -56,10 +71,13 @@ instance space1 ~ space2 => Bounded (Segment space1) (Bounds3D space2) where
 instance Bisection.Segment (Segment space) UvBounds where
   children segment =
     NonEmpty.four
-      segment.bottomLeftChild
-      segment.bottomRightChild
-      segment.topLeftChild
-      segment.topRightChild
+      segment.quadrants.bottomLeft
+      segment.quadrants.bottomRight
+      segment.quadrants.topLeft
+      segment.quadrants.topRight
+
+location :: Segment space -> Location
+location segment = segment.location
 
 domain :: Segment space -> UvBounds
 domain segment = segment.domain
@@ -80,6 +98,9 @@ secondPartialDerivativeRanges ::
   )
 secondPartialDerivativeRanges = (.secondPartialDerivativeRanges)
 
+normalVectorRange :: Segment space -> VectorBounds3D SquareMeters space
+normalVectorRange = (.normalVectorRange)
+
 normalDirectionRange :: Segment space -> DirectionBounds3D space
 normalDirectionRange = (.normalDirectionRange)
 
@@ -88,6 +109,9 @@ isDegenerate = (.isDegenerate)
 
 isMonotonic :: Segment space -> Bool
 isMonotonic = (.isMonotonic)
+
+quadrants :: Segment space -> Quadrants (Segment space)
+quadrants = (.quadrants)
 
 areDistinct :: Tolerance Meters => Segment space -> Segment space -> Bool
 areDistinct segment1 segment2 = not (range segment1 ^ range segment2)
