@@ -6,7 +6,7 @@
 module OpenSolid.Struct
   ( type (:::) ((:::))
   , SetField (setField)
-  , with
+  , struct
   )
 where
 
@@ -2729,8 +2729,8 @@ instance
 
 ----- Struct construction -----
 
-with :: ()
-with = ()
+struct :: ()
+struct = ()
 
 instance SetField name1 value1 () (name1 ::: value1) where
   setField value1 () = (name1 ::: value1)

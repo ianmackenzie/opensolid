@@ -15,7 +15,6 @@ import OpenSolid.NonEmpty qualified as NonEmpty
 import OpenSolid.Prelude
 import OpenSolid.Set qualified as Set
 import OpenSolid.Set.Bounds qualified as Set.Bounds
-import OpenSolid.Struct qualified as Struct
 
 data Domain = Domain (Interval Unitless) (Interval Unitless) (Interval Unitless)
 
@@ -89,7 +88,7 @@ octants (Domain rightward forward upward) = do
   let (left, right) = Interval.bisect rightward
   let (back, front) = Interval.bisect forward
   let (bottom, top) = Interval.bisect upward
-  Struct.with
+  struct
     { bottomBackLeft = Domain left back bottom
     , bottomBackRight = Domain right back bottom
     , bottomFrontLeft = Domain left front bottom

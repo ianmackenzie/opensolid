@@ -15,6 +15,7 @@ module OpenSolid.Prelude
   , data NonEmpty
   , type (:::) ((:::))
   , SetField (setField)
+  , struct
   , (&)
   , Negation (negate)
   , Addition ((+))
@@ -100,7 +101,7 @@ import GHC.Stack (HasCallStack)
 import GHC.Stack qualified
 import OpenSolid.Err (Err)
 import OpenSolid.Show qualified as Show
-import OpenSolid.Struct (SetField (setField), type (:::) ((:::)))
+import OpenSolid.Struct (SetField (setField), struct, type (:::) ((:::)))
 import OpenSolid.Units (Meters, Radians, Unitless, Units, type (?*?), type (?/?))
 import OpenSolid.Units qualified as Units
 import OpenSolid.Unwrap (Unwrap (unwrap))
