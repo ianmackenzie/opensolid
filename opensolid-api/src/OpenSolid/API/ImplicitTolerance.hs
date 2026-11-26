@@ -6,7 +6,7 @@ where
 
 import OpenSolid.FFI qualified as FFI
 import OpenSolid.Length (Length)
-import OpenSolid.Prelude hiding (data Number)
+import OpenSolid.Prelude
 
 data ImplicitTolerance = ImplicitTolerance deriving (Show)
 
