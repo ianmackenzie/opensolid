@@ -198,6 +198,7 @@ library
     OpenSolid.Polyline2D
     OpenSolid.Prelude
     OpenSolid.Primitives
+    OpenSolid.Quadrants
     OpenSolid.Quantity
     OpenSolid.Queue
     OpenSolid.Random
