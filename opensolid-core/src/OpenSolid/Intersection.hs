@@ -1,4 +1,9 @@
-module OpenSolid.Intersection (Problem (..), solveInterior) where
+module OpenSolid.Intersection
+  ( Intersection (..)
+  , Problem (..)
+  , solveInterior
+  )
+where
 
 import OpenSolid.Bag (Bag)
 import OpenSolid.Bag qualified as Bag
@@ -7,6 +12,9 @@ import OpenSolid.List qualified as List
 import OpenSolid.Prelude
 import OpenSolid.Queue (Queue)
 import OpenSolid.Queue qualified as Queue
+
+class Intersection constraint a b result | a b -> constraint, a b -> result where
+  intersection :: constraint => a -> b -> result
 
 data Problem solution where
   Problem ::
