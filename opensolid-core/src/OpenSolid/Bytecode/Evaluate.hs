@@ -46,7 +46,7 @@ import OpenSolid.Primitives
   , Point2D (Point2D, Position2D)
   , Point3D (Position3D)
   , Vector2D (Vector2D#)
-  , Vector3D (V3D#)
+  , Vector3D (Vector3D#)
   , VectorBounds2D (VectorBounds2D#)
   , VectorBounds3D (VectorBounds3D#)
   )
@@ -160,7 +160,7 @@ vectorCurveRange3D (Bytecode bytecode) tRange =
 vectorCurveBytecodeValue3D :: ByteString -> Number -> Vector3D Unitless Void
 vectorCurveBytecodeValue3D bytecode (Quantity# t#) = callFunction bytecode \f# -> do
   let (# x#, y#, z# #) = opensolid_cmm_curve3d_value f# t#
-  V3D# x# y# z#
+  Vector3D# x# y# z#
 
 vectorCurveBytecodeRange3D :: ByteString -> Interval Unitless -> VectorBounds3D Unitless Void
 vectorCurveBytecodeRange3D bytecode tRange = callFunction bytecode \f# -> do
@@ -276,7 +276,7 @@ vectorSurfaceBytecodeValue3D :: ByteString -> UvPoint -> Vector3D Unitless Void
 vectorSurfaceBytecodeValue3D bytecode (Point2D (Quantity# u#) (Quantity# v#)) =
   callFunction bytecode \f# -> do
     let (# x#, y#, z# #) = opensolid_cmm_surface3d_value f# u# v#
-    V3D# x# y# z#
+    Vector3D# x# y# z#
 
 vectorSurfaceBytecodeRange3D :: ByteString -> UvBounds -> VectorBounds3D Unitless Void
 vectorSurfaceBytecodeRange3D bytecode uvBounds =

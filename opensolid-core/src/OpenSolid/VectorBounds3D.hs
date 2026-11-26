@@ -63,7 +63,7 @@ import OpenSolid.Primitives
   ( Axis3D
   , Direction3D (Direction3D)
   , Frame3D
-  , Vector3D (V3D#, Vector3D)
+  , Vector3D (Vector3D, Vector3D#)
   , VectorBounds3D (VectorBounds3D, VectorBounds3D#)
   , VectorTransform3D (VectorTransform3D)
   )
@@ -98,7 +98,7 @@ hull3 ::
   Vector3D units space ->
   Vector3D units space ->
   VectorBounds3D units space
-hull3 (V3D# x1# y1# z1#) (V3D# x2# y2# z2#) (V3D# x3# y3# z3#) =
+hull3 (Vector3D# x1# y1# z1#) (Vector3D# x2# y2# z2#) (Vector3D# x3# y3# z3#) =
   VectorBounds3D# (hull3# x1# x2# x3#) (hull3# y1# y2# y3#) (hull3# z1# z2# z3#)
 
 hull4 ::
@@ -107,14 +107,14 @@ hull4 ::
   Vector3D units space ->
   Vector3D units space ->
   VectorBounds3D units space
-hull4 (V3D# x1# y1# z1#) (V3D# x2# y2# z2#) (V3D# x3# y3# z3#) (V3D# x4# y4# z4#) =
+hull4 (Vector3D# x1# y1# z1#) (Vector3D# x2# y2# z2#) (Vector3D# x3# y3# z3#) (Vector3D# x4# y4# z4#) =
   VectorBounds3D#
     (hull4# x1# x2# x3# x4#)
     (hull4# y1# y2# y3# y4#)
     (hull4# z1# z2# z3# z4#)
 
 hullN :: NonEmpty (Vector3D units space) -> VectorBounds3D units space
-hullN (V3D# x# y# z# :| rest) = hullImpl x# x# y# y# z# z# rest
+hullN (Vector3D# x# y# z# :| rest) = hullImpl x# x# y# y# z# z# rest
 
 hullImpl ::
   Double# ->
@@ -131,7 +131,7 @@ hullImpl xLow# xHigh# yLow# yHigh# zLow# zHigh# vectors = case vectors of
       (Interval## xLow# xHigh#)
       (Interval## yLow# yHigh#)
       (Interval## zLow# zHigh#)
-  V3D# x# y# z# : remaining ->
+  Vector3D# x# y# z# : remaining ->
     hullImpl
       (min# xLow# x#)
       (max# xHigh# x#)

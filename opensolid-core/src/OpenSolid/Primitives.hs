@@ -4,18 +4,18 @@ module OpenSolid.Primitives
   ( Vector2D (Vector2D, Vector2D#, V2D#)
   , Direction2D (Unit2D, Direction2D)
   , Orientation2D (Orientation2D)
-  , Point2D (Point2D, Position2D)
+  , Point2D (Point2D, Point2D#, Position2D)
   , VectorBounds2D (VectorBounds2D, VectorBounds2D#, VB2D#)
   , Bounds2D (Bounds2D, PositionBounds2D, B2D#)
   , Axis2D (..)
   , Frame2D (..)
   , VectorTransform2D (VectorTransform2D)
   , Transform2D (Transform2D)
-  , Vector3D (Vector3D, V3D#)
+  , Vector3D (Vector3D, Vector3D#, V3D#)
   , Direction3D (Unit3D, Direction3D)
   , PlaneOrientation3D (..)
   , Orientation3D (..)
-  , Point3D (Point3D, Position3D)
+  , Point3D (Point3D, P3D#, Point3D#, Position3D)
   , VectorBounds3D (VectorBounds3D, VectorBounds3D#, VB3D#)
   , Bounds3D (Bounds3D, PositionBounds3D)
   , Axis3D (..)
@@ -340,6 +340,12 @@ data Orientation2D = Orientation2D Direction2D Direction2D
 type role Point2D phantom
 
 newtype Point2D units = Position2D (Vector2D units)
+
+{-# INLINE Point2D# #-}
+pattern Point2D# :: Double# -> Double# -> Point2D units
+pattern Point2D# x# y# = Position2D (Vector2D# x# y#)
+
+{-# COMPLETE Point2D# #-}
 
 {-# COMPLETE Point2D #-}
 
@@ -1054,11 +1060,23 @@ instance
 type role Vector3D phantom phantom
 
 type Vector3D :: Type -> Type -> Type
-data Vector3D units space = V3D# Double# Double# Double#
+data Vector3D units space = Vector3D# Double# Double# Double#
+
+{-# INLINE V3D# #-}
+pattern V3D# :: Vector3D# -> Vector3D units space
+pattern V3D# v# <- (assembleVector3D# -> v#)
+ where
+  V3D# (Vector3D## r# g# b#) = Vector3D# r# g# b#
+
+{-# COMPLETE V3D# #-}
+
+{-# INLINE assembleVector3D# #-}
+assembleVector3D# :: Vector3D units space -> Vector3D#
+assembleVector3D# (Vector3D# r# g# b#) = Vector3D## r# g# b#
 
 instance Eq (Vector3D units space) where
   {-# INLINE (==) #-}
-  V3D# x1# y1# z1# == V3D# x2# y2# z2# =
+  Vector3D# x1# y1# z1# == Vector3D# x2# y2# z2# =
     B# (x1# ==# x2# &&# y1# ==# y2# &&# z1# ==# z2#)
 
 -- | Construct a vector from its rightward, forward and upward components.
@@ -1066,11 +1084,11 @@ instance Eq (Vector3D units space) where
 pattern Vector3D :: Quantity units -> Quantity units -> Quantity units -> Vector3D units space
 pattern Vector3D vx vy vz <- (viewVector3D -> (# vx, vy, vz #))
  where
-  Vector3D (Quantity# vx#) (Quantity# vy#) (Quantity# vz#) = V3D# vx# vy# vz#
+  Vector3D (Quantity# vx#) (Quantity# vy#) (Quantity# vz#) = Vector3D# vx# vy# vz#
 
 {-# INLINE viewVector3D #-}
 viewVector3D :: Vector3D units space -> (# Quantity units, Quantity units, Quantity units #)
-viewVector3D (V3D# vx# vy# vz#) = (# Quantity# vx#, Quantity# vy#, Quantity# vz# #)
+viewVector3D (Vector3D# vx# vy# vz#) = (# Quantity# vx#, Quantity# vy#, Quantity# vz# #)
 
 {-# COMPLETE Vector3D #-}
 
@@ -1383,15 +1401,26 @@ type role Point3D phantom
 
 newtype Point3D space = Position3D (Vector3D Meters space)
 
-{-# COMPLETE Point3D #-}
+{-# INLINE Point3D# #-}
+pattern Point3D# :: Double# -> Double# -> Double# -> Point3D space
+pattern Point3D# r# g# b# = Position3D (Vector3D# r# g# b#)
 
-{-# INLINE Point3D #-}
+{-# COMPLETE Point3D# #-}
+
+{-# INLINE P3D# #-}
+pattern P3D# :: Vector3D# -> Point3D space
+pattern P3D# vector# = Position3D (V3D# vector#)
+
+{-# COMPLETE P3D# #-}
 
 -- | Construct a point from its rightward, forward and upward coordinates.
+{-# INLINE Point3D #-}
 pattern Point3D :: Length -> Length -> Length -> Point3D space
 pattern Point3D r f u <- Position3D (Vector3D r f u)
  where
   Point3D r f u = Position3D (Vector3D r f u)
+
+{-# COMPLETE Point3D #-}
 
 deriving instance Eq (Point3D space)
 
