@@ -131,10 +131,10 @@ reverseMap ::
   Set3D space2 item2
 reverseMap = Set.reverseMap
 
-combine :: (item1 -> Set3D space2 item2) -> Set3D space1 item1 -> Set3D space2 item2
+combine :: Semigroup s => (item -> s) -> Set3D space item -> s
 combine = Set.combine
 
-combineWithIndex :: (Int -> item1 -> Set3D space2 item2) -> Set3D space1 item1 -> Set3D space2 item2
+combineWithIndex :: Semigroup s => (Int -> item -> s) -> Set3D space item -> s
 combineWithIndex = Set.combineWithIndex
 
 filter :: (Bounds3D space -> Bool) -> (item -> Bool) -> Set3D space item -> Bag3D space item

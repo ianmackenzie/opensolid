@@ -4,8 +4,6 @@ module OpenSolid.Bag3D
   , data Full
   , empty
   , full
-  , toMaybeSet
-  , fromMaybeSet
   , isEmpty
   , size
   , singleton
@@ -59,12 +57,6 @@ empty = Bag.empty
 full :: Set3D space item -> Bag3D space item
 full = Bag.full
 
-toMaybeSet :: Bag3D space item -> Maybe (Set3D space item)
-toMaybeSet = Bag.toMaybeSet
-
-fromMaybeSet :: Maybe (Set3D space item) -> Bag3D space item
-fromMaybeSet = Bag.fromMaybeSet
-
 isEmpty :: Bag3D space item -> Bool
 isEmpty = Bag.isEmpty
 
@@ -99,7 +91,7 @@ map ::
   Bag3D space2 item2
 map = Bag.map
 
-combine :: (item1 -> Bag3D space2 item2) -> Bag3D space1 item1 -> Bag3D space2 item2
+combine :: Monoid m => (item -> m) -> Bag3D space item -> m
 combine = Bag.combine
 
 filter :: (Bounds3D space -> Bool) -> (item -> Bool) -> Bag3D space item -> Bag3D space item

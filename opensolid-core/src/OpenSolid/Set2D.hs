@@ -131,10 +131,10 @@ reverseMap ::
   Set2D units2 item2
 reverseMap = Set.reverseMap
 
-combine :: (item1 -> Set2D units2 item2) -> Set2D units1 item1 -> Set2D units2 item2
+combine :: Semigroup s => (item -> s) -> Set2D units item -> s
 combine = Set.combine
 
-combineWithIndex :: (Int -> item1 -> Set2D units2 item2) -> Set2D units1 item1 -> Set2D units2 item2
+combineWithIndex :: Semigroup s => (Int -> item -> s) -> Set2D units item -> s
 combineWithIndex = Set.combineWithIndex
 
 filter :: (Bounds2D units -> Bool) -> (item -> Bool) -> Set2D units item -> Bag2D units item

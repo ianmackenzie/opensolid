@@ -119,8 +119,10 @@ import Prelude
   , Maybe (Just, Nothing)
   , Monad ((>>), (>>=))
   , MonadFail
+  , Monoid
   , Ord
   , Ordering (EQ, GT, LT)
+  , Semigroup
   , Show (..)
   , Traversable
   , compare

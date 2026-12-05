@@ -56,6 +56,7 @@ import Data.Foldable1 qualified
 import Data.Graph qualified as Graph
 import Data.List.NonEmpty qualified
 import Data.Proxy (Proxy (Proxy))
+import Data.Semigroup qualified
 import {-# SOURCE #-} OpenSolid.Bag (Bag)
 import {-# SOURCE #-} OpenSolid.Bag qualified as Bag
 import OpenSolid.Bounded (Bounded)
@@ -83,8 +84,8 @@ instance Foldable (Set b) where
   foldl = foldl
   foldr = foldr
 
-instance Bounds b => Prelude.Semigroup (Set b a) where
-  (<>) = node2
+instance Bounds b => Semigroup (Set b a) where
+  sconcat = node
 
 instance
   (Units.Coercion b1 b2, Units.Coercion a1 a2, Coercible b1 b2, Coercible a1 a2) =>
@@ -243,29 +244,40 @@ reverseMap function set = case set of
       , children = reverseMappedChildren
       }
 
-combine :: Bounds b2 => (a1 -> Set b2 a2) -> Set b1 a1 -> Set b2 a2
-combine function set = combineWithIndex (const function) set
+combine :: Semigroup s => (a -> s) -> Set b a -> s
+combine function set = case set of
+  Leaf {leafItem} -> function leafItem
+  Node {children} -> Data.Semigroup.sconcat (NonEmpty.map (combine function) children)
 
-combineWithIndex :: Bounds b2 => (Int -> a1 -> Set b2 a2) -> Set b1 a1 -> Set b2 a2
+combineWithIndex :: Semigroup s => (Int -> a -> s) -> Set b a -> s
 combineWithIndex function set = combineWithIndexImpl 0 function set
 
-combineWithIndexImpl :: Bounds b2 => Int -> (Int -> a1 -> Set b2 a2) -> Set b1 a1 -> Set b2 a2
+combineWithIndexImpl :: Semigroup s => Int -> (Int -> a -> s) -> Set b a -> s
 combineWithIndexImpl startIndex function set = case set of
   Leaf {leafItem} -> function startIndex leafItem
-  Node {children} -> node (combineChildrenWithIndex startIndex function children)
+  Node {children} ->
+    Data.Semigroup.sconcat (combineNonEmptyChildrenWithIndex startIndex function children)
+
+combineNonEmptyChildrenWithIndex ::
+  Semigroup s =>
+  Int ->
+  (Int -> a -> s) ->
+  NonEmpty (Set b a) ->
+  NonEmpty s
+combineNonEmptyChildrenWithIndex startIndex function (first :| rest) = do
+  let firstCombined = combineWithIndexImpl startIndex function first
+  let restCombined = combineChildrenWithIndex (startIndex + size first) function rest
+  firstCombined :| restCombined
 
 combineChildrenWithIndex ::
-  Bounds b2 =>
+  Semigroup s =>
   Int ->
-  (Int -> a1 -> Set b2 a2) ->
-  NonEmpty (Set b1 a1) ->
-  NonEmpty (Set b2 a2)
-combineChildrenWithIndex startIndex function children = case children of
-  child :| [] -> NonEmpty.one (combineWithIndexImpl startIndex function child)
-  first :| NonEmpty remaining ->
-    NonEmpty.push
-      (combineWithIndexImpl startIndex function first)
-      (combineChildrenWithIndex (startIndex + size first) function remaining)
+  (Int -> a -> s) ->
+  List (Set b a) ->
+  List s
+combineChildrenWithIndex _ _ [] = []
+combineChildrenWithIndex startIndex function (NonEmpty children) =
+  NonEmpty.toList (combineNonEmptyChildrenWithIndex startIndex function children)
 
 foldr :: (a -> acc -> acc) -> acc -> Set b a -> acc
 foldr function init set = case set of
@@ -325,9 +337,13 @@ toListOf function = NonEmpty.toList . toNonEmptyOf function
 toListWithIndex :: (Int -> a1 -> a2) -> Set b a1 -> List a2
 toListWithIndex function = NonEmpty.toList . toNonEmptyWithIndex function
 
+toBag :: Maybe (Set b a) -> Bag b a
+toBag Nothing = Bag.Empty
+toBag (Just set) = Bag.Full set
+
 filter :: Bounds b => (b -> Bool) -> (a -> Bool) -> Set b a -> Bag b a
 filter boundsPredicate itemPredicate set =
-  Bag.fromMaybeSet (filterImpl boundsPredicate itemPredicate set)
+  toBag (filterImpl boundsPredicate itemPredicate set)
 
 filterImpl :: Bounds b => (b -> Bool) -> (a -> Bool) -> Set b a -> Maybe (Set b a)
 filterImpl boundsPredicate itemPredicate set = case set of
@@ -353,7 +369,7 @@ filterMap ::
   Set b1 a1 ->
   Bag b2 a2
 filterMap boundsPredicate itemFunction set =
-  Bag.fromMaybeSet (filterMapImpl boundsPredicate itemFunction set)
+  toBag (filterMapImpl boundsPredicate itemFunction set)
 
 filterMapImpl ::
   (Bounded a2 b2, Bounds b2) =>

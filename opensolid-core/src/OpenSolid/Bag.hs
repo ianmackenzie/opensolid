@@ -2,8 +2,6 @@ module OpenSolid.Bag
   ( Bag (Empty, Full)
   , empty
   , full
-  , toMaybeSet
-  , fromMaybeSet
   , isEmpty
   , size
   , singleton
@@ -39,8 +37,8 @@ where
 
 import Data.Coerce (Coercible)
 import Data.Coerce qualified
+import Data.Semigroup qualified
 import OpenSolid.Bounded (Bounded)
-import OpenSolid.List qualified as List
 import OpenSolid.NonEmpty qualified as NonEmpty
 import OpenSolid.Prelude
 import OpenSolid.Set (Set)
@@ -54,10 +52,12 @@ instance Foldable (Bag b) where
   foldl = foldl
   foldr = foldr
 
-instance Set.Bounds b => Prelude.Semigroup (Bag b a) where
-  Empty <> bag = bag
-  bag <> Empty = bag
-  Full set1 <> Full set2 = Full (set1 <> set2)
+instance Set.Bounds b => Semigroup (Bag b a) where
+  sconcat = group . NonEmpty.toList
+
+instance Set.Bounds b => Monoid (Bag b a) where
+  mempty = Empty
+  mconcat = group
 
 instance
   (Units.Coercion b1 b2, Units.Coercion a1 a2, Coercible b1 b2, Coercible a1 a2) =>
@@ -95,14 +95,6 @@ empty = Empty
 full :: Set b a -> Bag b a
 full = Full
 
-toMaybeSet :: Bag b a -> Maybe (Set b a)
-toMaybeSet Empty = Nothing
-toMaybeSet (Full set) = Just set
-
-fromMaybeSet :: Maybe (Set b a) -> Bag b a
-fromMaybeSet Nothing = Empty
-fromMaybeSet (Just set) = Full set
-
 isEmpty :: Bag b a -> Bool
 isEmpty Empty = True
 isEmpty (Full _) = False
@@ -116,9 +108,9 @@ singleton = Full . Set.leaf
 
 group :: Set.Bounds b => List (Bag b a) -> Bag b a
 group bags =
-  case List.filterMap toMaybeSet bags of
+  case [set | Full set <- bags] of
     [] -> Empty
-    NonEmpty subsets -> Full (Set.node subsets)
+    NonEmpty sets -> Full (Set.node sets)
 
 pack :: (Bounded a b, Set.Bounds b) => List a -> Bag b a
 pack [] = Empty
@@ -126,7 +118,7 @@ pack (NonEmpty items) = Full (Set.build items)
 
 aggregate :: Set.Bounds b => List (Bag b a) -> Bag b a
 aggregate bags =
-  case List.filterMap toMaybeSet bags of
+  case [set | Full set <- bags] of
     [] -> Empty
     NonEmpty sets -> Full (Set.aggregate sets)
 
@@ -148,12 +140,9 @@ project :: (Set.Bounds b2, Bounded a b2) => Bag b1 a -> Bag b2 a
 project Empty = Empty
 project (Full set) = Full (Set.project set)
 
-combine :: Set.Bounds b2 => (a1 -> Bag b2 a2) -> Bag b1 a1 -> Bag b2 a2
-combine _ Empty = Empty
-combine function (Full set) =
-  case Set.filterMapItems (toMaybeSet . function) set of
-    Empty -> Empty
-    Full nestedSets -> Full (Set.flatten nestedSets)
+combine :: Monoid m => (a -> m) -> Bag b a -> m
+combine _ Empty = Prelude.mempty
+combine function (Full set) = Set.combine function set
 
 filter :: Set.Bounds b => (b -> Bool) -> (a -> Bool) -> Bag b a -> Bag b a
 filter _ _ Empty = Empty

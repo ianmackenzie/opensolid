@@ -4,8 +4,6 @@ module OpenSolid.Bag2D
   , data Full
   , empty
   , full
-  , toMaybeSet
-  , fromMaybeSet
   , isEmpty
   , size
   , singleton
@@ -59,12 +57,6 @@ empty = Bag.empty
 full :: Set2D units item -> Bag2D units item
 full = Bag.full
 
-toMaybeSet :: Bag2D units item -> Maybe (Set2D units item)
-toMaybeSet = Bag.toMaybeSet
-
-fromMaybeSet :: Maybe (Set2D units item) -> Bag2D units item
-fromMaybeSet = Bag.fromMaybeSet
-
 isEmpty :: Bag2D units item -> Bool
 isEmpty = Bag.isEmpty
 
@@ -99,7 +91,7 @@ map ::
   Bag2D units2 item2
 map = Bag.map
 
-combine :: (item1 -> Bag2D units2 item2) -> Bag2D units1 item1 -> Bag2D units2 item2
+combine :: Monoid m => (item -> m) -> Bag2D units item -> m
 combine = Bag.combine
 
 filter :: (Bounds2D units -> Bool) -> (item -> Bool) -> Bag2D units item -> Bag2D units item
