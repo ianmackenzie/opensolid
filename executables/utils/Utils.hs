@@ -11,16 +11,14 @@ import OpenSolid.List qualified as List
 import OpenSolid.NonEmpty qualified as NonEmpty
 import OpenSolid.Prelude
 import OpenSolid.Result qualified as Result
+import OpenSolid.Set3D qualified as Set3D
 import OpenSolid.Surface3D qualified as Surface3D
 import OpenSolid.Surface3D.Edge qualified as Surface3D.Edge
 import OpenSolid.Text qualified as Text
 import OpenSolid.Try qualified as Try
 
 allEdges :: Tolerance Meters => Body3D space -> List (Surface3D.Edge space)
-allEdges body =
-  Bag3D.full (Body3D.surfaces body)
-    & Bag3D.combine Surface3D.edges
-    & Bag3D.toList
+allEdges body = Set3D.combine (Bag3D.toList . Surface3D.edges) (Body3D.surfaces body)
 
 numLines :: Text -> Int
 numLines text = List.length (Text.lines text)
