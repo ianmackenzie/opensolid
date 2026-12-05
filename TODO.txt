@@ -5,6 +5,16 @@ Try out 'interior solution' vs 'exterior solution' paradigm
   other dyads may have that same solution as an exterior solution
   - dyads shouldn't have guaranteed *no* solution, because then they wouldn't exist...
 
+Put generic collection methods in List/NonEmpty modules instead of in various monad/monoid modules?
+- List.compose :: Monoid m => List m -> m
+- List.combine :: Monoid m => (a -> m) -> List a -> m -- foldMap
+- List.collate :: Monad m => List (m a) -> m (List a) -- sequence
+- List.collect :: Monad m => (a -> m b) -> List a -> m (List b) -- mapM
+- think about Set/Bag...e.g. implement Semigroup/Monoid but override sconcat/mconcat to build a single node?
+  - refactor Set.combine to use NonEmpty.combine for Node case
+
+Maybe rename filterMap to 'select' or 'refine'?
+
 Use 'RGB' instead of 'RFU' when working with coordinates?
 
 Rename "error" to "deviation" in Resolution module
