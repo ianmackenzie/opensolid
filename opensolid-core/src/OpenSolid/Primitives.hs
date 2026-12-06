@@ -423,11 +423,11 @@ instance units ~ Meters => On (Plane3D space) (Point2D units) (Point3D space) wh
 type role VectorBounds2D phantom
 
 type VectorBounds2D :: Type -> Type
-data VectorBounds2D units = VB2D# VectorBounds2D#
+data VectorBounds2D units = VB2D# Vector2I#
 
 {-# INLINE VectorBounds2D# #-}
 pattern VectorBounds2D# :: Interval# -> Interval# -> VectorBounds2D units
-pattern VectorBounds2D# x# y# = VB2D# (VectorBounds2D## x# y#)
+pattern VectorBounds2D# x# y# = VB2D# (Vector2I## x# y#)
 
 {-# COMPLETE VectorBounds2D# #-}
 
@@ -784,7 +784,7 @@ pattern Bounds2D bx by <- PositionBounds2D (VectorBounds2D bx by)
 {-# COMPLETE B2D# #-}
 
 {-# INLINE B2D# #-}
-pattern B2D# :: VectorBounds2D# -> Bounds2D units
+pattern B2D# :: Vector2I# -> Bounds2D units
 pattern B2D# vectorBounds# = PositionBounds2D (VB2D# vectorBounds#)
 
 instance Show (Bounds2D units) where
@@ -1472,11 +1472,11 @@ instance
 type role VectorBounds3D phantom phantom
 
 type VectorBounds3D :: Type -> Type -> Type
-data VectorBounds3D units space = VB3D# VectorBounds3D#
+data VectorBounds3D units space = VB3D# Vector3I#
 
 {-# INLINE VectorBounds3D# #-}
 pattern VectorBounds3D# :: Interval# -> Interval# -> Interval# -> VectorBounds3D units space
-pattern VectorBounds3D# r# f# u# = VB3D# (VectorBounds3D## r# f# u#)
+pattern VectorBounds3D# r# f# u# = VB3D# (Vector3I## r# f# u#)
 
 {-# COMPLETE VectorBounds3D# #-}
 

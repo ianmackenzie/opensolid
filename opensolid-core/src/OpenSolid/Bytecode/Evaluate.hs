@@ -184,7 +184,7 @@ surfaceRange1D :: Compiled UvPoint Number -> UvBounds -> Interval units
 surfaceRange1D (Constant value) _ = Interval.constant (Quantity.unerase value)
 surfaceRange1D (Bytecode bytecode) uvBounds =
   callFunction bytecode \f# -> do
-    let B2D# (VectorBounds2D## (Interval## uLow# uHigh#) (Interval## vLow# vHigh#)) = uvBounds
+    let B2D# (Vector2I## (Interval## uLow# uHigh#) (Interval## vLow# vHigh#)) = uvBounds
     let (# xLow#, xHigh# #) = opensolid_cmm_surface1d_bounds f# uLow# uHigh# vLow# vHigh#
     Interval# xLow# xHigh#
 
@@ -229,7 +229,7 @@ vectorSurfaceBytecodeValue2D bytecode (Point2D (Quantity# u#) (Quantity# v#)) =
 vectorSurfaceBytecodeRange2D :: ByteString -> UvBounds -> VectorBounds2D Unitless
 vectorSurfaceBytecodeRange2D bytecode uvBounds =
   callFunction bytecode \f# -> do
-    let B2D# (VectorBounds2D## (Interval## uLow# uHigh#) (Interval## vLow# vHigh#)) = uvBounds
+    let B2D# (Vector2I## (Interval## uLow# uHigh#) (Interval## vLow# vHigh#)) = uvBounds
     let (# xLow#, xHigh#, yLow#, yHigh# #) =
           opensolid_cmm_surface2d_bounds f# uLow# uHigh# vLow# vHigh#
     VectorBounds2D# (Interval## xLow# xHigh#) (Interval## yLow# yHigh#)
@@ -281,7 +281,7 @@ vectorSurfaceBytecodeValue3D bytecode (Point2D (Quantity# u#) (Quantity# v#)) =
 vectorSurfaceBytecodeRange3D :: ByteString -> UvBounds -> VectorBounds3D Unitless Void
 vectorSurfaceBytecodeRange3D bytecode uvBounds =
   callFunction bytecode \f# -> do
-    let B2D# (VectorBounds2D## (Interval## uLow# uHigh#) (Interval## vLow# vHigh#)) = uvBounds
+    let B2D# (Vector2I## (Interval## uLow# uHigh#) (Interval## vLow# vHigh#)) = uvBounds
     let (# xLow#, xHigh#, yLow#, yHigh#, zLow#, zHigh# #) =
           opensolid_cmm_surface3d_bounds f# uLow# uHigh# vLow# vHigh#
     let x# = Interval## xLow# xHigh#

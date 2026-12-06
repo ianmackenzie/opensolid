@@ -491,8 +491,8 @@ tripleProduct_ bounds1 bounds2 bounds3 = do
   let VectorBounds3D# r2# f2# u2# = bounds2
   let VectorBounds3D# r3# f3# u3# = bounds3
   let matrix# =
-        MatrixBounds3D##
+        Matrix3I##
           (# r1#, r2#, r3# #)
           (# f1#, f2#, f3# #)
           (# u1#, u2#, u3# #)
-  I# (determinantBounds3D# matrix#)
+  I# (determinant3I# matrix#)
