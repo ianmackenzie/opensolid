@@ -3,6 +3,10 @@ module OpenSolid.Step
   , Entity
   , SubEntity
   , Attribute
+  , parse
+  , Instance (..)
+  , Record (..)
+  , Value (..)
   , builder
   , write
   , header
@@ -42,6 +46,7 @@ import OpenSolid.Prelude
 import OpenSolid.Step.Encode qualified as Step.Encode
 import OpenSolid.Step.Entities qualified as Step.Entities
 import OpenSolid.Step.EnumValue qualified as Step.EnumValue
+import OpenSolid.Step.Parse (Instance (..), Record (..), Value (..), parse)
 import OpenSolid.Step.TypeName qualified as Step.TypeName
 import OpenSolid.Step.Types
   ( Attribute (..)

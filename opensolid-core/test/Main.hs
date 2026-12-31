@@ -24,6 +24,7 @@ import Tests.Parameter qualified
 import Tests.Quantity qualified
 import Tests.Region2D qualified
 import Tests.Set2D qualified
+import Tests.Step qualified
 import Tests.Stream qualified
 import Tests.Surface3D qualified
 import Tests.SurfaceFunction1D qualified
@@ -49,6 +50,7 @@ tests =
   , Test.group "Tests.DivMod" Tests.DivMod.tests
   , Test.group "Tests.Number" Tests.Number.tests
   , Test.group "Tests.Stream" Tests.Stream.tests
+  , Test.group "Tests.Step" Tests.Step.tests
   , Test.group "Tests.Text" Tests.Text.tests
   , Test.group "Tests.Bounds2D" Tests.Bounds2D.tests
   , Test.group "Tests.VectorBounds2D" Tests.VectorBounds2D.tests
