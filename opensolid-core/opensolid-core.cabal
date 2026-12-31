@@ -309,6 +309,7 @@ library
     OpenSolid.Step.Binary
     OpenSolid.Step.Encode
     OpenSolid.Step.Entities
+    OpenSolid.Step.Parse
     OpenSolid.Step.Types
     OpenSolid.Surface3D.FindPoint
     OpenSolid.SurfaceFunction1D.HorizontalCurve
@@ -336,6 +337,7 @@ library
     src/OpenSolid/Bytecode/primops.cmm
 
   build-depends:
+    parsec,
     system-cxx-std-lib
 
 test-suite opensolid-core-test
@@ -376,6 +378,7 @@ test-suite opensolid-core-test
     Tests.Random
     Tests.Region2D
     Tests.Set2D
+    Tests.Step
     Tests.Stream
     Tests.Surface3D
     Tests.SurfaceFunction1D
